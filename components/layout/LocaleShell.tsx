@@ -52,17 +52,17 @@ export function LocaleShell({ children, navbar, footer }: LocaleShellProps) {
    *
    * Exemplos:
    *
-   * /pt-BR/cocbot/verify/abc123
-   * /en/cocbot/verify/abc123
+   * /pt-BR/koda/verify/abc123
+   * /en/koda/verify/abc123
    *
    * A landing principal:
    *
-   * /pt-BR/cocbot
+   * /pt-BR/koda
    *
    * deve continuar usando Navbar e Footer normalmente.
    */
 
-  const isCocBotVerificationRoute = /^\/[^/]+\/cocbot\/verify(?:\/|$)/.test(
+  const isKodaVerificationRoute = /^\/[^/]+\/koda\/verify(?:\/|$)/.test(
     pathname,
   );
 
@@ -71,7 +71,7 @@ export function LocaleShell({ children, navbar, footer }: LocaleShellProps) {
    * sem navegação institucional do portal.
    */
 
-  if (isCocBotVerificationRoute) {
+  if (isKodaVerificationRoute) {
     return <div className="min-h-screen bg-slate-950">{children}</div>;
   }
 

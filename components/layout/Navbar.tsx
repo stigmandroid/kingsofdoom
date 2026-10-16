@@ -116,7 +116,7 @@ export function Navbar() {
     },
     {
       label: "KODA",
-      href: `/${locale}/cocbot`,
+      href: `/${locale}/koda`,
     },
   ];
 

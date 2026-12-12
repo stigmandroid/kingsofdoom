@@ -42,6 +42,8 @@ export type ClanGamesEventRecord = {
   baseline_captured_at: string | null;
   started_at: string | null;
   ended_at: string | null;
+  scheduled_starts_at: string | null;
+  scheduled_ends_at: string | null;
 
   finalization_started_at: string | null;
   finalization_attempts: number;
@@ -109,6 +111,7 @@ export function ensureClanGamesEvent(
   clanTag: string,
   season: string,
   capturedAt: string,
+  window?: { startsAt: string; endsAt: string },
 ): ClanGamesEventRecord {
   database
     .prepare(
@@ -119,19 +122,24 @@ export function ensureClanGamesEvent(
         state,
         total_points,
         baseline_captured_at,
+        scheduled_starts_at,
+        scheduled_ends_at,
         created_at,
         updated_at
       )
-      VALUES (?, ?, 'active', 0, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+      VALUES (?, ?, 'active', 0, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
       ON CONFLICT(clan_tag, season) DO UPDATE SET
         baseline_captured_at = COALESCE(
           clan_games_events.baseline_captured_at,
           excluded.baseline_captured_at
         ),
+        scheduled_starts_at = COALESCE(clan_games_events.scheduled_starts_at, excluded.scheduled_starts_at),
+        scheduled_ends_at = COALESCE(clan_games_events.scheduled_ends_at, excluded.scheduled_ends_at),
         updated_at = CURRENT_TIMESTAMP
+      WHERE clan_games_events.state = 'active'
     `,
     )
-    .run(clanTag, season, capturedAt);
+    .run(clanTag, season, capturedAt, window?.startsAt ?? null, window?.endsAt ?? null);
 
   const event = findClanGamesEvent(clanTag, season);
 
@@ -319,7 +327,7 @@ export function refreshClanGamesEventTotal(eventId: number): number {
       SET
         total_points = ?,
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
+      WHERE id = ? AND state = 'active'
     `,
     )
     .run(total, eventId);
@@ -441,27 +449,55 @@ export function listActiveClanGamesEvents(): ClanGamesEventRecord[] {
 }
 
 /**
- * Finaliza uma edição dos Jogos do Clã.
- *
- * O evento deixa de ser processado pelo collector porque
- * listActiveClanGamesEvents() considera apenas state = "active".
- *
- * A pontuação persistida dos membros não é modificada aqui.
+ * Arquiva a pontuação e a classificação com os participantes da edição.
  */
 export function completeClanGamesEvent(eventId: number, endedAt: string): void {
-  database
-    .prepare(
-      `
+  database.exec("SAVEPOINT complete_clan_games_event");
+
+  try {
+    const result = database.prepare(`
       UPDATE clan_games_events
       SET
         state = 'completed',
         ended_at = ?,
+        total_points = (
+          SELECT COALESCE(SUM(current_points), 0)
+          FROM clan_games_members
+          WHERE clan_games_event_id = clan_games_events.id
+        ),
         updated_at = CURRENT_TIMESTAMP
-      WHERE id = ?
-        AND state = 'active'
-    `,
-    )
-    .run(endedAt, eventId);
+      WHERE id = ? AND state = 'active'
+    `).run(endedAt, eventId);
+
+    if (Number(result.changes) > 0) {
+      database.prepare(`
+        UPDATE clan_games_members
+        SET final_rank = NULL
+        WHERE clan_games_event_id = ? AND final_rank IS NOT NULL
+      `).run(eventId);
+
+      database.prepare(`
+        WITH ranked AS MATERIALIZED (
+          SELECT id, ROW_NUMBER() OVER (
+            ORDER BY current_points DESC, player_name COLLATE NOCASE, player_tag
+          ) AS position
+          FROM clan_games_members
+          WHERE clan_games_event_id = ? AND current_points > 0
+        )
+        UPDATE clan_games_members
+        SET final_rank = (
+          SELECT position FROM ranked WHERE ranked.id = clan_games_members.id
+        )
+        WHERE clan_games_event_id = ? AND current_points > 0
+      `).run(eventId, eventId);
+    }
+
+    database.exec("RELEASE complete_clan_games_event");
+  } catch (error) {
+    database.exec("ROLLBACK TO complete_clan_games_event");
+    database.exec("RELEASE complete_clan_games_event");
+    throw error;
+  }
 }
 
 /**

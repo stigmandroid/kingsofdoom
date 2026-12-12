@@ -30,7 +30,6 @@
 import {
   completeClanGamesEvent,
   findClanGamesEventById,
-  refreshClanGamesEventTotal,
   registerClanGamesFinalizationObservation,
 } from "@/repositories/clan-games.repository";
 
@@ -203,6 +202,9 @@ export async function prepareClanGamesFinalization(
   }
 
   const collectedAt = new Date().toISOString();
+  if (event.scheduled_ends_at && collectedAt < event.scheduled_ends_at) {
+    throw new Error("A edição ainda está dentro da janela de coleta.");
+  }
 
   /**
    * ==========================================================
@@ -341,6 +343,10 @@ export async function finalizeClanGamesEvent(
     );
   }
 
+  if (event.scheduled_ends_at && new Date().toISOString() < event.scheduled_ends_at) {
+    throw new Error("A edição ainda está dentro da janela de coleta.");
+  }
+
   const readiness = getClanGamesFinalizationReadiness(eventId);
 
   if (!readiness.ready) {
@@ -351,15 +357,7 @@ export async function finalizeClanGamesEvent(
 
   /**
    * ----------------------------------------------------------
-   * 2. Consolida o total persistido
-   * ----------------------------------------------------------
-   */
-
-  const totalPoints = refreshClanGamesEventTotal(event.id);
-
-  /**
-   * ----------------------------------------------------------
-   * 3. Finaliza
+   * 2. Arquiva o total e a classificação.
    * ----------------------------------------------------------
    */
 
@@ -369,7 +367,7 @@ export async function finalizeClanGamesEvent(
 
   /**
    * ----------------------------------------------------------
-   * 4. Confirma a transição
+   * 3. Confirma a transição
    * ----------------------------------------------------------
    */
 
@@ -395,7 +393,7 @@ export async function finalizeClanGamesEvent(
     previousState: event.state,
     state: completedEvent.state,
 
-    totalPoints,
+    totalPoints: completedEvent.total_points,
 
     endedAt: completedEvent.ended_at ?? endedAt,
   };

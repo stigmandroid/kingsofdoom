@@ -32,6 +32,7 @@
  * ============================================================================
  */
 
+import { type ClanGamesWindow } from "@/services/clan-games-calendar.service";
 import { getClan } from "@/services/clan.service";
 import { getPlayer } from "@/services/player.service";
 
@@ -88,6 +89,7 @@ export interface ClanGamesBaselineResult {
 export async function captureClanGamesBaseline(
   clanTag: string,
   season: string,
+  window?: ClanGamesWindow,
 ): Promise<ClanGamesBaselineResult> {
   const capturedAt = new Date().toISOString();
 
@@ -105,7 +107,15 @@ export async function captureClanGamesBaseline(
    * ----------------------------------------------------------
    */
 
-  const event = ensureClanGamesEvent(clanTag, season, capturedAt);
+  if (window && Date.now() >= Date.parse(window.startsAt)) {
+    throw new Error("A preparação chegou após a abertura da edição.");
+  }
+
+  const event = ensureClanGamesEvent(clanTag, season, capturedAt, window);
+  const deadline = event.scheduled_starts_at;
+  if (event.state !== "active" || (deadline && Date.now() >= Date.parse(deadline))) {
+    throw new Error("A captura do baseline desta edição está encerrada.");
+  }
 
   let capturedMembers = 0;
 
@@ -129,6 +139,11 @@ export async function captureClanGamesBaseline(
         throw new Error('Achievement "Games Champion" não encontrado.');
       }
 
+      const observedAt = new Date().toISOString();
+      if (deadline && observedAt >= deadline) {
+        throw new Error("A leitura foi concluída após a abertura da edição.");
+      }
+
       upsertClanGamesMemberBaseline({
         eventId: event.id,
 
@@ -139,7 +154,7 @@ export async function captureClanGamesBaseline(
 
         gamesChampionBaseline: gamesChampion.value,
 
-        capturedAt,
+        capturedAt: observedAt,
       });
 
       capturedMembers += 1;

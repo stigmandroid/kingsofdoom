@@ -185,7 +185,11 @@ export async function collectClanGamesEvent(
 export async function collectClanGames(): Promise<ClanGamesCollectorResult> {
   const collectedAt = new Date().toISOString();
 
-  const activeEvents = listActiveClanGamesEvents();
+  const activeEvents = listActiveClanGamesEvents().filter(
+    (event) =>
+      (!event.scheduled_starts_at || collectedAt >= event.scheduled_starts_at) &&
+      (!event.scheduled_ends_at || collectedAt < event.scheduled_ends_at),
+  );
 
   const events: ClanGamesCollectorEventResult[] = [];
 

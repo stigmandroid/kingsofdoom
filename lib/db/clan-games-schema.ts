@@ -197,6 +197,9 @@ export function initializeClanGamesSchema(database: DatabaseSync): void {
    * ========================================================
    */
 
+  addColumnIfMissing(database, "clan_games_events", "scheduled_starts_at", "TEXT");
+  addColumnIfMissing(database, "clan_games_events", "scheduled_ends_at", "TEXT");
+
   addColumnIfMissing(
     database,
     "clan_games_events",

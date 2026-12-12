@@ -115,9 +115,9 @@ export const townHallAssets = {
   },
   19: {
     src: "/town-halls/th-19.png",
-    alt: "Centro de Vila n\u00edvel 19",
-    scale: 1,
-    translateY: 0,
+    alt: "Centro de Vila nível 19",
+    scale: 1.8,
+    translateY: -3,
   },
 } as const satisfies Record<number, TownHallAsset>;
 

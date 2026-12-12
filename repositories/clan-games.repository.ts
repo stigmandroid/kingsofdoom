@@ -78,6 +78,7 @@ export type UpsertClanGamesMemberInput = {
   baselinePoints: number;
   gamesChampionBaseline: number | null;
   capturedAt: string;
+  refreshScheduledBaseline?: boolean;
 };
 
 /**
@@ -155,12 +156,25 @@ export function ensureClanGamesEvent(
 /**
  * Registra o baseline individual de um membro.
  *
- * O baseline manual nunca deve ser sobrescrito
- * automaticamente depois de definido.
+ * Preserva referências manuais e só atualiza referências agendadas antes da abertura.
  */
 export function upsertClanGamesMemberBaseline(
   input: UpsertClanGamesMemberInput,
 ): void {
+  const refresh = `
+    @refresh = 1
+    AND clan_games_members.baseline_points = 0
+    AND clan_games_members.current_points = 0
+    AND clan_games_members.final_rank IS NULL
+    AND clan_games_members.last_collected_at = clan_games_members.baseline_captured_at
+    AND clan_games_members.baseline_captured_at >= (
+      SELECT strftime('%Y-%m-%dT%H:%M:%fZ', scheduled_starts_at, '-1 hour')
+      FROM clan_games_events WHERE id = @eventId
+    )
+    AND clan_games_members.baseline_captured_at < excluded.baseline_captured_at
+    AND clan_games_members.games_champion_baseline <= excluded.games_champion_baseline
+  `;
+
   database
     .prepare(
       `
@@ -177,9 +191,13 @@ export function upsertClanGamesMemberBaseline(
         created_at,
         updated_at
       )
-      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+      SELECT @eventId, @playerTag, @playerName, @points, @points,
+        @achievement, @achievement, @capturedAt, @capturedAt, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       WHERE EXISTS (
-        SELECT 1 FROM clan_games_events WHERE id = ? AND state = 'active'
+        SELECT 1 FROM clan_games_events WHERE id = @eventId AND state = 'active'
+          AND (scheduled_starts_at IS NULL OR @capturedAt < scheduled_starts_at)
+          AND (@refresh = 0 OR (@capturedAt >= strftime('%Y-%m-%dT%H:%M:%fZ', scheduled_starts_at, '-1 hour')
+            AND julianday('now') < julianday(scheduled_starts_at)))
       )
 
       ON CONFLICT(clan_games_event_id, player_tag) DO UPDATE SET
@@ -188,44 +206,30 @@ export function upsertClanGamesMemberBaseline(
         baseline_points =
           clan_games_members.baseline_points,
 
-        games_champion_baseline =
-          COALESCE(
-            clan_games_members.games_champion_baseline,
-            excluded.games_champion_baseline
-          ),
+        games_champion_baseline = CASE WHEN ${refresh} THEN excluded.games_champion_baseline
+          ELSE COALESCE(clan_games_members.games_champion_baseline, excluded.games_champion_baseline) END,
 
-        games_champion_current =
-          COALESCE(
-            clan_games_members.games_champion_current,
-            excluded.games_champion_current
-          ),
+        games_champion_current = CASE WHEN ${refresh} THEN excluded.games_champion_current
+          ELSE COALESCE(clan_games_members.games_champion_current, excluded.games_champion_current) END,
 
-        baseline_captured_at =
-          COALESCE(
-            clan_games_members.baseline_captured_at,
-            excluded.baseline_captured_at
-          ),
+        baseline_captured_at = CASE WHEN ${refresh} THEN excluded.baseline_captured_at
+          ELSE COALESCE(clan_games_members.baseline_captured_at, excluded.baseline_captured_at) END,
 
-        last_collected_at = COALESCE(
-          clan_games_members.last_collected_at,
-          excluded.last_collected_at
-        ),
+        last_collected_at = CASE WHEN ${refresh} THEN excluded.last_collected_at
+          ELSE COALESCE(clan_games_members.last_collected_at, excluded.last_collected_at) END,
 
         updated_at = CURRENT_TIMESTAMP
     `,
     )
-    .run(
-      input.eventId,
-      input.playerTag,
-      input.playerName,
-      input.baselinePoints,
-      input.baselinePoints,
-      input.gamesChampionBaseline,
-      input.gamesChampionBaseline,
-      input.capturedAt,
-      input.capturedAt,
-      input.eventId,
-    );
+    .run({
+      eventId: input.eventId,
+      playerTag: input.playerTag,
+      playerName: input.playerName,
+      points: input.baselinePoints,
+      achievement: input.gamesChampionBaseline,
+      capturedAt: input.capturedAt,
+      refresh: Number(input.refreshScheduledBaseline === true),
+    });
 }
 
 /**

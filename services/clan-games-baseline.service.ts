@@ -135,7 +135,7 @@ export async function captureClanGamesBaseline(
         (achievement) => achievement.name === "Games Champion",
       );
 
-      if (!gamesChampion) {
+      if (!gamesChampion || !Number.isSafeInteger(gamesChampion.value) || gamesChampion.value < 0) {
         throw new Error('Achievement "Games Champion" não encontrado.');
       }
 
@@ -155,6 +155,7 @@ export async function captureClanGamesBaseline(
         gamesChampionBaseline: gamesChampion.value,
 
         capturedAt: observedAt,
+        refreshScheduledBaseline: window !== undefined,
       });
 
       capturedMembers += 1;

@@ -17,7 +17,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 21/09/2026
+ * 12/12/2026
  * ==========================================================
  */
 
@@ -145,10 +145,52 @@ export type RoadmapPhase = {
  */
 export const releases: Release[] = [
   {
+    version: "1.1.0",
+    title: "Arsenal do jogador e Jogos do Clã",
+    date: "2026-12-12",
+    current: true,
+    summary:
+      "O perfil do jogador ganha a aba de Equipes e um Arsenal completo. K.O.D. e K.O.D.rec passam a contar com uma rotina mensal para os Jogos do Clã.",
+
+    changes: [
+      {
+        type: "feature",
+        title: "Equipes no Arsenal",
+        description:
+          "A nova aba reúne as Equipes (Squads), com ícones próprios e indicação do nível ou do estado bloqueado.",
+      },
+      {
+        type: "improvement",
+        title: "Coleções completas em três idiomas",
+        description:
+          "As sete categorias exibem os itens do catálogo, inclusive os ainda bloqueados. Os nomes acompanham o idioma do site em português, inglês e espanhol.",
+      },
+      {
+        type: "feature",
+        title: "Portal Portátil, Machado Nevado e Feitiço Heroico",
+        description:
+          "O Arsenal inclui os novos assets e exibe o Machado Nevado entre os equipamentos lendários, antes dos épicos e comuns.",
+      },
+      {
+        type: "fix",
+        title: "Centro de Vila 19 nos cards",
+        description:
+          "O ícone do CV19 recebeu ajustes de tamanho e centralização nos cards de jogadores.",
+      },
+      {
+        type: "feature",
+        title: "Rotina mensal dos Jogos do Clã",
+        description:
+          "O site agenda referências antes da abertura, coleta pontuações a cada 15 minutos e reconcilia o resultado antes de arquivar. A primeira validação completa está prevista para a edição de dezembro.",
+      },
+    ],
+  },
+
+  {
     version: "1.0.0",
     title: "KODA Competitive Command Center",
     date: "2026-09-21",
-    current: true,
+    current: false,
     summary:
       "Transformação da página inicial no centro de inteligência competitiva do ecossistema Kings of Doom, conectando dados históricos de K.O.D. e K.O.D.rec à KODA para avaliar elegibilidade, classificar jogadores, sugerir escalações e identificar necessidades reais de recrutamento.",
 
@@ -2683,6 +2725,44 @@ export const releases: Release[] = [
  * de desenvolvimento.
  */
 export const roadmap: RoadmapPhase[] = [
+  {
+    phase: 0,
+    title: "Recrutamento — contato pelo WhatsApp",
+    status: "next",
+    description:
+      "Receber candidaturas em um único WhatsApp de recrutamento para K.O.D. e K.O.D.rec.",
+    items: [
+      {
+        title: "Botão Quero entrar no clã na navbar",
+        description:
+          "Abrir o WhatsApp de recrutamento com uma mensagem pronta para o jogador preencher nome no jogo, tag e Centro de Vila.",
+      },
+      {
+        title: "Avaliação pela liderança",
+        description:
+          "Avaliar a vila do jogador e as vagas disponíveis antes de indicar o clã.",
+      },
+    ],
+  },
+  {
+    phase: 7,
+    title: "CWL — elegibilidade, classificação geral e convocação excepcional",
+    status: "next",
+    description:
+      "Mostrar o desempenho de todos os membros e ajudar a preencher vagas sem reduzir a régua de elegibilidade.",
+    items: [
+      {
+        title: "Desempenho de todos os membros",
+        description:
+          "Exibir ataques válidos, utilização, médias e taxa de triplas. Indicar os critérios abaixo da meta e distinguir amostra insuficiente de baixo desempenho.",
+      },
+      {
+        title: "Convocação excepcional e linha de corte",
+        description:
+          "Priorizar os elegíveis e apresentar candidatos para vagas em aberto, com justificativas e decisão final da liderança. Validar a ordem de convocação com as duas últimas CWLs.",
+      },
+    ],
+  },
   {
     phase: 1,
     title: "War Intelligence — conclusão",

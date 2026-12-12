@@ -159,13 +159,15 @@ export function CwlStandings({ wars, leagueName }: CwlStandingsProps) {
                       #{index + 1}
                     </div>
 
-                    <Image
-                      src={standing.badgeUrl}
-                      alt={`Escudo do clã ${standing.name}`}
-                      width={48}
-                      height={48}
-                      className="h-11 w-11 shrink-0 object-contain"
-                    />
+                    {standing.badgeUrl && (
+                      <Image
+                        src={standing.badgeUrl}
+                        alt={`Escudo do clã ${standing.name}`}
+                        width={48}
+                        height={48}
+                        className="h-11 w-11 shrink-0 object-contain"
+                      />
+                    )}
 
                     <div className="min-w-0">
                       <p
@@ -278,13 +280,15 @@ export function CwlStandings({ wars, leagueName }: CwlStandingsProps) {
                   </div>
 
                   <div className="flex min-w-0 items-center gap-3">
-                    <Image
-                      src={standing.badgeUrl}
-                      alt={`Escudo do clã ${standing.name}`}
-                      width={48}
-                      height={48}
-                      className="h-11 w-11 shrink-0 object-contain"
-                    />
+                    {standing.badgeUrl && (
+                      <Image
+                        src={standing.badgeUrl}
+                        alt={`Escudo do clã ${standing.name}`}
+                        width={48}
+                        height={48}
+                        className="h-11 w-11 shrink-0 object-contain"
+                      />
+                    )}
 
                     <div className="min-w-0">
                       <p
@@ -348,7 +352,7 @@ function calculateStandings(wars: CwlRoundWar[]): CwlStanding[] {
     const created: CwlStanding = {
       tag: clan.tag,
       name: clan.name,
-      badgeUrl: clan.badgeUrls.medium,
+      badgeUrl: clan.badgeUrls?.medium ?? "",
 
       stars: 0,
       destruction: 0,

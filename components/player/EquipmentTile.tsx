@@ -94,7 +94,9 @@ export function EquipmentTile({ equipment }: EquipmentTileProps) {
    */
 
   const rarityBackgroundClasses =
-    asset?.rarity === "epic"
+    asset?.rarity === "legendary"
+      ? "bg-[linear-gradient(180deg,#997530_0%,#49341f_55%,#09111f_100%)]"
+      : asset?.rarity === "epic"
       ? [
           "bg-gradient-to-b",
           "from-fuchsia-500/38",

@@ -113,6 +113,12 @@ export const townHallAssets = {
     scale: 1.04,
     translateY: 1,
   },
+  19: {
+    src: "/town-halls/th-19.png",
+    alt: "Centro de Vila n\u00edvel 19",
+    scale: 1,
+    translateY: 0,
+  },
 } as const satisfies Record<number, TownHallAsset>;
 
 /**
@@ -240,7 +246,7 @@ export function getHeroAsset(
  * A raridade pertence ao catálogo visual e não deve ser
  * inferida pelo componente responsável pela apresentação.
  */
-export type EquipmentRarity = "common" | "epic";
+export type EquipmentRarity = "common" | "epic" | "legendary";
 
 /**
  * Representa um asset específico de equipamento de herói.
@@ -288,6 +294,11 @@ export const equipmentAssets: Record<string, EquipmentAsset> = {
     rarity: "epic",
   },
 
+  "Blizzard Axe": {
+    src: "/game-assets/equipment/blizzard-axe.png",
+    alt: "Blizzard Axe",
+    rarity: "legendary",
+  },
   "Spiky Ball": {
     src: "/game-assets/equipment/spiky-ball.png",
     alt: "Bola de Espinhos",
@@ -789,6 +800,10 @@ export const spellAssets: Record<string, GameAsset> = {
     alt: "Feitiço de Cura",
   },
 
+  "Heroic Spell": {
+    src: "/game-assets/spells/heroic-spell.png",
+    alt: "Feiti\u00e7o Heroico",
+  },
   "Rage Spell": {
     src: "/game-assets/spells/rage-spell.png",
     alt: "Feitiço de Fúria",

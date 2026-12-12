@@ -36,13 +36,13 @@
 
 # Última atualização:
 
-# 21/09/2026
+# 12/12/2026
 
 #
 
 # Versão:
 
-# v1.0.0
+# v1.1.0
 
 #
 
@@ -88,7 +88,7 @@ As funcionalidades descritas podem sofrer alterações conforme novas necessidad
 
 **Versão atual**
 
-`v1.0.0`
+`v1.1.0`
 
 **Fase do projeto**
 
@@ -97,6 +97,15 @@ As funcionalidades descritas podem sofrer alterações conforme novas necessidad
 **Objetivo atual**
 
 Consolidar a Home como centro de inteligência competitiva do ecossistema Kings of Doom, utilizando dados históricos de K.O.D. e K.O.D.rec para avaliar elegibilidade, classificar jogadores, sugerir formações competitivas e identificar objetivamente necessidades de recrutamento.
+
+---
+
+## Prioridades atuais
+
+1. **Recrutamento pelo WhatsApp.** Adicionar um único botão **Quero entrar no clã** à navbar. O candidato envia nome no jogo, tag e Centro de Vila. A liderança avalia a vila e as vagas antes de indicar um clã.
+2. **CWL: elegibilidade, classificação geral e convocação excepcional.** Manter a régua atual, mostrar o desempenho de todos e indicar candidatos para completar vagas, com decisão final da liderança.
+
+O perfil individual já integra Guerras, CWL, Jogos do Clã e Raid Weekend. O histórico completo com filtros, paginação e comparações permanece planejado.
 
 ---
 
@@ -326,7 +335,7 @@ Construir o primeiro Command Center dedicado à Liga de Guerras de Clãs, permit
 
 ⬜ Linha do tempo dos confrontos
 
-⬜ Página individual de cada guerra da CWL
+✅ Página individual de cada guerra da CWL
 
 ⬜ Medalhas e desempenho histórico dos clãs
 
@@ -346,9 +355,9 @@ Construir o primeiro Command Center dedicado à Liga de Guerras de Clãs, permit
 
 ⬜ Navegação para a Sala de Guerra da CWL
 
-⬜ Histórico das temporadas anteriores
+✅ Histórico das temporadas anteriores
 
-⬜ Persistência das temporadas encerradas
+✅ Persistência das temporadas encerradas
 
 ⬜ Estatísticas históricas da CWL
 
@@ -454,7 +463,7 @@ Transformar a Clash War League em uma verdadeira Sala de Guerra, permitindo acom
 
 ⬜ Histórico permanente de temporadas
 
-⬜ Persistência das temporadas encerradas
+✅ Persistência das temporadas encerradas
 
 ⬜ Estatísticas históricas da CWL
 
@@ -1004,19 +1013,19 @@ Transformar a Sala de Guerra em uma estrutura persistente de acompanhamento hist
 
 ### Próximas evoluções — War Intelligence
 
-⬜ Página completa do histórico de guerras
+✅ Página completa do histórico de guerras
 
 ⬜ Estatísticas gerais de vitórias, derrotas e empates
 
-⬜ Histórico individual de guerras por jogador
+✅ Histórico individual de guerras por jogador
 
-⬜ Taxa de 0★, 1★, 2★ e 3★ por jogador
+✅ Taxa de 0★, 1★, 2★ e 3★ por jogador
 
-⬜ Taxa de triplas por jogador
+✅ Taxa de triplas por jogador
 
-⬜ Média de estrelas por ataque
+✅ Média de estrelas por ataque
 
-⬜ Média de destruição por ataque
+✅ Média de destruição por ataque
 
 ⬜ Desempenho por Centro de Vila
 
@@ -1100,15 +1109,15 @@ Separar a gestão e consulta de membros do Dashboard principal e consolidar uma 
 
 ⬜ Ordenação por troféus, doações e posição
 
-⬜ Página individual do jogador
+✅ Página individual do jogador
 
-⬜ Histórico de participação em guerras
+✅ Histórico de participação em guerras
 
-⬜ Histórico de desempenho na CWL
+✅ Histórico de desempenho na CWL
 
-⬜ Integração futura com Raid Weekend
+✅ Integração com Raid Weekend
 
-⬜ Integração futura com Jogos do Clã
+✅ Integração com Jogos do Clã
 
 ---
 
@@ -1192,7 +1201,7 @@ Iniciar a construção dos perfis individuais dos jogadores e estabelecer a fund
 
 ⬜ Histórico de guerras por jogador
 
-⬜ Histórico de desempenho na CWL
+✅ Histórico de desempenho na CWL
 
 ⬜ Estatísticas ofensivas individuais
 
@@ -1432,7 +1441,7 @@ Revisar os assets já integrados ao perfil individual e corrigir elementos que a
 
 ### Status
 
-🟨 As correções de assets planejadas para 23/08/2026 não foram executadas devido à priorização da implementação da Liga de Troféus e da fundação histórica do Player Intelligence.
+✅ A v1.1.0 publicou as Equipes, o catálogo completo em três idiomas e os novos ícones. A revisão visual dos assets listados acima permanece pendente de confirmação.
 
 ---
 
@@ -1768,27 +1777,27 @@ Expandir o Event Intelligence para os Jogos do Clã, criando uma estrutura persi
 
 ### Próximas evoluções — Jogos do Clã
 
-⬜ Automatizar a preparação de cada nova edição antes do início dos Jogos do Clã
+🟨 Automatizar a preparação de cada nova edição antes do início dos Jogos do Clã — rotina instalada, primeira edição em validação.
 
-⬜ Capturar automaticamente o baseline antes do início de cada evento
+🟨 Capturar automaticamente o baseline antes do início de cada evento — rotina instalada, primeira edição em validação.
 
-⬜ Definir calendário/configuração confiável para identificação das datas dos Jogos do Clã
+✅ Configurar calendário mensal do site para os Jogos do Clã
 
 ⬜ Tratar de forma automática jogadores que entrarem no clã após o snapshot inicial
 
-⬜ Automatizar completamente o fechamento e arquivamento das próximas edições
+🟨 Automatizar completamente o fechamento e arquivamento das próximas edições — rotina instalada, primeira edição em validação.
 
-⬜ Integrar o histórico dos Jogos do Clã ao Player Intelligence
+✅ Integrar o histórico dos Jogos do Clã ao Player Intelligence
 
-⬜ Criar histórico individual de participações nos Jogos do Clã
+✅ Criar histórico individual de participações nos Jogos do Clã
 
-⬜ Criar estatísticas históricas de pontuação por jogador
+✅ Criar estatísticas históricas de pontuação por jogador
 
 ⬜ Criar comparativos entre temporadas dos Jogos do Clã
 
 ⬜ Criar indicadores de participação e consistência
 
-⬜ Criar histórico consolidado de eventos por jogador
+✅ Resumos históricos das quatro modalidades reunidos no perfil
 
 ### Próximas evoluções — Capital do Clã
 
@@ -2020,17 +2029,17 @@ Fortalecer a integridade do histórico de guerras e melhorar a experiência de c
 
 ---
 
-# ✅ v0.9.6 — COC Bot Verification Gateway
+# ✅ v0.9.6 — KODA Verification Gateway
 
 ## Objetivo
 
-Criar a primeira integração oficial entre o Kings of Doom Command Center e o COC Bot, utilizando o portal como camada web segura para fluxos iniciados pelo WhatsApp que exigem confirmação de identidade fora da conversa.
+Criar a primeira integração oficial entre o Kings of Doom Command Center e o KODA, utilizando o portal como camada web segura para fluxos iniciados pelo WhatsApp que exigem confirmação de identidade fora da conversa.
 
 ### Entregas concluídas
 
 ✅ Rota localizada para verificação de contas Clash
 
-✅ Página dedicada em `/[locale]/cocbot/verify/[token]`
+✅ Página dedicada em `/[locale]/koda/verify/[token]`
 
 ✅ Interface independente da Navbar e Footer do Command Center
 
@@ -2052,7 +2061,7 @@ Criar a primeira integração oficial entre o Kings of Doom Command Center e o C
 
 ✅ Estado de conta verificada
 
-✅ Sessões temporárias iniciadas pelo COC Bot
+✅ Sessões temporárias iniciadas pelo KODA
 
 ✅ Links individuais de verificação
 
@@ -2064,13 +2073,13 @@ Criar a primeira integração oficial entre o Kings of Doom Command Center e o C
 
 ✅ Traduções através do `next-intl`
 
-✅ Locale definido através da URL gerada pelo COC Bot
+✅ Locale definido através da URL gerada pelo KODA
 
 ✅ Gateway server-side para consulta de sessões
 
 ✅ Gateway server-side para confirmação da conta
 
-✅ Comunicação autenticada com a API privada do COC Bot
+✅ Comunicação autenticada com a API privada do KODA
 
 ✅ Segredo privado mantido exclusivamente no backend
 
@@ -2082,17 +2091,15 @@ Criar a primeira integração oficial entre o Kings of Doom Command Center e o C
 
 ### Validação de produção pendente
 
-🟨 Publicar as novas rotas no servidor de produção
+✅ Rotas de apresentação e verificação da KODA publicadas
 
-🟨 Configurar `COCBOT_PRIVATE_API_URL` no ambiente de produção
+🟨 Validar a configuração da URL e do segredo da API privada da KODA em produção
 
-🟨 Configurar `COCBOT_PRIVATE_API_SECRET` no ambiente de produção
-
-🟨 Confirmar comunicação `Command Center → COC Bot` através de `127.0.0.1:3100`
+🟨 Confirmar comunicação `Command Center → KODA` através de `127.0.0.1:3100`
 
 🟨 Validar abertura de um link real gerado pelo `/linkplayer`
 
-🟨 Validar consulta de uma sessão real do COC Bot
+🟨 Validar consulta de uma sessão real do KODA
 
 🟨 Validar envio de Clash API Token através do portal
 
@@ -2102,9 +2109,9 @@ Criar a primeira integração oficial entre o Kings of Doom Command Center e o C
 
 🟨 Validar experiência completa em dispositivo móvel
 
-### Próxima evolução — COC Bot Web Integration
+### Próxima evolução — KODA Web Integration
 
-✅ Adicionar identidade visual oficial do COC Bot à página
+✅ Adicionar identidade visual oficial do KODA à página
 
 ⬜ Refinar mensagens de erro retornadas pela API
 
@@ -2112,25 +2119,25 @@ Criar a primeira integração oficial entre o Kings of Doom Command Center e o C
 
 ⬜ Criar experiência específica para sessão já utilizada
 
-✅ Criar página pública de informações do COC Bot
+✅ Criar página pública de informações do KODA
 
-⬜ Integrar status operacional do COC Bot ao Command Center
+⬜ Integrar status operacional do KODA ao Command Center
 
 ⬜ Preparar futuras visualizações de contas vinculadas
 
 ⬜ Preparar futuras visualizações de clãs vinculados
 
-⬜ Preparar futura integração com tracking e eventos do COC Bot
+⬜ Preparar futura integração com tracking e eventos do KODA
 
-⬜ Preparar páginas públicas de Releases e Roadmap do COC Bot
+⬜ Preparar páginas públicas de Releases e Roadmap do KODA
 
 ---
 
-# 🟨 v0.9.7 — Player Arsenal Visual System & COC Bot Public Experience
+# 🟨 v0.9.7 — Player Arsenal Visual System & KODA Public Experience
 
 ## Objetivo
 
-Consolidar a linguagem visual do Arsenal do Jogador e transformar o COC Bot em uma superfície pública integrada ao Kings of Doom Command Center, preservando a experiência mobile-first e a separação arquitetural entre divulgação, navegação institucional e verificação segura de contas.
+Consolidar a linguagem visual do Arsenal do Jogador e transformar o KODA em uma superfície pública integrada ao Kings of Doom Command Center, preservando a experiência mobile-first e a separação arquitetural entre divulgação, navegação institucional e verificação segura de contas.
 
 ### Entregas concluídas
 
@@ -2158,29 +2165,29 @@ Consolidar a linguagem visual do Arsenal do Jogador e transformar o COC Bot em u
 
 ✅ Revisão dos nomes em Português do Brasil dos Pets
 
-✅ Primeira landing page pública do COC Bot em `/[locale]/cocbot`
+✅ Primeira landing page pública do KODA em `/[locale]/koda`
 
-✅ Desenvolvimento mobile-first da página pública do COC Bot
+✅ Desenvolvimento mobile-first da página pública do KODA
 
-✅ Integração do COC Bot à Navbar principal e ao menu mobile
+✅ Integração do KODA à Navbar principal e ao menu mobile
 
 ✅ Integração da landing ao Footer institucional do Command Center
 
-✅ Refinamento do `LocaleShell` para manter somente `/[locale]/cocbot/verify/[token]` fora da navegação institucional
+✅ Refinamento do `LocaleShell` para manter somente `/[locale]/koda/verify/[token]` fora da navegação institucional
 
 ✅ Separação explícita entre landing pública e fluxo seguro de verificação
 
-✅ Criação da identidade visual oficial do COC Bot
+✅ Criação da identidade visual oficial do KODA
 
-✅ Criação do logotipo oficial do COC Bot
+✅ Criação do logotipo oficial do KODA
 
 ✅ Criação de versão transparente do logotipo para utilização no site
 
 ✅ Integração do logotipo oficial ao Hero da landing
 
-✅ Criação de imagem oficial para o perfil do COC Bot no WhatsApp
+✅ Criação de imagem oficial para o perfil do KODA no WhatsApp
 
-✅ Consolidação da identidade visual dark navy, slate e dourado entre Command Center e COC Bot
+✅ Consolidação da identidade visual dark navy, slate e dourado entre Command Center e KODA
 
 ✅ Revisão dos nomes em Português do Brasil das Tropas
 
@@ -2196,23 +2203,23 @@ Consolidar a linguagem visual do Arsenal do Jogador e transformar o COC Bot em u
 
 ✅ Revisão visual final do Arsenal do Jogador em desktop e mobile
 
-### Próximas evoluções — COC Bot
+### Próximas evoluções — KODA
 
 ⬜ Refinar conteúdo e composição visual da landing pública
 
-⬜ Inserir screenshots reais das automações do COC Bot
+✅ Exemplos reais de automações no WhatsApp publicados na landing da KODA
 
 ⬜ Configurar CTA definitivo de contato pelo WhatsApp
 
 ⬜ Criar card visual completo do estado da conta do jogador
 
-⬜ Criar acompanhamento individual da Liga de Troféus pelo COC Bot
+⬜ Criar acompanhamento individual da Liga de Troféus pelo KODA
 
 ⬜ Expandir a experiência individual para Raid Weekend
 
 ⬜ Expandir a experiência individual para Jogos do Clã
 
-⬜ Integrar histórico e indicadores individuais do Player Intelligence ao COC Bot
+⬜ Integrar histórico e indicadores individuais do Player Intelligence ao KODA
 
 ---
 
@@ -2302,7 +2309,7 @@ Fortalecer o Passe de Temporada da CWL desde o encerramento da liga até a apres
 
 ## Objetivo
 
-Consolidar a transição pública do COC Bot para KODA — Kings of Doom Assistant — criando uma identidade própria, uma landing mais madura e uma apresentação clara das funcionalidades que conectam WhatsApp e Command Center.
+Consolidar a adoção pública da marca KODA — Kings of Doom Assistant — criando uma identidade própria, uma landing mais madura e uma apresentação clara das funcionalidades que conectam WhatsApp e Command Center.
 
 ### Entregas concluídas
 
@@ -2322,9 +2329,9 @@ Consolidar a transição pública do COC Bot para KODA — Kings of Doom Assista
 
 ✅ Comunicação explícita de que a KODA informa e organiza, sem automatizar jogabilidade
 
-✅ Substituição de “COC Bot” por “KODA” na navegação principal
+✅ KODA como nome exibido na navegação principal
 
-✅ Preservação da rota /[locale]/cocbot para compatibilidade
+✅ Migração da página pública para `/[locale]/koda`
 
 ✅ Manutenção da experiência responsiva em desktop e mobile
 
@@ -2334,7 +2341,7 @@ Consolidar a transição pública do COC Bot para KODA — Kings of Doom Assista
 
 ⬜ Expansão do acompanhamento da Liga Ranqueada
 
-⬜ Histórico individual de Guerra e CWL
+⬜ Levar os históricos individuais de Guerra e CWL à experiência da KODA
 
 ⬜ Integração progressiva de Raid Weekend e Jogos do Clã
 
@@ -2466,7 +2473,39 @@ Transformar a página inicial do Kings of Doom Command Center em um centro real 
 
 ---
 
-# 🟨 v1.0.1 — Competitive Ranking & Explainability
+# ✅ v1.1.0 — Arsenal do jogador e Jogos do Clã
+
+✅ Aba de Equipes (Squads), coleções completas e indicação de itens bloqueados no Arsenal.
+
+✅ Nomes do Arsenal em português, inglês e espanhol.
+
+✅ Assets do CV19, do Feitiço Heroico, do Machado Nevado e do Portal Portátil em produção.
+
+✅ Rotina mensal dos Jogos do Clã instalada para K.O.D. e K.O.D.rec.
+
+🟨 Validar preparação, coleta e fechamento na primeira edição real, em dezembro de 2026.
+
+⬜ Integrar ao site o acompanhamento de entradas, saídas e transferências durante a edição.
+
+---
+
+# 🟨 Prioridade 1 — Recrutamento pelo WhatsApp
+
+⬜ Adicionar o botão **Quero entrar no clã** à navbar do site, com um único contato de recrutamento.
+
+⬜ Abrir o WhatsApp do recrutamento com uma mensagem pronta para preencher nome no jogo, tag e nível do Centro de Vila.
+
+⬜ A liderança avalia a vila e as vagas disponíveis e indica o clã ao jogador.
+
+---
+
+# 🟨 Prioridade 2 — CWL: elegibilidade, classificação geral e convocação excepcional
+
+Manter os critérios de elegibilidade vigentes: 12 ataques competitivos válidos, 90% de utilização dos ataques, média de 2,60 estrelas e 90% de destruição.
+
+1. Exibir o desempenho de todos os membros, inclusive quem tem amostra insuficiente ou ficou abaixo da meta, com os motivos por critério.
+2. Priorizar os elegíveis na escalação. Para vagas em aberto, apresentar uma ordem de convocação excepcional com justificativas e decisão final da liderança.
+3. Validar a ordem com as duas últimas CWLs antes de definir como equilibrar presença, desempenho e tamanho da amostra.
 
 ## Objetivo
 
@@ -2538,25 +2577,23 @@ Criar ferramentas para facilitar a administração de comunidades.
 
 ---
 
-# 🎉 v1.0.0 — First Stable Release
+# Evolução da versão estável
 
 ## Objetivo
 
-Disponibilizar a primeira versão estável do Kings of Doom Command Center.
+Consolidar a versão estável do Kings of Doom Command Center e acompanhar as melhorias transversais.
 
-### Funcionalidades previstas
+### Entregas e melhorias
 
-⬜ Dashboard completo
+✅ Home competitiva e Sala de Guerra
 
-⬜ Sala de Guerra
+🟨 Gestão de membros: listagem e perfis disponíveis, ferramentas administrativas planejadas
 
-⬜ Gestão de membros
+🟨 Histórico: resumos disponíveis, consulta completa com filtros planejada
 
-⬜ Histórico
+⬜ Expandir analytics
 
-⬜ Analytics
-
-⬜ Internacionalização
+🟨 Internacionalização: Arsenal em três idiomas, demais fluxos em revisão
 
 ⬜ Arquitetura modular
 
@@ -2644,9 +2681,9 @@ Expandir o Kings of Doom Command Center como plataforma integrada a serviços, a
 
 Planejamento
 
-🟨 WhatsApp através do COC Bot
+🟨 WhatsApp através do KODA
 
-⬜ Expansão da integração Command Center ↔ COC Bot
+⬜ Expansão da integração Command Center ↔ KODA
 
 ⬜ Discord
 

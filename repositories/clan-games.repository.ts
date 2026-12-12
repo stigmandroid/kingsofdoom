@@ -169,7 +169,10 @@ export function upsertClanGamesMemberBaseline(
         created_at,
         updated_at
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+      SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+      WHERE EXISTS (
+        SELECT 1 FROM clan_games_events WHERE id = ? AND state = 'active'
+      )
 
       ON CONFLICT(clan_games_event_id, player_tag) DO UPDATE SET
         player_name = excluded.player_name,
@@ -185,8 +188,8 @@ export function upsertClanGamesMemberBaseline(
 
         games_champion_current =
           COALESCE(
-            excluded.games_champion_current,
-            clan_games_members.games_champion_current
+            clan_games_members.games_champion_current,
+            excluded.games_champion_current
           ),
 
         baseline_captured_at =
@@ -195,7 +198,10 @@ export function upsertClanGamesMemberBaseline(
             excluded.baseline_captured_at
           ),
 
-        last_collected_at = excluded.last_collected_at,
+        last_collected_at = COALESCE(
+          clan_games_members.last_collected_at,
+          excluded.last_collected_at
+        ),
 
         updated_at = CURRENT_TIMESTAMP
     `,
@@ -210,6 +216,7 @@ export function upsertClanGamesMemberBaseline(
       input.gamesChampionBaseline,
       input.capturedAt,
       input.capturedAt,
+      input.eventId,
     );
 }
 
@@ -223,6 +230,10 @@ export function updateClanGamesMemberSnapshot(
   gamesChampionCurrent: number,
   collectedAt: string,
 ): void {
+  if (!Number.isSafeInteger(gamesChampionCurrent) || gamesChampionCurrent < 0) {
+    throw new Error("Valor inválido para a conquista Games Champion.");
+  }
+
   const member = database
     .prepare(
       `
@@ -237,6 +248,13 @@ export function updateClanGamesMemberSnapshot(
 
   if (!member) {
     return;
+  }
+
+  if (
+    member.games_champion_current !== null &&
+    gamesChampionCurrent < member.games_champion_current
+  ) {
+    throw new Error("A leitura de Games Champion regrediu.");
   }
 
   const baselineAchievement =
@@ -257,9 +275,23 @@ export function updateClanGamesMemberSnapshot(
         updated_at = CURRENT_TIMESTAMP
       WHERE clan_games_event_id = ?
         AND player_tag = ?
+        AND (last_collected_at IS NULL OR last_collected_at <= ?)
+        AND (games_champion_current IS NULL OR games_champion_current <= ?)
+        AND EXISTS (
+          SELECT 1 FROM clan_games_events
+          WHERE id = clan_games_members.clan_games_event_id AND state = 'active'
+        )
     `,
     )
-    .run(gamesChampionCurrent, currentPoints, collectedAt, eventId, playerTag);
+    .run(
+      gamesChampionCurrent,
+      currentPoints,
+      collectedAt,
+      eventId,
+      playerTag,
+      collectedAt,
+      gamesChampionCurrent,
+    );
 }
 
 /**

@@ -61,6 +61,7 @@ import type { PlayerHeroEquipment } from "@/types/player";
  */
 
 type EquipmentTileProps = {
+  displayName?: string;
   equipment: PlayerHeroEquipment;
 };
 
@@ -70,7 +71,7 @@ type EquipmentTileProps = {
  * ==========================================================
  */
 
-export function EquipmentTile({ equipment }: EquipmentTileProps) {
+export function EquipmentTile({ equipment, displayName }: EquipmentTileProps) {
   /**
    * Recupera o asset correspondente ao equipamento.
    */
@@ -183,7 +184,7 @@ export function EquipmentTile({ equipment }: EquipmentTileProps) {
         {asset ? (
           <Image
             src={asset.src}
-            alt={asset.alt}
+            alt={displayName ?? asset.alt}
             fill
             sizes="96px"
             className="object-contain p-1 transition duration-300 group-hover:scale-105"
@@ -212,7 +213,7 @@ export function EquipmentTile({ equipment }: EquipmentTileProps) {
 
         <span
           className={[
-            "absolute bottom-1 right-1 flex min-w-7",
+            "absolute bottom-1 left-1 flex min-w-7",
             "items-center justify-center rounded-lg border",
             "px-1.5 py-1 text-xs font-black",
             "shadow-lg transition-all duration-300",
@@ -232,9 +233,9 @@ export function EquipmentTile({ equipment }: EquipmentTileProps) {
       <p
         translate="no"
         className="notranslate mt-2 truncate text-xs font-bold text-slate-300"
-        title={asset?.alt ?? equipment.name}
+        title={displayName ?? asset?.alt ?? equipment.name}
       >
-        {asset?.alt ?? equipment.name}
+        {displayName ?? asset?.alt ?? equipment.name}
       </p>
     </article>
   );

@@ -50,6 +50,7 @@
  * ==========================================================
  */
 
+import { useTranslations } from "next-intl";
 import { type ReactNode, useState } from "react";
 
 /**
@@ -62,6 +63,7 @@ export type ArmyTabId =
   | "heroes"
   | "equipment"
   | "troops"
+  | "squads"
   | "spells"
   | "siege"
   | "pets";
@@ -70,6 +72,7 @@ type ArmyTabsProps = {
   heroes: ReactNode;
   equipment: ReactNode;
   troops: ReactNode;
+  squads: ReactNode;
   spells: ReactNode;
   siege: ReactNode;
   pets: ReactNode;
@@ -77,7 +80,6 @@ type ArmyTabsProps = {
 
 type ArmyTab = {
   id: ArmyTabId;
-  label: string;
 };
 
 /**
@@ -89,27 +91,24 @@ type ArmyTab = {
 const tabs: ArmyTab[] = [
   {
     id: "heroes",
-    label: "Heróis",
   },
   {
     id: "equipment",
-    label: "Equipamentos",
   },
   {
     id: "troops",
-    label: "Tropas",
+  },
+  {
+    id: "squads",
   },
   {
     id: "spells",
-    label: "Feitiços",
   },
   {
     id: "siege",
-    label: "Cerco",
   },
   {
     id: "pets",
-    label: "Pets",
   },
 ];
 
@@ -123,10 +122,12 @@ export default function ArmyTabs({
   heroes,
   equipment,
   troops,
+  squads,
   spells,
   siege,
   pets,
 }: ArmyTabsProps) {
+  const t = useTranslations("Arsenal");
   const [activeTab, setActiveTab] = useState<ArmyTabId>("heroes");
 
   /**
@@ -139,6 +140,7 @@ export default function ArmyTabs({
     heroes,
     equipment,
     troops,
+    squads,
     spells,
     siege,
     pets,
@@ -155,15 +157,15 @@ export default function ArmyTabs({
 
         <div className="mb-6">
           <p className="text-xs font-semibold uppercase tracking-[0.24em] text-amber-400">
-            Exército
+            {t("eyebrow")}
           </p>
 
           <h2 className="mt-2 text-2xl font-bold text-slate-50 sm:text-3xl">
-            Arsenal do jogador
+            {t("title")}
           </h2>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-            Consulte o progresso atual de cada categoria do exército.
+            {t("description")}
           </p>
         </div>
 
@@ -184,7 +186,7 @@ export default function ArmyTabs({
         <div
           className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:justify-center md:gap-2.5"
           role="tablist"
-          aria-label="Categorias do exército"
+          aria-label={t("categories")}
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -203,7 +205,7 @@ export default function ArmyTabs({
                     : "border-slate-800 bg-slate-950/30 text-slate-400 hover:border-slate-700 hover:bg-slate-900/50 hover:text-slate-100",
                 ].join(" ")}
               >
-                <span className="whitespace-nowrap">{tab.label}</span>
+                <span className="whitespace-nowrap">{t(`tabs.${tab.id}`)}</span>
               </button>
             );
           })}

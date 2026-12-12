@@ -45,6 +45,7 @@ import Image from "next/image";
 import { getPetAsset } from "@/config/assets";
 
 type PetTileProps = {
+  displayName?: string;
   /**
    * Pet retornado pela Player API.
    */
@@ -65,7 +66,7 @@ type PetTileProps = {
 /**
  * Renderiza um Pet em formato visual compacto.
  */
-export function PetTile({ pet }: PetTileProps) {
+export function PetTile({ pet, displayName }: PetTileProps) {
   /**
    * Recupera o asset correspondente.
    */
@@ -150,7 +151,7 @@ export function PetTile({ pet }: PetTileProps) {
           >
             <Image
               src={asset.src}
-              alt={asset.alt}
+              alt={displayName ?? asset.alt}
               fill
               sizes="96px"
               className="object-contain p-1"
@@ -173,7 +174,7 @@ export function PetTile({ pet }: PetTileProps) {
 
         <span
           className={[
-            "absolute bottom-1 right-1 flex min-w-7",
+            "absolute bottom-1 left-1 flex min-w-7",
             "items-center justify-center rounded-lg border",
             "px-1.5 py-1 text-xs font-black",
             "shadow-lg transition-all duration-300",
@@ -193,9 +194,9 @@ export function PetTile({ pet }: PetTileProps) {
       <p
         translate="no"
         className="notranslate mt-2 truncate text-xs font-bold text-slate-300"
-        title={asset?.alt ?? pet.name}
+        title={displayName ?? asset?.alt ?? pet.name}
       >
-        {asset?.alt ?? pet.name}
+        {displayName ?? asset?.alt ?? pet.name}
       </p>
     </article>
   );

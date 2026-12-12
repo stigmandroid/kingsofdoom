@@ -46,6 +46,7 @@ import Image from "next/image";
 import { getSiegeMachineAsset } from "@/config/assets";
 
 type SiegeMachineTileProps = {
+  displayName?: string;
   /**
    * Máquina retornada pela Player API.
    */
@@ -66,7 +67,7 @@ type SiegeMachineTileProps = {
 /**
  * Renderiza uma Máquina de Cerco em formato visual compacto.
  */
-export function SiegeMachineTile({ siegeMachine }: SiegeMachineTileProps) {
+export function SiegeMachineTile({ siegeMachine, displayName }: SiegeMachineTileProps) {
   /**
    * Recupera o asset correspondente.
    */
@@ -141,7 +142,7 @@ export function SiegeMachineTile({ siegeMachine }: SiegeMachineTileProps) {
         {asset ? (
           <Image
             src={asset.src}
-            alt={asset.alt}
+            alt={displayName ?? asset.alt}
             fill
             sizes="96px"
             className="object-contain p-1 transition duration-300 group-hover:scale-105"
@@ -163,7 +164,7 @@ export function SiegeMachineTile({ siegeMachine }: SiegeMachineTileProps) {
 
         <span
           className={[
-            "absolute bottom-1 right-1 flex min-w-7",
+            "absolute bottom-1 left-1 flex min-w-7",
             "items-center justify-center rounded-lg border",
             "px-1.5 py-1 text-xs font-black",
             "shadow-lg transition-all duration-300",
@@ -183,9 +184,9 @@ export function SiegeMachineTile({ siegeMachine }: SiegeMachineTileProps) {
       <p
         translate="no"
         className="notranslate mt-2 truncate text-xs font-bold text-slate-300"
-        title={asset?.alt ?? siegeMachine.name}
+        title={displayName ?? asset?.alt ?? siegeMachine.name}
       >
-        {asset?.alt ?? siegeMachine.name}
+        {displayName ?? asset?.alt ?? siegeMachine.name}
       </p>
     </article>
   );

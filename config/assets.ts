@@ -294,9 +294,15 @@ export const equipmentAssets: Record<string, EquipmentAsset> = {
     rarity: "epic",
   },
 
+  "Portal Pendant": {
+    src: "/game-assets/equipment/portal-pendant.png",
+    alt: "Portal Portátil",
+    rarity: "epic",
+  },
+
   "Blizzard Axe": {
     src: "/game-assets/equipment/blizzard-axe.png",
-    alt: "Blizzard Axe",
+    alt: "Machado Nevado",
     rarity: "legendary",
   },
   "Spiky Ball": {
@@ -767,6 +773,21 @@ export const troopAssets: Record<string, GameAsset> = {
 /**
  * Recupera o asset visual correspondente à tropa.
  */
+export const squadAssets: Record<string, GameAsset> = {
+  "Barch Squad": { src: "/game-assets/squads/barcher-squad.png", alt: "Barch Squad" },
+  "Giant Wizard Squad": { src: "/game-assets/squads/giant-wizard-squad.png", alt: "Giant Wizard Squad" },
+  "Wall Breaker Squad": { src: "/game-assets/squads/wall-breaker-squad.png", alt: "Wall Breaker Squad" },
+  "Minion Squad": { src: "/game-assets/squads/minion-squad.png", alt: "Minion Squad" },
+  "Balloon Squad": { src: "/game-assets/squads/balloon-squad.png", alt: "Balloon Squad" },
+  "Golem Witch Squad": { src: "/game-assets/squads/golem-witch-squad.png", alt: "Golem Witch Squad" },
+  "Hog Rider Squad": { src: "/game-assets/squads/hog-rider-squad.png", alt: "Hog Rider Squad" },
+  "Miner Squad": { src: "/game-assets/squads/miner-squad.png", alt: "Miner Squad" },
+  "Healer Squad": { src: "/game-assets/squads/healer-squad.png", alt: "Healer Squad" },
+  "P.E.K.K.A Titan Squad": { src: "/game-assets/squads/pekka-etitan-squad.png", alt: "P.E.K.K.A Titan Squad" },
+  "Dragons Squad": { src: "/game-assets/squads/dragon-squad.png", alt: "Dragons Squad" },
+  "Baby Dragon Squad": { src: "/game-assets/squads/baby-dragon-squad.png", alt: "Baby Dragon Squad" },
+};
+
 export function getTroopAsset(
   troopName: string | undefined,
 ): GameAsset | undefined {
@@ -774,7 +795,7 @@ export function getTroopAsset(
     return undefined;
   }
 
-  return troopAssets[troopName];
+  return troopAssets[troopName] ?? squadAssets[troopName];
 }
 
 /**

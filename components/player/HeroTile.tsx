@@ -59,6 +59,7 @@ import type { PlayerHero } from "@/types/player";
  */
 
 type HeroTileProps = {
+  displayName?: string;
   /**
    * Dados atuais do herói retornados pela Player API.
    */
@@ -71,7 +72,7 @@ type HeroTileProps = {
  * ==========================================================
  */
 
-export function HeroTile({ hero }: HeroTileProps) {
+export function HeroTile({ hero, displayName }: HeroTileProps) {
   /**
    * Recupera o recurso gráfico correspondente ao nome
    * retornado pela API.
@@ -132,7 +133,7 @@ export function HeroTile({ hero }: HeroTileProps) {
 
   const levelBadgeClassName = isMax
     ? [
-        "absolute bottom-1 right-1 z-10 flex min-w-7",
+        "absolute bottom-1 left-1 z-10 flex min-w-7",
         "items-center justify-center rounded-lg border",
         "border-[#FACC15]/90",
         "bg-slate-950/95",
@@ -144,7 +145,7 @@ export function HeroTile({ hero }: HeroTileProps) {
         "group-hover:shadow-[0_0_14px_rgba(250,204,21,0.30)]",
       ].join(" ")
     : [
-        "absolute bottom-1 right-1 z-10 flex min-w-7",
+        "absolute bottom-1 left-1 z-10 flex min-w-7",
         "items-center justify-center rounded-lg border",
         "border-slate-700",
         "bg-slate-950/90",
@@ -190,7 +191,7 @@ export function HeroTile({ hero }: HeroTileProps) {
             >
               <Image
                 src={asset.src}
-                alt={asset.alt}
+                alt={displayName ?? asset.alt}
                 fill
                 sizes="112px"
                 className="object-contain p-1"
@@ -225,7 +226,7 @@ export function HeroTile({ hero }: HeroTileProps) {
         translate="no"
         className="notranslate mt-3 truncate text-sm font-black text-slate-50"
       >
-        {asset?.alt ?? hero.name ?? "Herói"}
+        {displayName ?? asset?.alt ?? hero.name ?? "Herói"}
       </p>
 
       {/**

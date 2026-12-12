@@ -38,7 +38,13 @@
  * ==========================================================
  */
 
+import {
+  equipmentAssets, heroAssets, petAssets, siegeMachineAssets,
+  spellAssets, squadAssets, troopAssets,
+} from "@/config/assets";
+import { ArsenalCollection } from "@/components/player/ArsenalCollection";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import ArmyTabs from "@/components/player/ArmyTabs";
 import { notFound } from "next/navigation";
 
@@ -65,8 +71,6 @@ import { getPlayerClanGamesHistory } from "@/services/player-clan-games-history.
 import { PlayerRaidHistoryPanel } from "@/components/player/PlayerRaidHistoryPanel";
 import { getPlayerRaidHistory } from "@/services/player-raid-history.service";
 
-import type { PlayerHero } from "@/types/player";
-
 type PlayerProfilePageProps = {
   params: Promise<{
     locale: string;
@@ -76,20 +80,6 @@ type PlayerProfilePageProps = {
 };
 
 const numberFormatter = new Intl.NumberFormat("pt-BR");
-
-/**
- * Heróis que pertencem à Vila Principal.
- *
- * A API também retorna heróis da Base do Construtor
- * no mesmo array.
- */
-function getHomeHeroes(heroes: PlayerHero[] | undefined): PlayerHero[] {
-  if (!heroes) {
-    return [];
-  }
-
-  return heroes.filter((hero) => hero.village === "home" && Boolean(hero.name));
-}
 
 /**
  * Normaliza tags da Clash API e da URL para permitir
@@ -211,11 +201,6 @@ export default async function PlayerProfilePage({
   const bestSeason = player.legendStatistics?.bestSeason;
 
   /**
-   * Heróis da Vila Principal.
-   */
-  const homeHeroes = getHomeHeroes(player.heroes);
-
-  /**
    * ========================================================
    * BATALHAS REAIS DA LIGA DE TROFÉUS
    * ========================================================
@@ -236,117 +221,16 @@ export default async function PlayerProfilePage({
     );
   }
 
-  /**
-   * ========================================================
-   * TROPAS DA VILA PRINCIPAL
-   * ========================================================
-   *
-   * O endpoint de jogador mistura no mesmo array:
-   * • tropas normais;
-   * • supertropas;
-   * • máquinas de cerco;
-   * • pets;
-   * • unidades da Base do Construtor.
-   *
-   * Por esse motivo, mantemos uma lista explícita das tropas
-   * que pertencem à seção principal do exército.
-   */
-  const homeVillageTroopNames = new Set([
-    "Barbarian",
-    "Archer",
-    "Goblin",
-    "Giant",
-    "Wall Breaker",
-    "Balloon",
-    "Wizard",
-    "Healer",
-    "Dragon",
-    "P.E.K.K.A",
-    "Minion",
-    "Hog Rider",
-    "Valkyrie",
-    "Golem",
-    "Witch",
-    "Lava Hound",
-    "Bowler",
-    "Baby Dragon",
-    "Miner",
-    "Yeti",
-    "Ice Golem",
-    "Electro Dragon",
-    "Dragon Rider",
-    "Headhunter",
-    "Electro Titan",
-    "Apprentice Warden",
-    "Root Rider",
-    "Druid",
-    "Thrower",
-    "Furnace",
-    "Meteor Golem",
-    "Ruin Witch",
-  ]);
-
-  const homeVillageTroops =
-    player.troops?.filter(
-      (troop) =>
-        troop.village === "home" && homeVillageTroopNames.has(troop.name),
-    ) ?? [];
-
-  /**
-   * ========================================================
-   * MÁQUINAS DE CERCO
-   * ========================================================
-   *
-   * A Player API devolve as Máquinas de Cerco dentro do
-   * mesmo array utilizado para tropas e pets.
-   *
-   * Mantemos uma lista explícita para separar somente as
-   * unidades pertencentes a esta categoria.
-   */
-  const siegeMachineNames = new Set([
-    "Wall Wrecker",
-    "Battle Blimp",
-    "Stone Slammer",
-    "Siege Barracks",
-    "Log Launcher",
-    "Flame Flinger",
-    "Battle Drill",
-    "Troop Launcher",
-    "Sky Wagon",
-  ]);
-
-  const siegeMachines =
-    player.troops?.filter(
-      (troop) => troop.village === "home" && siegeMachineNames.has(troop.name),
-    ) ?? [];
-
-  /**
-   * ========================================================
-   * PETS
-   * ========================================================
-   *
-   * A Player API retorna os Pets dentro do mesmo array
-   * utilizado para tropas e máquinas.
-   */
-  const petNames = new Set([
-    "L.A.S.S.I",
-    "Mighty Yak",
-    "Electro Owl",
-    "Unicorn",
-    "Phoenix",
-    "Poison Lizard",
-    "Diggy",
-    "Frosty",
-    "Spirit Fox",
-    "Angry Jelly",
-    "Sneezy",
-    "Greedy Raven",
-  ]);
-
-  const pets =
-    player.troops?.filter(
-      (troop) => troop.village === "home" && petNames.has(troop.name),
-    ) ?? [];
+  const rarityOrder = { legendary: 0, epic: 1, common: 2 };
+  const orderedEquipment = Object.entries(equipmentAssets).sort(
+    ([, a], [, b]) => rarityOrder[a.rarity] - rarityOrder[b.rarity],
+  );
+  const tArsenal = await getTranslations({ locale, namespace: "Arsenal" });
+  const lockedLabel = tArsenal("locked");
+  const getItemLabel = (name: string, fallback: string) => {
+    const key = `items.${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+    return tArsenal.has(key) ? tArsenal(key) : fallback;
+  };
 
   /**
    * ========================================================
@@ -633,7 +517,7 @@ export default async function PlayerProfilePage({
        * EXÉRCITO
        * ======================================================
        *
-       * As seis categorias principais do exército são
+       * As sete categorias principais do exército são
        * apresentadas dentro de uma única área navegável.
        *
        * Isso reduz o comprimento da página sem remover
@@ -642,75 +526,68 @@ export default async function PlayerProfilePage({
 
       <ArmyTabs
         heroes={
-          homeHeroes.length > 0 ? (
-            <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-6">
-              {homeHeroes.map((hero) => (
-                <HeroTile key={hero.name} hero={hero} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhum herói da Vila Principal foi retornado pela API." />
-          )
+          <ArsenalCollection
+            assets={Object.entries(heroAssets)}
+            items={player.heroes}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            heroLayout
+            renderUnlocked={(item, label) => <HeroTile hero={item} displayName={label} />}
+          />
         }
         equipment={
-          player.heroEquipment && player.heroEquipment.length > 0 ? (
-            <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {player.heroEquipment.map((equipment) => (
-                <EquipmentTile key={equipment.name} equipment={equipment} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhum equipamento de herói foi retornado pela API." />
-          )
+          <ArsenalCollection
+            assets={orderedEquipment}
+            items={player.heroEquipment}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <EquipmentTile equipment={item} displayName={label} />}
+          />
         }
         troops={
-          homeVillageTroops.length > 0 ? (
-            <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {homeVillageTroops.map((troop) => (
-                <TroopTile key={troop.name} troop={troop} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhuma tropa da Vila Principal foi retornada pela API." />
-          )
+          <ArsenalCollection
+            assets={Object.entries(troopAssets)}
+            items={player.troops}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <TroopTile troop={item} displayName={label} />}
+          />
+        }
+        squads={
+          <ArsenalCollection
+            assets={Object.entries(squadAssets)}
+            items={player.troops}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <TroopTile troop={item} displayName={label} />}
+          />
         }
         spells={
-          player.spells && player.spells.length > 0 ? (
-            <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {player.spells
-                .filter((spell) => spell.village === "home")
-                .map((spell) => (
-                  <SpellTile key={spell.name} spell={spell} />
-                ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhum feitiço da Vila Principal foi retornado pela API." />
-          )
+          <ArsenalCollection
+            assets={Object.entries(spellAssets)}
+            items={player.spells}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <SpellTile spell={item} displayName={label} />}
+          />
         }
         siege={
-          siegeMachines.length > 0 ? (
-            <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {siegeMachines.map((siegeMachine) => (
-                <SiegeMachineTile
-                  key={siegeMachine.name}
-                  siegeMachine={siegeMachine}
-                />
-              ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhuma Máquina de Cerco foi retornada pela API." />
-          )
+          <ArsenalCollection
+            assets={Object.entries(siegeMachineAssets)}
+            items={player.troops}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <SiegeMachineTile siegeMachine={item} displayName={label} />}
+          />
         }
         pets={
-          pets.length > 0 ? (
-            <div className="grid grid-cols-4 gap-x-3 gap-y-5 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
-              {pets.map((pet) => (
-                <PetTile key={pet.name} pet={pet} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState text="Nenhum Pet foi retornado pela API." />
-          )
+          <ArsenalCollection
+            assets={Object.entries(petAssets)}
+            items={player.troops}
+            lockedLabel={lockedLabel}
+            getItemLabel={getItemLabel}
+            renderUnlocked={(item, label) => <PetTile pet={item} displayName={label} />}
+          />
         }
       />
 
@@ -827,14 +704,6 @@ function FutureModule({
       <p className="font-black text-white">{title}</p>
 
       <p className="mt-2 text-sm leading-6 text-slate-500">{description}</p>
-    </div>
-  );
-}
-
-function EmptyState({ text }: { text: string }) {
-  return (
-    <div className="mt-6 rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 px-5 py-10 text-center text-sm text-slate-500">
-      {text}
     </div>
   );
 }

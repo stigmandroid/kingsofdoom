@@ -44,6 +44,7 @@ import Image from "next/image";
 import { getSpellAsset } from "@/config/assets";
 
 type SpellTileProps = {
+  displayName?: string;
   /**
    * Feitiço retornado pela Player API.
    */
@@ -58,7 +59,7 @@ type SpellTileProps = {
 /**
  * Renderiza um feitiço em formato visual compacto.
  */
-export function SpellTile({ spell }: SpellTileProps) {
+export function SpellTile({ spell, displayName }: SpellTileProps) {
   /**
    * Recupera o asset correspondente ao feitiço.
    */
@@ -100,7 +101,7 @@ export function SpellTile({ spell }: SpellTileProps) {
         {asset ? (
           <Image
             src={asset.src}
-            alt={asset.alt}
+            alt={displayName ?? asset.alt}
             fill
             sizes="96px"
             className="object-contain p-1 transition duration-300 group-hover:scale-105"
@@ -116,7 +117,7 @@ export function SpellTile({ spell }: SpellTileProps) {
 
         <span
           className={[
-            "absolute bottom-1 right-1 flex min-w-7 items-center justify-center rounded-lg border px-1.5 py-1 text-xs font-black shadow-lg transition duration-300",
+            "absolute bottom-1 left-1 flex min-w-7 items-center justify-center rounded-lg border px-1.5 py-1 text-xs font-black shadow-lg transition duration-300",
             levelClasses,
           ].join(" ")}
         >
@@ -127,9 +128,9 @@ export function SpellTile({ spell }: SpellTileProps) {
       <p
         translate="no"
         className="notranslate mt-2 truncate text-xs font-bold text-slate-300"
-        title={asset?.alt ?? spell.name}
+        title={displayName ?? asset?.alt ?? spell.name}
       >
-        {asset?.alt ?? spell.name}
+        {displayName ?? asset?.alt ?? spell.name}
       </p>
     </article>
   );

@@ -47,6 +47,7 @@ import Image from "next/image";
 import { getTroopAsset } from "@/config/assets";
 
 type TroopTileProps = {
+  displayName?: string;
   troop: {
     name: string;
     level: number;
@@ -61,7 +62,7 @@ type TroopTileProps = {
  * ==========================================================
  */
 
-export function TroopTile({ troop }: TroopTileProps) {
+export function TroopTile({ troop, displayName }: TroopTileProps) {
   /**
    * Recupera o asset correspondente à tropa.
    */
@@ -154,7 +155,8 @@ export function TroopTile({ troop }: TroopTileProps) {
           >
             <Image
               src={asset.src}
-              alt={asset.alt}
+              alt={displayName ?? asset.alt}
+              unoptimized={asset.src === "/game-assets/squads/golem-witch-squad.png"}
               fill
               sizes="96px"
               className="object-contain p-1"
@@ -177,7 +179,7 @@ export function TroopTile({ troop }: TroopTileProps) {
 
         <span
           className={[
-            "absolute bottom-1 right-1 z-10 flex min-w-7",
+            "absolute bottom-1 left-1 z-10 flex min-w-7",
             "items-center justify-center rounded-lg border",
             "px-1.5 py-1 text-xs font-black",
             "shadow-lg transition-all duration-300",
@@ -197,9 +199,9 @@ export function TroopTile({ troop }: TroopTileProps) {
       <p
         translate="no"
         className="notranslate mt-2 truncate text-xs font-bold text-slate-300"
-        title={asset?.alt ?? troop.name}
+        title={displayName ?? asset?.alt ?? troop.name}
       >
-        {asset?.alt ?? troop.name}
+        {displayName ?? asset?.alt ?? troop.name}
       </p>
     </article>
   );

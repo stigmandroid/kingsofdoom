@@ -164,7 +164,7 @@ export default function KodaPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <WhatsAppContactLink href={whatsappUrl} label="Falar com a KODA" variant="primary" />
+                <WhatsAppContactLink href={whatsappUrl} label="Conhecer a KODA" variant="primary" />
 
                 <Link
                   href="#funcionalidades"

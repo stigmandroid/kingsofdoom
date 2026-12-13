@@ -17,7 +17,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 12/12/2026
+ * 13/12/2026
  * ==========================================================
  */
 
@@ -145,10 +145,45 @@ export type RoadmapPhase = {
  */
 export const releases: Release[] = [
   {
+    version: "1.2.0",
+    title: "Recrutamento e convocação da CWL",
+    date: "2026-12-13",
+    current: true,
+    summary:
+      "O site ganhou um contato direto para recrutamento e uma ordem sugerida para preencher vagas na CWL com base no desempenho competitivo.",
+    changes: [
+      {
+        type: "feature",
+        title: "Recrutamento pelo WhatsApp",
+        description:
+          "O botão Quero entrar está na navegação do desktop e do celular. Ele abre o contato de recrutamento com uma mensagem pronta que identifica o site como origem.",
+      },
+      {
+        type: "improvement",
+        title: "Contatos da KODA padronizados",
+        description:
+          "A página da assistente usa a marca KODA no feminino e botões com o ícone oficial do WhatsApp. O botão Conhecer a KODA abre a conversa com a assistente.",
+      },
+      {
+        type: "feature",
+        title: "Ordem de convocação para vagas na CWL",
+        description:
+          "O card Fora da escalação sugerida apresenta primeiro os elegíveis sem vaga e organiza os demais por tamanho da amostra e desempenho competitivo dentro de cada grupo. A liderança pode consultar as métricas e os requisitos que faltaram antes de decidir.",
+      },
+      {
+        type: "fix",
+        title: "Diferenças de destruição no comparativo da CWL",
+        description:
+          "A análise individual mostra a diferença de destruição média na escala correta de pontos percentuais.",
+      },
+    ],
+  },
+
+  {
     version: "1.1.0",
     title: "Arsenal do jogador e Jogos do Clã",
     date: "2026-12-12",
-    current: true,
+    current: false,
     summary:
       "O perfil do jogador ganha a aba de Equipes e um Arsenal completo. K.O.D. e K.O.D.rec passam a contar com uma rotina mensal para os Jogos do Clã.",
 

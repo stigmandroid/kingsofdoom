@@ -629,12 +629,26 @@ function compareRankedPlayers(a: CwlRankedPlayer, b: CwlRankedPlayer): number {
 export function rankCwlPlayers(
   evidences: CwlCompetitiveEvidence[],
 ): CwlRankedPlayer[] {
-  const eligiblePlayers: CwlRankedPlayer[] = [];
+  return rankPlayers(evidences, eligibility => eligibility.status === "eligible");
+}
+
+/** Ordem consultiva para quem não passou pelos critérios de elegibilidade. */
+export function rankCwlFallbackPlayers(
+  evidences: CwlCompetitiveEvidence[],
+): CwlRankedPlayer[] {
+  return rankPlayers(evidences, eligibility => eligibility.status !== "eligible");
+}
+
+function rankPlayers(
+  evidences: CwlCompetitiveEvidence[],
+  include: (eligibility: CwlEligibilityEvaluation) => boolean,
+): CwlRankedPlayer[] {
+  const players: CwlRankedPlayer[] = [];
 
   for (const evidence of evidences) {
     const eligibility = evaluateCwlEligibility(evidence);
 
-    if (eligibility.status !== "eligible") {
+    if (!include(eligibility)) {
       continue;
     }
 
@@ -662,15 +676,15 @@ export function rankCwlPlayers(
 
     contextualMetrics = enriched.contextualMetrics;
 
-    eligiblePlayers.push({
+    players.push({
       ...enriched,
       contextualMetrics,
     });
   }
 
-  eligiblePlayers.sort(compareRankedPlayers);
+  players.sort(compareRankedPlayers);
 
-  return eligiblePlayers.map(
+  return players.map(
     (player, index): CwlRankedPlayer => ({
       ...player,
       rank: index + 1,

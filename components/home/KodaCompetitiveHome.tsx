@@ -50,6 +50,8 @@ import type {
 
 import type { CwlCompetitiveEvidence } from "@/lib/intelligence/cwl/build-cwl-competitive-evidence";
 
+import { rankCwlFallbackPlayers } from "@/lib/intelligence/cwl/rank-cwl-players";
+
 import type { CwlEligibilityEvaluation } from "@/lib/intelligence/cwl/evaluate-cwl-eligibility";
 
 type PlayerEvaluation = {
@@ -522,15 +524,15 @@ export function KodaCompetitiveHome({
               </div>
             </div>
           </div>
+
+          <UnallocatedPlayers
+            locale={locale}
+            clanSlug={clanSlug}
+            evaluations={evaluations}
+            eligiblePlayers={allocation.unallocatedEligiblePlayers}
+          />
         </div>
       </section>
-
-      <UnallocatedPlayers
-        locale={locale}
-        clanSlug={clanSlug}
-        evaluations={evaluations}
-        eligiblePlayers={allocation.unallocatedEligiblePlayers}
-      />
 
       <section>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
@@ -653,75 +655,87 @@ function UnallocatedPlayers({
   eligiblePlayers: CwlRosterAllocation["unallocatedEligiblePlayers"];
 }) {
   const eligibleRanks = new Map(eligiblePlayers.map(player => [player.playerTag, player.rank]));
+  const fallbackRanks = new Map(
+    rankCwlFallbackPlayers(evaluations.map(({ evidence }) => evidence))
+      .map(player => [player.playerTag, player.rank]),
+  );
+  const reviewGroup = ({ eligibility }: PlayerEvaluation) => {
+    if (eligibleRanks.has(eligibility.playerTag)) return 0;
+    if (eligibility.summary.attacksUsed === 0) return 3;
+    return eligibility.criteria.activity.passed ? 1 : 2;
+  };
   const players = evaluations
     .filter(({ eligibility }) => eligibility.status !== "eligible" || eligibleRanks.has(eligibility.playerTag))
-    .sort((a, b) =>
-      (eligibleRanks.get(a.eligibility.playerTag) ?? Infinity) -
-        (eligibleRanks.get(b.eligibility.playerTag) ?? Infinity) ||
-      (a.eligibility.playerName ?? a.eligibility.playerTag).localeCompare(
-        b.eligibility.playerName ?? b.eligibility.playerTag,
-        locale,
-      ),
-    );
+    .sort((a, b) => {
+      const aTag = a.eligibility.playerTag;
+      const bTag = b.eligibility.playerTag;
+      return reviewGroup(a) - reviewGroup(b) ||
+        (eligibleRanks.get(aTag) ?? fallbackRanks.get(aTag) ?? 0) -
+          (eligibleRanks.get(bTag) ?? fallbackRanks.get(bTag) ?? 0);
+    });
   const percentage = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 
   return (
-    <section aria-labelledby="unallocated-players" className="border-b border-slate-800">
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <details className="rounded-2xl border border-slate-800 bg-slate-900/60">
-          <summary className="cursor-pointer px-5 py-4 text-lg font-bold text-white">
-            <span id="unallocated-players">Fora da escalação sugerida</span>{" "}
-            <span className="text-sm text-amber-400">({players.length})</span>
-          </summary>
-          <div className="space-y-3 px-5 pb-5">
-            <p className="text-sm text-slate-400">
-              Jogadores com evidência competitiva na janela analisada que ficaram sem vaga nas formações de K.O.D. e K.O.D.rec.
-            </p>
-            {players.length === 0 && (
-              <p className="text-sm text-slate-400">Nenhum jogador com evidência ficou sem vaga nesta janela.</p>
-            )}
-            <ul className="space-y-2">
-              {players.map(({ eligibility }) => {
-                const { playerTag, playerName, status, summary, criteria, failedCriteria } = eligibility;
-                const rank = eligibleRanks.get(playerTag);
-                const href = `/${locale}/cwl/${clanSlug}/jogadores/${encodeURIComponent(playerTag.replace(/^#/, ""))}`;
+    <details className="relative mt-6 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 shadow-[0_0_40px_rgba(251,191,36,0.06)]">
+      <summary className="cursor-pointer px-5 py-4 text-lg font-bold text-white sm:px-7">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"
+        />
+        <span id="unallocated-players">Fora da escalação sugerida</span>{" "}
+        <span className="text-sm text-amber-400">({players.length})</span>
+      </summary>
+      <div className="space-y-3 px-5 pb-5 sm:px-7 sm:pb-7">
+        <p className="text-sm text-slate-400">
+          Ordem sugerida para preencher vagas de K.O.D. e K.O.D.rec. Primeiro vêm os elegíveis sem vaga, depois os candidatos com amostra suficiente, os de amostra insuficiente e os sem ataques válidos. Dentro de cada grupo, vale a ordem competitiva da KODA. A liderança decide a convocação.
+        </p>
+        {players.length === 0 && (
+          <p className="text-sm text-slate-400">Nenhum jogador com evidência ficou sem vaga nesta janela.</p>
+        )}
+        <ol className="space-y-2">
+          {players.map(({ eligibility }, index) => {
+            const { playerTag, playerName, status, summary, criteria, failedCriteria } = eligibility;
+            const rank = eligibleRanks.get(playerTag);
+            const href = `/${locale}/cwl/${clanSlug}/jogadores/${encodeURIComponent(playerTag.replace(/^#/, ""))}`;
 
-                return (
-                  <li key={playerTag} className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <p className="font-bold text-white">{playerName ?? playerTag}</p>
-                        <p className="text-xs text-slate-400">
-                          {status === "eligible" ? `Elegível sem vaga · #${rank}` :
-                            status === "provisional" ? "Amostra insuficiente" : "Abaixo da régua"}
-                        </p>
-                      </div>
-                      <Link href={href} className="text-sm font-semibold text-amber-400 hover:underline">
-                        Análise completa<span className="sr-only"> de {playerName ?? playerTag}</span>
-                      </Link>
-                    </div>
-                    <p className="mt-3 text-sm text-slate-300">
-                      Ataques {summary.attacksUsed}/{summary.attacksAvailable} · Utilização {percentage.format(summary.reliabilityRate)} · PT {percentage.format(summary.tripleRate)} · Estrelas {decimal.format(summary.averageStars)} · Destruição {percentage.format(summary.averageDestruction / 100)}
+            return (
+              <li key={playerTag} className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-bold text-white">
+                      {summary.attacksUsed > 0 && <span className="mr-2 text-amber-400">{index + 1}º</span>}
+                      {playerName ?? playerTag}
                     </p>
-                    {failedCriteria.length > 0 && (
-                      <ul className="mt-2 space-y-1 text-xs text-slate-400">
-                        {failedCriteria.map(key => {
-                          const { value, required } = criteria[key];
-                          const format = (n: number) => key === "averageDestruction" ? percentage.format(n / 100) :
-                            key === "reliability" || key === "tripleRate" ? percentage.format(n) : decimal.format(n);
-                          return <li key={key}>{eligibilityCriterionLabels[key]} · {format(value)} de {format(required)} exigidos</li>;
-                        })}
-                      </ul>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        </details>
+                    <p className="text-xs text-slate-400">
+                      {status === "eligible" ? `Elegível sem vaga · #${rank}` :
+                        summary.attacksUsed === 0 ? "Sem ataques válidos para recomendar" :
+                        !criteria.activity.passed ? "Amostra insuficiente · avaliar com cautela" : "Abaixo da régua · convocação excepcional"}
+                    </p>
+                  </div>
+                  <Link href={href} className="text-sm font-semibold text-amber-400 hover:underline">
+                    Análise completa<span className="sr-only"> de {playerName ?? playerTag}</span>
+                  </Link>
+                </div>
+                <p className="mt-3 text-sm text-slate-300">
+                  Ataques {summary.attacksUsed}/{summary.attacksAvailable} · Utilização {percentage.format(summary.reliabilityRate)} · PT {percentage.format(summary.tripleRate)} · Estrelas {decimal.format(summary.averageStars)} · Destruição {percentage.format(summary.averageDestruction / 100)}
+                </p>
+                {failedCriteria.length > 0 && (
+                  <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                    {failedCriteria.map(key => {
+                      const { value, required } = criteria[key];
+                      const format = (n: number) => key === "averageDestruction" ? percentage.format(n / 100) :
+                        key === "reliability" || key === "tripleRate" ? percentage.format(n) : decimal.format(n);
+                      return <li key={key}>{eligibilityCriterionLabels[key]} · {format(value)} de {format(required)} exigidos</li>;
+                    })}
+                  </ul>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </div>
-    </section>
+    </details>
   );
 }
 

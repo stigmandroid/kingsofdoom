@@ -37,7 +37,7 @@ export function WhatsAppContactLink({
         height={18}
         unoptimized
       />
-      <span className={compact ? "hidden sm:inline" : undefined}>{label}</span>
+      <span className={compact ? "hidden min-[390px]:inline" : undefined}>{label}</span>
     </a>
   );
 }

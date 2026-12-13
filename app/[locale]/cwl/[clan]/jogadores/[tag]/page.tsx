@@ -760,7 +760,7 @@ function ComparisonCard({
           <ComparisonMetric
             label="PT comparável"
             value={formatPercentage(comparison.metrics.comparableTripleRate)}
-            delta={formatPercentagePointDelta(comparableDelta)}
+            delta={formatPercentagePointDelta(comparableDelta * 100)}
           />
           <ComparisonMetric
             label="Estrelas"
@@ -775,7 +775,7 @@ function ComparisonCard({
           <ComparisonMetric
             label="Confiabilidade"
             value={formatPercentage(comparison.metrics.reliabilityRate)}
-            delta={formatPercentagePointDelta(reliabilityDelta)}
+            delta={formatPercentagePointDelta(reliabilityDelta * 100)}
           />
         </div>
       </div>
@@ -878,7 +878,7 @@ function formatPercentage(value: number): string {
 }
 function formatPercentagePointDelta(value: number): string {
   const prefix = value > 0 ? "+" : "";
-  return `${prefix}${(value * 100).toFixed(1)} p.p.`;
+  return `${prefix}${value.toFixed(1)} p.p.`;
 }
 function formatNumberDelta(value: number): string {
   const prefix = value > 0 ? "+" : "";

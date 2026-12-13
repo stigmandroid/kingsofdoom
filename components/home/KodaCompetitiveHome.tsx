@@ -525,6 +525,13 @@ export function KodaCompetitiveHome({
         </div>
       </section>
 
+      <UnallocatedPlayers
+        locale={locale}
+        clanSlug={clanSlug}
+        evaluations={evaluations}
+        eligiblePlayers={allocation.unallocatedEligiblePlayers}
+      />
+
       <section>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-2">
@@ -623,6 +630,98 @@ export function KodaCompetitiveHome({
         </div>
       </section>
     </main>
+  );
+}
+
+const eligibilityCriterionLabels = {
+  activity: "Ataques válidos",
+  reliability: "Utilização dos ataques",
+  averageStars: "Média de estrelas",
+  averageDestruction: "Destruição média",
+  tripleRate: "Taxa de PT",
+};
+
+function UnallocatedPlayers({
+  locale,
+  clanSlug,
+  evaluations,
+  eligiblePlayers,
+}: {
+  locale: string;
+  clanSlug: "kod" | "kod-rec";
+  evaluations: PlayerEvaluation[];
+  eligiblePlayers: CwlRosterAllocation["unallocatedEligiblePlayers"];
+}) {
+  const eligibleRanks = new Map(eligiblePlayers.map(player => [player.playerTag, player.rank]));
+  const players = evaluations
+    .filter(({ eligibility }) => eligibility.status !== "eligible" || eligibleRanks.has(eligibility.playerTag))
+    .sort((a, b) =>
+      (eligibleRanks.get(a.eligibility.playerTag) ?? Infinity) -
+        (eligibleRanks.get(b.eligibility.playerTag) ?? Infinity) ||
+      (a.eligibility.playerName ?? a.eligibility.playerTag).localeCompare(
+        b.eligibility.playerName ?? b.eligibility.playerTag,
+        locale,
+      ),
+    );
+  const percentage = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 1 });
+  const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+
+  return (
+    <section aria-labelledby="unallocated-players" className="border-b border-slate-800">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <details className="rounded-2xl border border-slate-800 bg-slate-900/60">
+          <summary className="cursor-pointer px-5 py-4 text-lg font-bold text-white">
+            <span id="unallocated-players">Fora da escalação sugerida</span>{" "}
+            <span className="text-sm text-amber-400">({players.length})</span>
+          </summary>
+          <div className="space-y-3 px-5 pb-5">
+            <p className="text-sm text-slate-400">
+              Jogadores com evidência competitiva na janela analisada que ficaram sem vaga nas formações de K.O.D. e K.O.D.rec.
+            </p>
+            {players.length === 0 && (
+              <p className="text-sm text-slate-400">Nenhum jogador com evidência ficou sem vaga nesta janela.</p>
+            )}
+            <ul className="space-y-2">
+              {players.map(({ eligibility }) => {
+                const { playerTag, playerName, status, summary, criteria, failedCriteria } = eligibility;
+                const rank = eligibleRanks.get(playerTag);
+                const href = `/${locale}/cwl/${clanSlug}/jogadores/${encodeURIComponent(playerTag.replace(/^#/, ""))}`;
+
+                return (
+                  <li key={playerTag} className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <p className="font-bold text-white">{playerName ?? playerTag}</p>
+                        <p className="text-xs text-slate-400">
+                          {status === "eligible" ? `Elegível sem vaga · #${rank}` :
+                            status === "provisional" ? "Amostra insuficiente" : "Abaixo da régua"}
+                        </p>
+                      </div>
+                      <Link href={href} className="text-sm font-semibold text-amber-400 hover:underline">
+                        Análise completa<span className="sr-only"> de {playerName ?? playerTag}</span>
+                      </Link>
+                    </div>
+                    <p className="mt-3 text-sm text-slate-300">
+                      Ataques {summary.attacksUsed}/{summary.attacksAvailable} · Utilização {percentage.format(summary.reliabilityRate)} · PT {percentage.format(summary.tripleRate)} · Estrelas {decimal.format(summary.averageStars)} · Destruição {percentage.format(summary.averageDestruction / 100)}
+                    </p>
+                    {failedCriteria.length > 0 && (
+                      <ul className="mt-2 space-y-1 text-xs text-slate-400">
+                        {failedCriteria.map(key => {
+                          const { value, required } = criteria[key];
+                          const format = (n: number) => key === "averageDestruction" ? percentage.format(n / 100) :
+                            key === "reliability" || key === "tripleRate" ? percentage.format(n) : decimal.format(n);
+                          return <li key={key}>{eligibilityCriterionLabels[key]} · {format(value)} de {format(required)} exigidos</li>;
+                        })}
+                      </ul>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </details>
+      </div>
+    </section>
   );
 }
 

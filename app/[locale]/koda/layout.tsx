@@ -3,11 +3,11 @@
  * Kings of Doom Command Center
  * ----------------------------------------------------------
  * Arquivo:
- * app/[locale]/cocbot/layout.tsx
+ * app/[locale]/koda/layout.tsx
  *
  * Responsabilidade:
  * Fornecer um layout isolado para as páginas públicas
- * relacionadas ao COC Bot, sem utilizar a navegação
+ * relacionadas à KODA, sem utilizar a navegação
  * principal do Kings of Doom Command Center.
  *
  * Autor:
@@ -26,10 +26,10 @@
 
 import type { ReactNode } from "react";
 
-type CocBotLayoutProps = {
+type KodaLayoutProps = {
   children: ReactNode;
 };
 
-export default function CocBotLayout({ children }: CocBotLayoutProps) {
+export default function KodaLayout({ children }: KodaLayoutProps) {
   return <div className="min-h-screen bg-slate-950 text-white">{children}</div>;
 }

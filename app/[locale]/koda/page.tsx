@@ -1,9 +1,10 @@
+import { WhatsAppContactLink } from "@/components/WhatsAppContactLink";
 /**
  * ==========================================================
  * Kings of Doom Command Center
  * ----------------------------------------------------------
  * Arquivo:
- * app/[locale]/cocbot/page.tsx
+ * app/[locale]/koda/page.tsx
  *
  * Responsabilidade:
  * Apresentar publicamente a KODA — Kings of Doom Assistant,
@@ -13,7 +14,7 @@
  *
  * • mobile-first;
  * • apresentação oficial da identidade KODA;
- * • manter a rota /cocbot por compatibilidade;
+ * • manter a rota /koda por compatibilidade;
  * • mostrar funcionalidades reais já disponíveis;
  * • destacar alertas, Arsenal HD e Rankeada;
  * • CTA principal para contato via WhatsApp.
@@ -45,7 +46,7 @@ const whatsappMessage =
   "Olá! Quero conhecer a KODA — Kings of Doom Assistant e testar no meu clã.";
 
 const whatsappUrl =
-  "https://wa.me/+5511954953778?text=" + encodeURIComponent(whatsappMessage);
+  "https://wa.me/5511954953778?text=" + encodeURIComponent(whatsappMessage);
 
 /**
  * ==========================================================
@@ -119,7 +120,7 @@ const upcomingFeatures = [
  * ==========================================================
  */
 
-export default function CocBotPage() {
+export default function KodaPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#020617] text-slate-100">
       {/**
@@ -163,14 +164,7 @@ export default function CocBotPage() {
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center rounded-xl border border-amber-400/70 bg-amber-400 px-6 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
-                >
-                  Conhecer a KODA
-                </a>
+                <WhatsAppContactLink href={whatsappUrl} label="Falar com a KODA" variant="primary" />
 
                 <Link
                   href="#funcionalidades"
@@ -218,9 +212,9 @@ export default function CocBotPage() {
           </p>
 
           <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl">
-            O COC Bot evoluiu.
+            A KODA evoluiu.
             <br />
-            Agora ele também tem um nome.
+            Agora ela tem identidade própria.
           </h2>
 
           <p className="mx-auto mt-6 max-w-3xl text-base leading-7 text-slate-400 sm:text-lg">
@@ -496,14 +490,7 @@ export default function CocBotPage() {
             para o WhatsApp do seu clã.
           </p>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-amber-400 bg-amber-400 px-7 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300 sm:w-auto"
-          >
-            Falar com a KODA
-          </a>
+          <WhatsAppContactLink href={whatsappUrl} label="Falar com a KODA" variant="primary" className="mt-8 w-full sm:w-auto" />
 
           <p className="mt-6 text-xs text-slate-600">kingsofdoom.com</p>
         </div>

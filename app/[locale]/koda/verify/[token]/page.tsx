@@ -3,10 +3,10 @@
  * Kings of Doom Command Center
  * ----------------------------------------------------------
  * Arquivo:
- * app/[locale]/cocbot/verify/[token]/page.tsx
+ * app/[locale]/koda/verify/[token]/page.tsx
  *
  * Responsabilidade:
- * Exibir a interface segura utilizada pelo COC Bot para
+ * Exibir a interface segura utilizada pela KODA para
  * confirmação de propriedade de contas do Clash of Clans.
  *
  * Segurança:
@@ -62,7 +62,7 @@ type PageState = "loading" | "ready" | "invalid" | "expired" | "success";
  * ==========================================================
  */
 
-export default function CocBotVerifyPage() {
+export default function KodaVerifyPage() {
   const params = useParams();
 
   const token = typeof params.token === "string" ? params.token : "";
@@ -98,7 +98,7 @@ export default function CocBotVerifyPage() {
     async function loadSession() {
       try {
         const response = await fetch(
-          `/api/cocbot/verification/${encodeURIComponent(token)}`,
+          `/api/koda/verification/${encodeURIComponent(token)}`,
           {
             cache: "no-store",
           },
@@ -157,7 +157,7 @@ export default function CocBotVerifyPage() {
     setMessage(null);
 
     try {
-      const response = await fetch("/api/cocbot/verify", {
+      const response = await fetch("/api/koda/verify", {
         method: "POST",
 
         headers: {

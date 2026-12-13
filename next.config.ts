@@ -16,8 +16,12 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
-        source: "/cocbot/config/:path*",
+        source: "/koda/config/:path*",
         destination: "http://127.0.0.1:3100/config/:path*",
+      },
+      {
+        source: "/koda/mercadopago",
+        destination: "http://127.0.0.1:3100/webhooks/mercadopago",
       },
     ];
   },

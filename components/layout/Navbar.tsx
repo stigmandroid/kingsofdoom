@@ -27,7 +27,15 @@ import { useParams, usePathname } from "next/navigation";
 
 import { clans } from "@/config/clans";
 
+import { WhatsAppContactLink } from "../WhatsAppContactLink";
+
 import { ClanSelector } from "./ClanSelector";
+
+const recruitmentUrl =
+  "https://wa.me/556291023517?text=" +
+  encodeURIComponent(
+    "Olá! Encontrei vocês pelo site Kings of Doom e gostaria de entrar em um dos clãs. Podemos conversar?",
+  );
 
 /**
  * Representa um item disponível na navegação principal.
@@ -234,10 +242,15 @@ export function Navbar() {
           {/*
            * Ãrea de ações.
            *
-           * No mobile são exibidos apenas o seletor de clãs
-           * e o botão que abre o menu lateral.
+           * No mobile, o recrutamento usa um ícone compacto.
            */}
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <WhatsAppContactLink
+              href={recruitmentUrl}
+              label="Quero entrar"
+              ariaLabel="Quero entrar no clã pelo WhatsApp"
+              compact
+            />
             <ClanSelector />
 
             {/*
@@ -400,7 +413,6 @@ export function Navbar() {
             );
           })}
         </nav>
-        v
       </aside>
     </>
   );

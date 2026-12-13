@@ -8,7 +8,7 @@
  * Responsabilidade:
  * Controlar a estrutura visual das páginas localizadas,
  * permitindo que rotas especiais, como a verificação pública
- * do COC Bot, sejam exibidas sem a navegação e o rodapé
+ * da KODA, sejam exibidas sem a navegação e o rodapé
  * principais do Command Center.
  *
  * Autor:
@@ -48,7 +48,7 @@ export function LocaleShell({ children, navbar, footer }: LocaleShellProps) {
 
   /**
    * Detecta exclusivamente as páginas públicas de
-   * verificação/vinculação do COC Bot.
+   * verificação/vinculação da KODA.
    *
    * Exemplos:
    *

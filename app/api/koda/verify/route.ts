@@ -3,11 +3,11 @@
  * Kings of Doom Command Center
  * ----------------------------------------------------------
  * Arquivo:
- * app/api/cocbot/verify/route.ts
+ * app/api/koda/verify/route.ts
  *
  * Responsabilidade:
  * Receber solicitações da página pública de verificação
- * do COC Bot e encaminhá-las para a API privada do bot.
+ * da KODA e encaminhá-las para a API privada do bot.
  *
  * Segurança:
  * O site não persiste o API Token do jogador.
@@ -41,7 +41,7 @@ type VerificationRequestBody = {
   playerApiToken?: string;
 };
 
-type CocBotVerificationResponse = {
+type KodaVerificationResponse = {
   success?: boolean;
   error?: string;
   player?: {
@@ -56,11 +56,11 @@ type CocBotVerificationResponse = {
  * ==========================================================
  */
 
-function getCocBotApiBaseUrl(): string {
-  const baseUrl = process.env.COCBOT_PRIVATE_API_URL;
+function getKodaApiBaseUrl(): string {
+  const baseUrl = process.env.KODA_PRIVATE_API_URL;
 
   if (!baseUrl) {
-    throw new Error("A variável COCBOT_PRIVATE_API_URL não foi configurada.");
+    throw new Error("A variável KODA_PRIVATE_API_URL não foi configurada.");
   }
 
   return baseUrl.replace(/\/+$/, "");
@@ -68,7 +68,7 @@ function getCocBotApiBaseUrl(): string {
 
 /**
  * ==========================================================
- * POST /api/cocbot/verify
+ * POST /api/koda/verify
  * ==========================================================
  */
 
@@ -104,7 +104,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const cocBotApiBaseUrl = getCocBotApiBaseUrl();
+    const kodaApiBaseUrl = getKodaApiBaseUrl();
 
     const privateSecret = process.env.COCBOT_PRIVATE_API_SECRET;
 
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
     }
 
     const response = await fetch(
-      `${cocBotApiBaseUrl}/verification/${encodeURIComponent(sessionToken)}`,
+      `${kodaApiBaseUrl}/verification/${encodeURIComponent(sessionToken)}`,
       {
         method: "POST",
         headers: {
@@ -132,14 +132,14 @@ export async function POST(request: Request) {
 
     const data = (await response.json().catch(() => ({
       success: false,
-      error: "Invalid response from COC Bot.",
-    }))) as CocBotVerificationResponse;
+      error: "Invalid response from KODA.",
+    }))) as KodaVerificationResponse;
 
     return NextResponse.json(data, {
       status: response.status,
     });
   } catch (error) {
-    console.error("[COC Bot Verify Proxy] Erro:", error);
+    console.error("[KODA Verify Proxy] Erro:", error);
 
     return NextResponse.json(
       {

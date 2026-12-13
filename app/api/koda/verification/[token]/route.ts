@@ -3,15 +3,15 @@
  * Kings of Doom Command Center
  * ----------------------------------------------------------
  * Arquivo:
- * app/api/cocbot/verification/[token]/route.ts
+ * app/api/koda/verification/[token]/route.ts
  *
  * Responsabilidade:
- * Consultar uma sessão de verificação do COC Bot e
+ * Consultar uma sessão de verificação da KODA e
  * retornar somente os dados públicos necessários para
  * a página de verificação.
  *
  * Segurança:
- * A comunicação com o COC Bot utiliza autenticação privada.
+ * A comunicação com o KODA utiliza autenticação privada.
  * Nenhum segredo interno é enviado ao navegador.
  *
  * Autor:
@@ -32,7 +32,7 @@ import { NextResponse } from "next/server";
 
 /**
  * ==========================================================
- * GET /api/cocbot/verification/[token]
+ * GET /api/koda/verification/[token]
  * ==========================================================
  */
 
@@ -47,12 +47,12 @@ export async function GET(
   try {
     const { token } = await context.params;
 
-    const baseUrl = process.env.COCBOT_PRIVATE_API_URL;
+    const baseUrl = process.env.KODA_PRIVATE_API_URL;
 
     const privateSecret = process.env.COCBOT_PRIVATE_API_SECRET;
 
     if (!baseUrl || !privateSecret) {
-      throw new Error("COC Bot private API configuration is missing.");
+      throw new Error("KODA private API configuration is missing.");
     }
 
     const response = await fetch(
@@ -72,7 +72,7 @@ export async function GET(
       status: response.status,
     });
   } catch (error) {
-    console.error("[COC Bot Verification GET] Erro:", error);
+    console.error("[KODA Verification GET] Erro:", error);
 
     return NextResponse.json(
       {

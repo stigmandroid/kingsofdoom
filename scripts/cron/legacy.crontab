@@ -1,0 +1,6 @@
+*/15 * * * * /home/stigmandroid/apps/kingsofdoom/scripts/cwl-archive-cron.sh
+*/5 * * * * /home/stigmandroid/apps/kingsofdoom/scripts/war-archive-cron.sh
+*/10 * * * * cd /home/stigmandroid/apps/kingsofdoom && set -a && . ./.env.local && set +a && curl -s -X POST -H "x-kod-dev-proxy-secret: $KOD_DEV_PROXY_SECRET" http://localhost:3000/api/internal/war-monitor >> /home/stigmandroid/war-monitor.log 2>&1
+*/10 * * * * cd /home/stigmandroid/apps/kingsofdoom && /usr/bin/npm run raid:collect >> /home/stigmandroid/apps/kingsofdoom/logs/raid-collector.log 2>&1
+0,30,50 7 22 * * cd "/home/stigmandroid/apps/kingsofdoom" && "/usr/bin/flock" -n logs/clan-games-monthly.lock "/usr/bin/node" --env-file=.env.local scripts/run-clan-games-monthly.mjs --baseline >> logs/clan-games-monthly.log 2>&1 # kingsofdoom-clan-games-monthly
+*/15 * * * * cd "/home/stigmandroid/apps/kingsofdoom" && "/usr/bin/flock" -n logs/clan-games-monthly.lock "/usr/bin/node" --env-file=.env.local scripts/run-clan-games-monthly.mjs >> logs/clan-games-monthly.log 2>&1 # kingsofdoom-clan-games-monthly

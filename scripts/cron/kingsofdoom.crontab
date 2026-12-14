@@ -1,6 +1,36 @@
+# ==========================================================
+# Kings of Doom Command Center
+# ----------------------------------------------------------
+# Arquivo:
+# scripts/cron/kingsofdoom.crontab
+#
+# Responsabilidade:
+# Modelo otimizado com horários escalonados e locks por tarefa.
+# Arquivo de referência; não instalar diretamente sobre o crontab.
+# Horários em UTC na VPS atual.
+#
+# Autor:
+# stigmandroid
+#
+# Última atualização:
+# 14/12/2026
+#
+# Versão:
+# Infra RC2
+#
+# Status:
+# Em validação — implantação pendente
+# ==========================================================
+
+# Arquivamento CWL — a cada 15 minutos.
 2,17,32,47 * * * * /usr/bin/flock -n /home/stigmandroid/apps/kingsofdoom/logs/cwl.lock /bin/bash /home/stigmandroid/apps/kingsofdoom/scripts/cwl-archive-cron.sh
+# Arquivamento de guerras — a cada 5 minutos.
 */5 * * * * /usr/bin/flock -n /home/stigmandroid/apps/kingsofdoom/logs/war-archive.lock /bin/bash /home/stigmandroid/apps/kingsofdoom/scripts/war-archive-cron.sh
+# Monitoramento de guerras — a cada 10 minutos.
 1,11,21,31,41,51 * * * * /usr/bin/flock -n /home/stigmandroid/apps/kingsofdoom/logs/war-monitor.lock /bin/sh -c 'cd /home/stigmandroid/apps/kingsofdoom && set -a && . ./.env.local && set +a && curl -s -X POST -H "x-kod-dev-proxy-secret: $KOD_DEV_PROXY_SECRET" http://localhost:3000/api/internal/war-monitor >> /home/stigmandroid/war-monitor.log 2>&1'
+# Coletor Raid Weekend — a cada 10 minutos.
 3,13,23,33,43,53 * * * * /usr/bin/flock -n /home/stigmandroid/apps/kingsofdoom/logs/raid-collector.lock /bin/sh -c 'cd /home/stigmandroid/apps/kingsofdoom && /usr/bin/npm run raid:collect >> /home/stigmandroid/apps/kingsofdoom/logs/raid-collector.log 2>&1'
+# Baseline Jogos do Clã — dia 22, às 07:00, 07:30 e 07:50 UTC.
 0,30,50 7 22 * * cd "/home/stigmandroid/apps/kingsofdoom" && "/usr/bin/flock" -n logs/clan-games-monthly.lock "/usr/bin/node" --env-file=.env.local scripts/run-clan-games-monthly.mjs --baseline >> logs/clan-games-monthly.log 2>&1 # kingsofdoom-clan-games-monthly
+# Monitoramento Jogos do Clã — a cada 15 minutos.
 4,19,34,49 * * * * cd "/home/stigmandroid/apps/kingsofdoom" && "/usr/bin/flock" -n logs/clan-games-monthly.lock "/usr/bin/node" --env-file=.env.local scripts/run-clan-games-monthly.mjs >> logs/clan-games-monthly.log 2>&1 # kingsofdoom-clan-games-monthly

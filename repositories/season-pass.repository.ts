@@ -111,6 +111,23 @@ export function findSeasonPassEvent({
   return mapEventRow(row);
 }
 
+/** Localiza uma edição datada quando o arquivo usa apenas ano e mês. */
+export function findUniqueSeasonPassEventInMonth(
+  clanTag: string,
+  month: string,
+): SeasonPassEventRecord | null {
+  const rows = database.prepare(`
+    SELECT *
+    FROM season_pass_events
+    WHERE clan_tag = ?
+      AND substr(season, 1, 8) = ?
+      AND length(season) = 10
+    LIMIT 2
+  `).all(clanTag, `${month}-`) as SeasonPassEventRow[];
+
+  return rows.length === 1 ? mapEventRow(rows[0]) : null;
+}
+
 /**
  * Recupera o evento mais recente persistido para um clã.
  *

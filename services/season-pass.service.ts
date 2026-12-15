@@ -47,6 +47,7 @@ import {
   createScheduledSeasonPassEvent,
   findSeasonPassEligiblePlayers,
   findSeasonPassEvent,
+  findUniqueSeasonPassEventInMonth,
   findLatestSeasonPassEventByClan,
   markSeasonPassEventAsRevealed,
   replaceSeasonPassEligiblePlayers,
@@ -416,10 +417,14 @@ export function getPersistedSeasonPassEventState({
   clanTag,
   season,
   now = new Date(),
+  archived = false,
+  legacyMonth,
 }: {
   clanTag: string;
   season?: string;
   now?: Date;
+  archived?: boolean;
+  legacyMonth?: string;
 }): SeasonPassEventState | null {
   let event = season
     ? findSeasonPassEvent({
@@ -428,14 +433,23 @@ export function getPersistedSeasonPassEventState({
       })
     : findLatestSeasonPassEventByClan(clanTag);
 
-  if (!event) {
+  if (!event && season && legacyMonth) {
+    event = season === legacyMonth
+      ? findUniqueSeasonPassEventInMonth(clanTag, legacyMonth)
+      : findSeasonPassEvent({ clanTag, season: legacyMonth });
+  }
+
+  if (!event || (archived && (
+    !event.winnerTag || !event.winnerName ||
+    !(now.getTime() >= new Date(event.revealAt).getTime())
+  ))) {
     return null;
   }
 
   const frozenPlayers = findSeasonPassEligiblePlayers(event.id);
 
   if (
-    event.status === "scheduled" &&
+    !archived && event.status === "scheduled" &&
     now.getTime() >= new Date(event.scheduledAt).getTime()
   ) {
     executeSeasonPassDraw({
@@ -451,7 +465,7 @@ export function getPersistedSeasonPassEventState({
   }
 
   if (
-    event.status === "drawn" &&
+    !archived && event.status === "drawn" &&
     now.getTime() >= new Date(event.revealAt).getTime()
   ) {
     markSeasonPassEventAsRevealed(event.id);

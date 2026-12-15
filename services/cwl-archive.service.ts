@@ -569,6 +569,7 @@ export type CwlPostSeasonSummary = {
   season: string;
   trackedClanTag: string;
   wars: CwlRoundWar[];
+  rounds: CwlGroup["rounds"];
   players: CwlPostSeasonPlayer[];
 };
 /**
@@ -596,8 +597,10 @@ function buildCwlPostSeasonSummary({
   seasonId,
   season,
   trackedClanTag,
+  totalRounds,
 }: {
   seasonId: number;
+  totalRounds: number;
   season: string;
   trackedClanTag: string;
 }): CwlPostSeasonSummary {
@@ -618,6 +621,12 @@ function buildCwlPostSeasonSummary({
       return [];
     }
   });
+  const rounds = Array.from({ length: totalRounds }, () => ({
+    warTags: [] as string[],
+  }));
+  for (const { roundIndex, warTag } of wars) {
+    rounds[roundIndex]?.warTags.push(warTag);
+  }
   const players = findCwlArchivePlayerPerformance({
     seasonId,
     clanTag: trackedClanTag,
@@ -626,6 +635,7 @@ function buildCwlPostSeasonSummary({
     season,
     trackedClanTag,
     wars,
+    rounds,
     players: players.map((player) => ({
       tag: player.playerTag,
       name: player.playerName,
@@ -657,6 +667,7 @@ export function getLatestCwlPostSeasonSummary(
   }
   return buildCwlPostSeasonSummary({
     seasonId: season.id,
+    totalRounds: season.totalRounds,
     season: season.season,
     trackedClanTag,
   });
@@ -683,6 +694,7 @@ export function getCwlPostSeasonSummary({
   }
   return buildCwlPostSeasonSummary({
     seasonId: archivedSeason.id,
+    totalRounds: archivedSeason.totalRounds,
     season: archivedSeason.season,
     trackedClanTag,
   });

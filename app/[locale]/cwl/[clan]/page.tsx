@@ -169,11 +169,25 @@ export default async function CwlClanPage({
           leagueName={leagueName}
         />
 
+        <CwlSeasonProgress wars={historicalSeason.wars} totalRounds={historicalSeason.rounds.length} />
+
+        <CwlRounds
+          key={`rounds-${historicalSeason.season}`}
+          group={historicalSeason}
+          wars={historicalSeason.wars}
+          locale={locale}
+          clanSlug={clanSlug}
+          highlightedClanTag={selectedClan.tag}
+          archived
+        />
+
         <CwlPostSeasonSummary data={historicalSeason} />
 
         <CwlSeasonPassEvent
           clanSlug={clanSlug}
           season={historicalSeason.season}
+          key={historicalSeason.season}
+          archived
         />
       </main>
     );
@@ -254,9 +268,26 @@ export default async function CwlClanPage({
           leagueName={leagueName}
         />
 
+        <CwlSeasonProgress wars={postSeason.wars} totalRounds={postSeason.rounds.length} />
+
+        <CwlRounds
+          key={`rounds-${postSeason.season}`}
+          group={postSeason}
+          wars={postSeason.wars}
+          locale={locale}
+          clanSlug={clanSlug}
+          highlightedClanTag={selectedClan.tag}
+          archived
+        />
+
         <CwlPostSeasonSummary data={postSeason} />
 
-        <CwlSeasonPassEvent clanSlug={clanSlug} season={postSeason.season} />
+        <CwlSeasonPassEvent
+          key={postSeason.season}
+          clanSlug={clanSlug}
+          season={postSeason.season}
+          archived
+        />
       </main>
     );
   }

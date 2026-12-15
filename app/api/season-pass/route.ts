@@ -9,33 +9,31 @@
  * Expor ao frontend o estado público do evento automático
  * do Passe de Temporada da CWL.
  *
- * Segurança:
+ * Histórico:
  *
- * - o vencedor nunca é retornado antes de revealAt;
- * - o sorteio é processado exclusivamente no servidor;
- * - a lista congelada vem do SQLite;
- * - o frontend recebe apenas o estado público do evento;
- * - após a CWL desaparecer da Clash API, o evento persistido
- *   continua acessível e pode concluir seu ciclo normalmente.
+ * - aceita ?season= para consultar um evento histórico;
+ * - consultas históricas são somente leitura;
+ * - nunca cria nem refaz sorteios ao abrir o histórico;
+ * - sem ?season= mantém o comportamento da temporada atual.
  *
  * Autor:
  * stigmandroid
  *
  * Última atualização:
- * 12/08/2026
+ * 19/09/2026
  *
  * Versão:
- * 0.8.6
+ * 1.0.0
  *
  * Status:
- * ✅ Correção pós-CWL
+ * 🚧 Em desenvolvimento
  * ==========================================================
  */
 
 import { NextResponse } from "next/server";
 
 import { getCurrentCwlGroup, getCwlWar } from "@/services/cwl.service";
-import { getLatestCwlPostSeasonSummary } from "@/services/cwl-archive.service";
+import { getCwlArchiveSeasons, getLatestCwlPostSeasonSummary } from "@/services/cwl-archive.service";
 import {
   getPersistedSeasonPassEventState,
   getSeasonPassEventState,
@@ -68,12 +66,65 @@ export async function GET(request: Request) {
   try {
     const url = new URL(request.url);
     const clanSlug = url.searchParams.get("clan");
+    const requestedSeason = url.searchParams.get("season");
 
     if (!clanSlug || !isSupportedClanSlug(clanSlug)) {
       return NextResponse.json({ error: "Clã inválido." }, { status: 400 });
     }
 
     const selectedClan = supportedClans[clanSlug];
+
+    /**
+     * ==========================================================
+     * CONSULTA HISTÓRICA EXPLÍCITA
+     * ==========================================================
+     *
+     * Quando a página informa ?season=, consultamos somente o
+     * evento persistido daquela combinação season + clanTag.
+     *
+     * Importante:
+     * - não chama ensureSeasonPassEventForEndedCwl;
+     * - não recalcula elegibilidade;
+     * - não cria sorteio retrospectivo.
+     */
+    if (requestedSeason) {
+      const archived = url.searchParams.get("archived") === "1";
+      const month = requestedSeason.slice(0, 7);
+      // Junho de 2026 teve duas edições. Nesse mês, exigimos a chave exata.
+      const editions = archived && month !== "2026-06"
+        ? getCwlArchiveSeasons(selectedClan.tag)
+            .filter(({ season }) => season.slice(0, 7) === month)
+        : [];
+      const legacyMonth = editions.length === 1 && editions[0].season === requestedSeason
+        ? month
+        : undefined;
+
+      const persistedEvent = getPersistedSeasonPassEventState({
+        clanTag: selectedClan.tag,
+        season: requestedSeason,
+        archived,
+        legacyMonth,
+      });
+
+      if (!persistedEvent) {
+        return NextResponse.json({
+          available: false,
+          reason:
+            "Nenhum resultado oficial do Passe de Temporada está disponível para esta edição.",
+        });
+      }
+
+      return NextResponse.json({
+        available: true,
+        event: persistedEvent,
+      });
+    }
+
+    /**
+     * ==========================================================
+     * TEMPORADA ATUAL
+     * ==========================================================
+     */
     const result = await getCurrentCwlGroup(selectedClan.tag);
 
     if (!result.available) {
@@ -102,8 +153,6 @@ export async function GET(request: Request) {
         /**
          * Busca exclusivamente o Passe da mesma temporada
          * arquivada.
-         *
-         * Nunca reutiliza vencedor de uma season anterior.
          */
         const persistedEvent = getPersistedSeasonPassEventState({
           clanTag: selectedClan.tag,

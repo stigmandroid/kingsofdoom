@@ -114,6 +114,7 @@ type CwlSeasonPassEventProps = {
    */
   clanSlug: string;
   season?: string;
+  archived?: boolean;
 };
 
 /**
@@ -140,6 +141,7 @@ const API_REFRESH_INTERVAL_MS = 5_000;
 export function CwlSeasonPassEvent({
   clanSlug,
   season,
+  archived = false,
 }: CwlSeasonPassEventProps) {
   const [event, setEvent] = useState<SeasonPassEventState | null>(null);
 
@@ -178,6 +180,10 @@ export function CwlSeasonPassEvent({
 
       if (season) {
         searchParams.set("season", season);
+      }
+
+      if (archived) {
+        searchParams.set("archived", "1");
       }
 
       const response = await fetch(
@@ -259,7 +265,7 @@ export function CwlSeasonPassEvent({
    */
   useEffect(() => {
     void loadEvent();
-  }, [clanSlug, season]);
+  }, [clanSlug, season, archived]);
 
   /**
    * A cerimônia é exibida automaticamente uma única vez
@@ -342,6 +348,8 @@ export function CwlSeasonPassEvent({
    * selecionada após a navegação entre temporadas.
    */
   useEffect(() => {
+    if (archived) return;
+
     const interval = window.setInterval(() => {
       void loadEvent();
     }, API_REFRESH_INTERVAL_MS);
@@ -349,7 +357,7 @@ export function CwlSeasonPassEvent({
     return () => {
       window.clearInterval(interval);
     };
-  }, [clanSlug, season]);
+  }, [clanSlug, season, archived]);
 
   /**
    * Estado inicial de carregamento.
@@ -419,7 +427,8 @@ export function CwlSeasonPassEvent({
           {event.status === "revealed" && (
             <RevealedState
               event={event}
-              playCeremony={playOfficialCeremony}
+              playCeremony={!archived && playOfficialCeremony}
+              archived={archived}
               onCeremonyStarted={() => {
                 const storageKey = [
                   "kings-of-doom",
@@ -616,12 +625,15 @@ function RevealingState({ event }: { event: SeasonPassEventState }) {
 function RevealedState({
   event,
   playCeremony,
+  archived,
   onCeremonyStarted,
 }: {
   event: SeasonPassEventState;
   playCeremony: boolean;
+  archived: boolean;
   onCeremonyStarted: () => void;
 }) {
+  const [replay, setReplay] = useState(false);
   const winner = event.winner;
 
   if (!winner) {
@@ -642,10 +654,10 @@ function RevealedState({
 
   if (!winnerPlayer) {
     return (
-      <div className="rounded-3xl border border-red-400/20 bg-red-400/5 p-8 text-center">
-        <p className="font-black text-white">
-          Não foi possível localizar o vencedor na lista oficial.
-        </p>
+      <div className="rounded-3xl border border-amber-400/20 bg-slate-900/30 p-8 text-center">
+        <p className="text-sm text-amber-300">Vencedor registrado</p>
+        <p className="mt-2 text-xl font-black text-white">{winner.name}</p>
+        <p className="mt-1 text-sm text-slate-400">{winner.tag}</p>
       </div>
     );
   }
@@ -671,7 +683,31 @@ function RevealedState({
   /**
    * Estado permanente após o evento.
    */
-  return <SeasonPassWinnerCard player={winnerPlayer} />;
+  return (
+    <>
+      <SeasonPassWinnerCard player={winnerPlayer} />
+      {archived && (
+        <div className="mt-6 text-center">
+          <button
+            type="button"
+            aria-expanded={replay}
+            onClick={() => setReplay(!replay)}
+            className="rounded-xl border border-violet-400/30 px-4 py-2 text-sm font-bold text-violet-200"
+          >
+            {replay ? "Fechar animação" : "Rever animação do sorteio"}
+          </button>
+          {replay && (
+            <CwlSeasonPassCeremony
+              players={event.eligiblePlayers}
+              winner={winnerPlayer}
+              autoStart
+              allowReplay={false}
+            />
+          )}
+        </div>
+      )}
+    </>
+  );
 }
 
 /**

@@ -42,6 +42,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { clans, getClanBySlug } from "@/config/clans";
+import { getCwlPostSeasonSummary } from "@/services/cwl-archive.service";
 import { getCwlWar } from "@/services/cwl.service";
 import type { CurrentWar } from "@/types/war";
 import { CwlWarInteractiveOverview } from "@/components/cwl/CwlWarInteractiveOverview";
@@ -50,6 +51,7 @@ import { CwlWarInteractiveOverview } from "@/components/cwl/CwlWarInteractiveOve
  * Propriedades recebidas pela página dinâmica.
  */
 type CwlWarPageProps = {
+  searchParams: Promise<{ season?: string | string[] }>;
   params: Promise<{
     locale: string;
     clan: string;
@@ -60,7 +62,7 @@ type CwlWarPageProps = {
 /**
  * Renderiza a Sala de Guerra inicial da CWL.
  */
-export default async function CwlWarPage({ params }: CwlWarPageProps) {
+export default async function CwlWarPage({ params, searchParams }: CwlWarPageProps) {
   const { locale, clan: clanSlug, warTag: encodedWarTag } = await params;
 
   /**
@@ -87,13 +89,20 @@ export default async function CwlWarPage({ params }: CwlWarPageProps) {
   /**
    * Consulta a guerra individual da CWL.
    */
-  const result = await getCwlWar(warTag);
+  const { season } = await searchParams;
+  const returnHref = `/${locale}/cwl/${clanSlug}${
+    typeof season === "string" ? `?season=${encodeURIComponent(season)}` : ""
+  }`;
+  const war = typeof season === "string"
+    ? getCwlPostSeasonSummary({ trackedClanTag: selectedClan.tag, season })
+        ?.wars.find((entry) => entry.warTag === warTag)?.war
+    : await getCwlWar(warTag).then((result) => result.available ? result.war : undefined);
 
   /**
    * Exibe um estado seguro quando a guerra não puder
    * ser recuperada.
    */
-  if (!result.available) {
+  if (!war) {
     return (
       <main className="min-h-screen bg-slate-950 text-white">
         <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
@@ -112,7 +121,7 @@ export default async function CwlWarPage({ params }: CwlWarPageProps) {
             </p>
 
             <Link
-              href={`/${locale}/cwl/${clanSlug}`}
+              href={returnHref}
               className="mt-8 inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
             >
               Voltar para a CWL
@@ -123,7 +132,6 @@ export default async function CwlWarPage({ params }: CwlWarPageProps) {
     );
   }
 
-  const war = result.war;
   const clan = war.clan;
   const opponent = war.opponent;
 
@@ -155,7 +163,7 @@ export default async function CwlWarPage({ params }: CwlWarPageProps) {
       <section className="border-b border-slate-800 bg-slate-900/30">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <Link
-            href={`/${locale}/cwl/${clanSlug}`}
+            href={returnHref}
             className="text-sm font-black text-slate-400 transition hover:text-amber-300"
           >
             ← Voltar para as rodadas

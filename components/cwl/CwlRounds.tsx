@@ -68,7 +68,8 @@ export type CwlRoundWar = {
  * Propriedades recebidas pelo componente de rodadas.
  */
 type CwlRoundsProps = {
-  group: CwlGroup;
+  group: Pick<CwlGroup, "season" | "rounds">;
+  archived?: boolean;
   wars: CwlRoundWar[];
 
   /**
@@ -89,6 +90,7 @@ type CwlRoundsProps = {
  */
 export function CwlRounds({
   group,
+  archived = false,
   wars,
   clanSlug,
   locale,
@@ -148,7 +150,7 @@ export function CwlRounds({
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-400">
               Acompanhe quais rodadas já foram criadas e consulte os confrontos
-              disponíveis na temporada atual.
+              disponíveis nesta edição da CWL.
             </p>
           </div>
 
@@ -165,7 +167,7 @@ export function CwlRounds({
          */}
         <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {group.rounds.map((round, index) => {
-            const available = round.warTags.some(isAvailableCwlWarTag);
+            const available = archived || round.warTags.some(isAvailableCwlWarTag);
             const active = index === selectedRoundIndex;
 
             /**
@@ -249,7 +251,7 @@ export function CwlRounds({
                   </p>
                 ) : (
                   <p className="mt-3 text-[10px] font-bold leading-4 text-slate-600">
-                    Aguardando criação da guerra
+                    {archived ? "Confronto sem registro" : "Aguardando criação da guerra"}
                   </p>
                 )}
 
@@ -294,6 +296,7 @@ export function CwlRounds({
                   clanSlug={clanSlug}
                   highlightedClanTag={highlightedClanTag}
                   roundHasStarted={roundHasStarted}
+                  archivedSeason={archived ? group.season : undefined}
                 />
               ))}
             </div>
@@ -304,7 +307,9 @@ export function CwlRounds({
               </p>
 
               <p className="mt-3 text-sm leading-6 text-slate-500">
-                As guerras desta rodada ainda não foram criadas pela Clash API.
+                {archived
+                  ? "Nenhuma guerra desta rodada foi preservada no arquivo."
+                  : "As guerras desta rodada ainda não foram criadas pela Clash API."}
               </p>
             </div>
           )}
@@ -618,6 +623,7 @@ type CwlMatchCardProps = {
   clanSlug: string;
   highlightedClanTag?: string;
   roundHasStarted: boolean;
+  archivedSeason?: string;
 };
 
 /**
@@ -630,6 +636,7 @@ function CwlMatchCard({
   clanSlug,
   highlightedClanTag,
   roundHasStarted,
+  archivedSeason,
 }: CwlMatchCardProps) {
   const clan = war.clan;
   const opponent = war.opponent;
@@ -789,7 +796,7 @@ function CwlMatchCard({
         </p>
 
         <Link
-          href={`/${locale}/cwl/${clanSlug}/war/${encodeURIComponent(warTag)}`}
+          href={`/${locale}/cwl/${clanSlug}/war/${encodeURIComponent(warTag)}${archivedSeason ? `?season=${encodeURIComponent(archivedSeason)}` : ""}`}
           className="inline-flex items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-amber-300 transition hover:border-amber-300 hover:bg-amber-400/20"
         >
           Ver guerra

@@ -48,7 +48,7 @@ import { buildCwlCompetitiveEvidence } from "@/lib/intelligence/cwl/build-cwl-co
 import { evaluateAllCwlPlayers } from "@/lib/intelligence/cwl/rank-cwl-players";
 import { allocateCwlRoster } from "@/lib/intelligence/cwl/allocate-cwl-roster";
 
-import { getArchivedCwlLeagueName } from "@/lib/cwl/league-movement";
+import { getArchivedCwlLeagueName } from "@/lib/cwl/archived-league";
 import { getClan } from "@/services/clan.service";
 import {
   getCwlArchiveSeasons,
@@ -118,8 +118,8 @@ export default async function CwlClanPage({
    * Quando ?season= estiver presente, a visualização histórica
    * tem prioridade sobre a temporada atual.
    *
-   * Nenhuma consulta à Clash API é necessária para reconstruir
-   * os dados da temporada arquivada.
+   * O arquivo local fornece os resultados. A liga da edição
+   * vem do histórico do ClashKing.
    */
   if (requestedSeason) {
     const historicalSeason = getCwlPostSeasonSummary({
@@ -130,6 +130,11 @@ export default async function CwlClanPage({
     if (!historicalSeason) {
       notFound();
     }
+
+    const leagueName = await getArchivedCwlLeagueName(
+      selectedClan.tag,
+      historicalSeason.season,
+    );
 
     return (
       <main className="min-h-screen bg-slate-950 text-white">
@@ -161,7 +166,7 @@ export default async function CwlClanPage({
         <CwlStandings
           wars={historicalSeason.wars}
           season={historicalSeason.season}
-          leagueName={getArchivedCwlLeagueName(selectedClan.tag, historicalSeason.season)}
+          leagueName={leagueName}
         />
 
         <CwlPostSeasonSummary data={historicalSeason} />
@@ -211,6 +216,11 @@ export default async function CwlClanPage({
       );
     }
 
+    const leagueName = await getArchivedCwlLeagueName(
+      selectedClan.tag,
+      postSeason.season,
+    );
+
     return (
       <main className="min-h-screen bg-slate-950 text-white">
         <CwlHistoryNavigation
@@ -241,7 +251,7 @@ export default async function CwlClanPage({
         <CwlStandings
           wars={postSeason.wars}
           season={postSeason.season}
-          leagueName={getArchivedCwlLeagueName(selectedClan.tag, postSeason.season)}
+          leagueName={leagueName}
         />
 
         <CwlPostSeasonSummary data={postSeason} />

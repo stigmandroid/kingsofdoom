@@ -25,17 +25,6 @@ const standardSlots: Readonly<Partial<Record<string, MovementSlots>>> = {
   "bronze iii": [3, 0],
 };
 
-// Edições verificadas no histórico do clã. Use a chave completa para uma
-// edição extraordinária e a chave ano-mês quando houver uma só edição.
-const archivedLeagues: Readonly<Partial<Record<string, string>>> = {
-  "#2GQ2UC2PV/2026-12": "Champion League II",
-};
-
-export function getArchivedCwlLeagueName(clanTag: string, season: string) {
-  return archivedLeagues[`${clanTag}/${season}`] ??
-    archivedLeagues[`${clanTag}/${season.slice(0, 7)}`];
-}
-
 export function getCwlLeagueMovementSlots(
   season: string,
   leagueName?: string,
@@ -59,8 +48,12 @@ export function getCwlLeagueMovementSlots(
       case "champion iii":
         return [2, 2];
       case "champion ii":
-        // As duas edições de junho tiveram cortes de rebaixamento diferentes.
-        return month === "2026-06" ? undefined : [2, 2];
+        if (month === "2026-06") {
+          // A edição regular e a edição extra de meados de junho tiveram cortes distintos.
+          if (/^2026-06(?:-0[1-3])?$/.test(season)) return [2, 1];
+          if (!/^2026-06-1[6-8]$/.test(season)) return undefined;
+        }
+        return [2, 2];
       case "champion i":
       case "titan i":
       case "titan ii":

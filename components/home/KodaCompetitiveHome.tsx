@@ -150,7 +150,7 @@ export function KodaCompetitiveHome({
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <section className="relative isolate overflow-hidden border-b border-slate-800 bg-slate-950">
+      <section className="relative isolate select-none overflow-hidden border-b border-slate-800 bg-slate-950">
         {/* Atmosfera geral */}
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(245,158,11,0.12),transparent_28%),radial-gradient(circle_at_16%_45%,rgba(127,29,29,0.12),transparent_30%),radial-gradient(circle_at_84%_45%,rgba(30,41,59,0.55),transparent_32%)]" />
@@ -159,7 +159,7 @@ export function KodaCompetitiveHome({
           <div className="h-full w-full bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:64px_64px]" />
         </div>
 
-        <div className="relative mx-auto min-h-[680px] max-w-[1600px] overflow-hidden px-4 sm:min-h-[760px] sm:px-6 lg:min-h-[820px] lg:px-8">
+        <div className="relative mx-auto min-h-[680px] w-full overflow-hidden px-4 sm:min-h-[760px] sm:px-6 lg:min-h-[820px] lg:px-8">
           <div className="pointer-events-none absolute bottom-[-12px] left-[-112px] z-10 w-[330px] sm:bottom-[-18px] sm:left-[-70px] sm:w-[430px] lg:bottom-[-26px] lg:left-[-45px] lg:w-[560px] xl:left-0 xl:w-[620px]">
             <Image
               src="/koda-home.png"

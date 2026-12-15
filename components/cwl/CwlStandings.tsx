@@ -30,6 +30,7 @@
 
 import type { CwlRoundWar } from "./CwlRounds";
 import Image from "next/image";
+import { getCwlLeagueMovementSlots } from "@/lib/cwl/league-movement";
 
 /**
  * Propriedades recebidas pelo componente.
@@ -37,12 +38,7 @@ import Image from "next/image";
 type CwlStandingsProps = {
   wars: CwlRoundWar[];
 
-  /**
-   * Liga atual do clã selecionado.
-   *
-   * Utilizada para determinar as posições que
-   * promovem ou rebaixam ao final da temporada.
-   */
+  season: string;
   leagueName?: string;
 };
 
@@ -70,20 +66,13 @@ type CwlStanding = {
 type CwlStandingMovement = "promotion" | "neutral" | "relegation";
 
 /**
- * Quantidade de posições que promovem ou rebaixam
- * em determinada liga.
- */
-type CwlLeagueMovementRule = {
-  promotionSlots: number;
-  relegationSlots: number;
-};
-
-/**
  * Exibe a classificação geral da CWL.
  */
-export function CwlStandings({ wars, leagueName }: CwlStandingsProps) {
+export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
   const standings = calculateStandings(wars);
-  const movementRule = getLeagueMovementRule(leagueName);
+  const movementRule = standings.length === 8
+    ? getCwlLeagueMovementSlots(season, leagueName)
+    : undefined;
 
   if (standings.length === 0) {
     return null;
@@ -480,46 +469,6 @@ function calculateStandings(wars: CwlRoundWar[]): CwlStanding[] {
 }
 
 /**
- * Retorna a regra de promoção e rebaixamento
- * correspondente à liga atual.
- *
- * Importante:
- * somente incluímos aqui regras que tenham sido
- * confirmadas para a estrutura atual da CWL.
- */
-function getLeagueMovementRule(
-  leagueName?: string,
-): CwlLeagueMovementRule | null {
-  if (!leagueName) {
-    return null;
-  }
-
-  const normalizedLeagueName = leagueName.trim().toLowerCase();
-
-  /**
-   * Champion League II:
-   *
-   * - posições 1 e 2 promovem;
-   * - posições 7 e 8 rebaixam.
-   */
-  if (
-    normalizedLeagueName === "champion league ii" ||
-    normalizedLeagueName === "champion ii"
-  ) {
-    return {
-      promotionSlots: 2,
-      relegationSlots: 2,
-    };
-  }
-
-  /**
-   * Para ligas cuja regra ainda não foi validada,
-   * não exibimos indicação para evitar informação incorreta.
-   */
-  return null;
-}
-
-/**
  * Identifica se determinada posição pertence à zona
  * de promoção, permanência ou rebaixamento.
  */
@@ -530,17 +479,19 @@ function getStandingMovement({
 }: {
   index: number;
   totalClans: number;
-  rule: CwlLeagueMovementRule | null;
+  rule: ReturnType<typeof getCwlLeagueMovementSlots>;
 }): CwlStandingMovement {
   if (!rule) {
     return "neutral";
   }
 
-  if (index < rule.promotionSlots) {
+  const [promotionSlots, relegationSlots] = rule;
+
+  if (index < promotionSlots) {
     return "promotion";
   }
 
-  if (index >= totalClans - rule.relegationSlots) {
+  if (index >= totalClans - relegationSlots) {
     return "relegation";
   }
 

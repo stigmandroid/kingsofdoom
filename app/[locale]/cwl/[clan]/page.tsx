@@ -38,7 +38,7 @@ import { notFound } from "next/navigation";
 import { CwlOverview } from "@/components/cwl/CwlOverview";
 import { CwlPostSeasonSummary } from "@/components/cwl/CwlPostSeasonSummary";
 import { CwlRoster } from "@/components/cwl/CwlRoster";
-import { CwlCompetitiveClassification } from "@/components/cwl/CwlCompetitiveClassification";
+import { CwlKodaSuggestedRoster } from "@/components/cwl/CwlKodaSuggestedRoster";
 import { CwlRounds, type CwlRoundWar } from "@/components/cwl/CwlRounds";
 import { CwlSeasonPassEvent } from "@/components/cwl/CwlSeasonPassEvent";
 import { CwlSeasonProgress } from "@/components/cwl/CwlSeasonProgress";
@@ -46,7 +46,9 @@ import { CwlStandings } from "@/components/cwl/CwlStandings";
 import { CwlUnavailableState } from "@/components/cwl/CwlUnavailableState";
 import { buildCwlCompetitiveEvidence } from "@/lib/intelligence/cwl/build-cwl-competitive-evidence";
 import { evaluateAllCwlPlayers } from "@/lib/intelligence/cwl/rank-cwl-players";
+import { allocateCwlRoster } from "@/lib/intelligence/cwl/allocate-cwl-roster";
 
+import { getArchivedCwlLeagueName } from "@/lib/cwl/league-movement";
 import { getClan } from "@/services/clan.service";
 import {
   getCwlArchiveSeasons,
@@ -129,8 +131,6 @@ export default async function CwlClanPage({
       notFound();
     }
 
-    const clanDetails = await getClan(selectedClan.tag);
-
     return (
       <main className="min-h-screen bg-slate-950 text-white">
         <CwlHistoryNavigation
@@ -160,7 +160,8 @@ export default async function CwlClanPage({
 
         <CwlStandings
           wars={historicalSeason.wars}
-          leagueName={clanDetails.warLeague?.name}
+          season={historicalSeason.season}
+          leagueName={getArchivedCwlLeagueName(selectedClan.tag, historicalSeason.season)}
         />
 
         <CwlPostSeasonSummary data={historicalSeason} />
@@ -178,10 +179,7 @@ export default async function CwlClanPage({
    * TEMPORADA ATUAL
    * ==========================================================
    */
-  const [result, clanDetails] = await Promise.all([
-    getCurrentCwlGroup(selectedClan.tag),
-    getClan(selectedClan.tag),
-  ]);
+  const result = await getCurrentCwlGroup(selectedClan.tag);
 
   /**
    * ==========================================================
@@ -242,7 +240,8 @@ export default async function CwlClanPage({
 
         <CwlStandings
           wars={postSeason.wars}
-          leagueName={clanDetails.warLeague?.name}
+          season={postSeason.season}
+          leagueName={getArchivedCwlLeagueName(selectedClan.tag, postSeason.season)}
         />
 
         <CwlPostSeasonSummary data={postSeason} />
@@ -251,6 +250,8 @@ export default async function CwlClanPage({
       </main>
     );
   }
+
+  const clanDetails = await getClan(selectedClan.tag);
 
   const availableWars = result.group.rounds.flatMap((round, roundIndex) =>
     round.warTags.filter(isAvailableCwlWarTag).map((warTag) => ({
@@ -284,6 +285,11 @@ export default async function CwlClanPage({
 
   const competitivePlayers = evaluateAllCwlPlayers(competitiveEvidence);
 
+  const rankedPlayers = competitivePlayers
+    .filter((player) => player.ranking !== null)
+    .map((player) => player.ranking!);
+
+  const allocation = allocateCwlRoster(rankedPlayers);
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       <CwlHistoryNavigation
@@ -301,9 +307,17 @@ export default async function CwlClanPage({
         highlightedClanTag={selectedClan.tag}
       />
 
-      <CwlCompetitiveClassification players={competitivePlayers} />
+      <CwlKodaSuggestedRoster
+        locale={locale}
+        clanSlug={clanSlug}
+        allocation={allocation}
+      />
 
-      <CwlStandings wars={wars} leagueName={clanDetails.warLeague?.name} />
+      <CwlStandings
+        wars={wars}
+        season={result.group.season}
+        leagueName={clanDetails.warLeague?.name}
+      />
 
       <CwlSeasonProgress wars={wars} totalRounds={result.group.rounds.length} />
 

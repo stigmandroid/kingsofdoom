@@ -96,7 +96,7 @@ export async function Footer({ locale }: FooterProps) {
             </p>
           </div>
 
-          <div className="col-span-2 row-start-2 grid min-w-0 grid-cols-2 gap-3 max-sm:grid-cols-[repeat(2,minmax(0,max-content))] max-sm:justify-start sm:col-span-1 lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:justify-items-start lg:justify-self-center">
+          <div className="col-span-2 row-start-2 grid min-w-0 grid-cols-2 gap-3 max-sm:w-full max-sm:justify-items-stretch sm:col-span-1 lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:justify-items-start lg:justify-self-center">
             {footerClans.map(({ tag, name }, index) => {
               const result = clanResults[index];
               const clan = result?.status === "fulfilled" ? result.value : undefined;
@@ -110,15 +110,15 @@ export async function Footer({ locale }: FooterProps) {
                   key={tag}
                   href={href}
                   aria-label={`${name} — ${gameLinkLabel}`}
-                  className="grid min-h-11 min-w-0 grid-cols-[28px_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-lg border border-amber-400/30 bg-slate-900 px-2 py-1.5 transition hover:border-amber-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:inline-flex sm:gap-2 sm:py-1"
+                  className="grid min-h-11 min-w-0 max-sm:w-full grid-cols-[28px_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-lg border border-amber-400/30 bg-slate-900 px-2 py-1.5 transition hover:border-amber-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:inline-flex sm:gap-2 sm:py-1"
                 >
                   {badgeUrl && (
                     <img src={badgeUrl} alt="" className="col-start-1 row-start-1 h-7 w-7 shrink-0 object-contain" />
                   )}
                   <span className="min-w-0 max-sm:contents">
-                    <span className="col-start-2 row-start-1 block text-xs font-bold text-white">{name}</span>
+                    <span className="col-start-2 row-start-1 block text-xs font-bold text-white max-sm:text-sm">{name}</span>
                     {leagueName && (
-                      <span className="col-start-2 row-start-2 block text-[11px] text-slate-300">{leagueName}</span>
+                      <span className="col-start-2 row-start-2 block text-[11px] text-slate-300 max-sm:text-xs">{leagueName}</span>
                     )}
                   </span>
                   {leagueAsset && (
@@ -130,7 +130,7 @@ export async function Footer({ locale }: FooterProps) {
                       className="col-start-1 row-start-2 h-auto w-7 shrink-0 justify-self-center object-contain sm:w-[26px]"
                     />
                   )}
-                  <span className="col-span-2 row-start-3 shrink-0 text-center text-[11px] font-semibold text-amber-300 sm:border-l sm:border-slate-700 sm:pl-2">
+                  <span className="col-span-2 row-start-3 shrink-0 text-center text-[11px] font-semibold text-amber-300 max-sm:text-xs sm:border-l sm:border-slate-700 sm:pl-2">
                     {gameLinkLabel} <span aria-hidden="true">↗</span>
                   </span>
                 </a>

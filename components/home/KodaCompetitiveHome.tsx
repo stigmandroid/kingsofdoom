@@ -109,7 +109,7 @@ export function KodaCompetitiveHome({
         title: "👑 Kings of Doom 👑",
 
         description:
-          "Clã competitivo focado em guerras, CWL, push e evolução constante.",
+          "Clã competitivo focado em guerras,\nCWL, push e evolução constante.",
 
         values: "★ Organização • Respeito • Compromisso ★",
 
@@ -119,7 +119,7 @@ export function KodaCompetitiveHome({
         title: "👑 Kings of Doom Recruta 👑",
 
         description:
-          "Clã competitivo focado em guerras, CWL, push e evolução constante.",
+          "Clã competitivo focado em guerras,\nCWL, push e evolução constante.",
 
         values: "★ Organização • Respeito • Compromisso ★",
 
@@ -386,12 +386,12 @@ export function KodaCompetitiveHome({
 
                   {/* Apresentação editorial */}
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 text-center">
                     <p className="text-xs font-black text-slate-100">
                       {clanPresentation.title}
                     </p>
 
-                    <p className="mt-1 text-xs font-medium leading-5 text-slate-400">
+                    <p className="mt-1 text-xs font-medium leading-5 text-slate-400 whitespace-pre-line">
                       {clanPresentation.description}
                     </p>
 
@@ -882,7 +882,7 @@ function Criterion({ title, value }: { title: string; value: string }) {
     <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3">
       <span className="text-sm font-bold text-slate-300">{title}</span>
 
-      <span className="text-sm font-black text-white">{value}</span>
+      <span className="text-sm font-black text-amber-400 max-sm:text-right">{value}</span>
     </div>
   );
 }

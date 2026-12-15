@@ -116,9 +116,16 @@ export async function Footer({ locale }: FooterProps) {
                     <img src={badgeUrl} alt="" className="col-start-1 row-start-1 h-7 w-7 shrink-0 object-contain" />
                   )}
                   <span className="min-w-0 max-sm:contents">
-                    <span className="col-start-2 row-start-1 block text-xs font-bold text-white max-sm:text-sm">{name}</span>
+                    <span className="col-start-2 row-start-1 flex min-w-0 items-baseline gap-1.5 text-xs font-bold text-white justify-between max-sm:text-base">
+                      <span>{name}</span>
+                      {typeof clan?.members === "number" && (
+                        <span className={`shrink-0 whitespace-nowrap text-[11px] font-semibold tabular-nums max-sm:text-xs ${clan.members < 50 ? "text-emerald-300" : "text-amber-300"}`}>
+                          {clan.members}/50
+                        </span>
+                      )}
+                    </span>
                     {leagueName && (
-                      <span className="col-start-2 row-start-2 block text-[11px] text-slate-300 max-sm:text-xs">{leagueName}</span>
+                      <span className="col-start-2 row-start-2 block min-w-0 text-[11px] text-slate-300 max-sm:text-sm max-sm:leading-tight">{leagueName}</span>
                     )}
                   </span>
                   {leagueAsset && (

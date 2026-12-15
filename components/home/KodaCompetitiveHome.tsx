@@ -39,6 +39,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { getCwlLeagueAsset } from "@/lib/cwl/cwl-league-assets";
 import type { Clan } from "@/types/clan";
 
 import type { CurrentWarResult } from "@/types/war";
@@ -144,6 +145,8 @@ export function KodaCompetitiveHome({
     : undefined;
 
   const hasCurrentWar = Boolean(warClan && warOpponent);
+
+  const leagueAsset = getCwlLeagueAsset(clan.warLeague?.name);
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
@@ -419,8 +422,11 @@ export function KodaCompetitiveHome({
                     Liga
                   </p>
 
-                  <p className="mt-1 truncate text-xs font-black text-slate-300">
-                    {clan.warLeague?.name ?? "Indisponível"}
+                  <p className="mt-1 flex items-center justify-center gap-1 text-xs font-black text-slate-300">
+                    {leagueAsset && (
+                      <Image src={leagueAsset} alt="" width={20} height={20} className="shrink-0 object-contain" />
+                    )}
+                    <span className="min-w-0">{clan.warLeague?.name ?? "Indisponível"}</span>
                   </p>
                 </div>
 

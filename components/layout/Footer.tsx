@@ -23,9 +23,18 @@
  * ==========================================================
  */
 
+import Image from "next/image";
 import Link from "next/link";
 
+import { clans } from "@/config/clans";
 import { releases } from "@/config/releases";
+import { getCwlLeagueAsset } from "@/lib/cwl/cwl-league-assets";
+import { getClan } from "@/services/clan.service";
+
+const footerClans = [
+  { tag: clans.kod.tag, name: "K.O.D." },
+  { tag: clans["kod-rec"].tag, name: "K.O.D.rec" },
+];
 
 /**
  * Propriedades recebidas pelo rodapé.
@@ -59,7 +68,13 @@ function getCurrentVersion(): string {
 /**
  * Renderiza o rodapé global do Command Center.
  */
-export function Footer({ locale }: FooterProps) {
+export async function Footer({ locale }: FooterProps) {
+  const clanResults = await Promise.allSettled(
+    footerClans.map(async ({ tag }) => getClan(tag)),
+  );
+  const gameLinkLabel =
+    locale === "en" ? "Open in game" : locale === "es" ? "Abrir en el juego" : "Abrir no jogo";
+  const gameLocale = locale === "pt-BR" ? "pt" : locale;
   const currentYear = new Date().getFullYear();
 
   const currentVersion = getCurrentVersion();
@@ -67,8 +82,8 @@ export function Footer({ locale }: FooterProps) {
   return (
     <footer className="border-t border-slate-800 bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-          <div>
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-6 sm:gap-6 sm:grid-cols-[1fr_auto] lg:grid-cols-[minmax(0,1.48fr)_minmax(0,1fr)_auto]">
+          <div className="col-span-2 lg:col-span-1">
             <p className="font-black text-white">K.O.D. Command Center</p>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
@@ -81,7 +96,51 @@ export function Footer({ locale }: FooterProps) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-4 md:items-end">
+          <div className="col-span-2 row-start-2 grid min-w-0 grid-cols-2 gap-3 max-sm:grid-cols-[repeat(2,minmax(0,max-content))] max-sm:justify-start sm:col-span-1 lg:col-start-2 lg:row-start-1 lg:grid-cols-1 lg:justify-items-start lg:justify-self-center">
+            {footerClans.map(({ tag, name }, index) => {
+              const result = clanResults[index];
+              const clan = result?.status === "fulfilled" ? result.value : undefined;
+              const badgeUrl = clan?.badgeUrls?.small;
+              const leagueName = clan?.warLeague?.name;
+              const leagueAsset = getCwlLeagueAsset(leagueName);
+              const href = `https://link.clashofclans.com/${gameLocale}?action=OpenClanProfile&tag=${encodeURIComponent(tag.replace(/^#/, ""))}`;
+
+              return (
+                <a
+                  key={tag}
+                  href={href}
+                  aria-label={`${name} — ${gameLinkLabel}`}
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 max-sm:flex-wrap max-sm:gap-x-1.5 max-sm:gap-y-1 rounded-lg border border-amber-400/30 bg-slate-900 px-2 py-1 transition hover:border-amber-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  {badgeUrl && (
+                    <img src={badgeUrl} alt="" className="h-7 w-7 shrink-0 object-contain" />
+                  )}
+                  <span className="min-w-0 max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-1.5">
+                    <span className="block text-xs font-bold text-white">{name}</span>
+                    {leagueName && (
+                      <span className="block text-[11px] text-slate-300">
+                        {leagueName}
+                      </span>
+                    )}
+                  </span>
+                  {leagueAsset && (
+                    <Image
+                      src={leagueAsset}
+                      alt=""
+                      width={26}
+                      height={26}
+                      className="h-auto shrink-0 object-contain max-sm:w-8"
+                    />
+                  )}
+                  <span className="shrink-0 border-l border-slate-700 pl-2 text-[11px] font-semibold text-amber-300 max-sm:basis-full max-sm:border-l-0 max-sm:pl-0 max-sm:text-center">
+                    {gameLinkLabel} <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="col-span-2 row-start-3 flex flex-col gap-3 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:items-end lg:col-start-3 lg:row-start-1 lg:self-end max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-3">
             <nav
               aria-label="Links do rodapé"
               className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"
@@ -101,7 +160,7 @@ export function Footer({ locale }: FooterProps) {
               </a>
             </nav>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600 sm:justify-end max-sm:min-w-0 max-sm:justify-end max-sm:gap-x-1.5 max-sm:text-right max-sm:text-[10px]">
               <span>v{currentVersion}</span>
 
               <span aria-hidden="true">•</span>

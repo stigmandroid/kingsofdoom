@@ -17,7 +17,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 13/12/2026
+ * 15/12/2026
  * ==========================================================
  */
 
@@ -145,10 +145,51 @@ export type RoadmapPhase = {
  */
 export const releases: Release[] = [
   {
+    version: "1.3.0",
+    title: "Histórico da CWL e perfis dos clãs",
+    date: "2026-12-15",
+    current: true,
+    summary:
+      "As edições arquivadas da CWL ganharam detalhes por rodada e acesso ao resultado do Passe de Temporada. O rodapé também ganhou atalhos para abrir os clãs no jogo.",
+    changes: [
+      {
+        type: "fix",
+        title: "Promoções e rebaixamentos por edição da CWL",
+        description:
+          "A classificação histórica usa a liga disputada em cada edição e aplica os cortes vigentes naquela data, incluindo as regras temporárias de 2026 e a mudança de outubro.",
+      },
+      {
+        type: "feature",
+        title: "Rodadas e confrontos das edições arquivadas",
+        description:
+          "O histórico mostra o placar por rodada e dá acesso aos confrontos preservados, com os ataques e resultados dos jogadores. O link de volta mantém a edição selecionada.",
+      },
+      {
+        type: "feature",
+        title: "Vencedores do Passe de Temporada no histórico",
+        description:
+          "Cada edição exibe o vencedor oficial registrado para aquele clã. Quando a lista original de participantes foi preservada, também é possível rever a animação do sorteio.",
+      },
+      {
+        type: "improvement",
+        title: "Perfis dos clãs no rodapé",
+        description:
+          "Os botões compactos de K.O.D. e K.O.D.rec exibem o brasão e a liga atual da CWL e abrem os perfis no Clash of Clans. O rodapé se adapta a telas menores.",
+      },
+      {
+        type: "improvement",
+        title: "Ícone da liga atual no painel do clã",
+        description:
+          "O painel inicial mostra o ícone ao lado do nome da liga da CWL, de acordo com a divisão atual de cada clã.",
+      },
+    ],
+  },
+
+  {
     version: "1.2.0",
     title: "Recrutamento e convocação da CWL",
     date: "2026-12-13",
-    current: true,
+    current: false,
     summary:
       "O site ganhou um contato direto para recrutamento e uma ordem sugerida para preencher vagas na CWL com base no desempenho competitivo.",
     changes: [

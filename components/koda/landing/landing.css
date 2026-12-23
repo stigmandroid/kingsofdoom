@@ -160,3 +160,17 @@
 .koda-landing .final .koda-unofficial{width:100%;max-width:1126px;margin:28px auto 0;padding:0 20px;color:#b4b9c5;font-size:12px;line-height:1.6;text-align:center}
 .koda-landing #actual-card[hidden],.koda-landing #card-source[hidden],.koda-landing #card-note[hidden],.koda-landing #card-query label[hidden]{display:none!important}
 .koda-landing #generate-card:disabled{opacity:.65;cursor:wait}
+
+/* Keep the two hero actions side by side on phones (also in EN/ES). */
+@media(max-width:650px){
+  .koda-landing .hero-copy .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:100%}
+  .koda-landing .hero-copy .actions .btn{width:100%;min-width:0;min-height:46px;padding:10px 7px;font-size:clamp(11px,3.2vw,14px);gap:5px;text-align:center;white-space:normal;overflow-wrap:anywhere}
+  .koda-landing .hero-copy .actions .wa-icon{width:16px;height:16px;min-width:16px;max-width:16px;min-height:16px;max-height:16px;flex-basis:16px}
+}
+.koda-landing .koda-dialog{margin:auto;inset:0}
+.koda-landing #live-card{width:100%;height:auto;object-fit:contain}
+.koda-landing .hero-copy .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:min(100%,460px)}
+.koda-landing .hero-copy .actions .btn{min-width:0;width:100%;text-align:center}
+@media(min-width:651px) and (max-width:980px){
+  .koda-landing .hero-copy .actions .btn{padding:10px 8px;font-size:13px}
+}

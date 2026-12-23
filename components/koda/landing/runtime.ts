@@ -1,6 +1,4 @@
 import themes from "./themes.json";
-import { renderLiveCard } from "./live-card";
-import type { StudioData } from "../../../lib/koda/studio-data";
 
 type Locale = "pt-BR" | "en" | "es";
 type Kind = "rank" | "arsenal" | "clan";
@@ -48,9 +46,9 @@ const labels = {
 };
 
 const liveLabels = {
-  "pt-BR": { live: "Dados reais · API", note: "Prévia com dados públicos da API; dados ausentes não são estimados.", success: "Consulta concluída.", missing: "TAG não encontrada.", busy: "Limite de consultas atingido. Tente novamente em instantes.", unavailable: "Consulta indisponível. Tente novamente ou escolha Ver exemplo.", loading: "Consultando…" },
-  en: { live: "Real data · API", note: "Preview using public API data; missing data is not estimated.", success: "Query complete.", missing: "TAG not found.", busy: "Query limit reached. Try again shortly.", unavailable: "Query unavailable. Try again or select View example.", loading: "Loading…" },
-  es: { live: "Datos reales · API", note: "Vista previa con datos públicos de la API; no se estiman datos ausentes.", success: "Consulta completada.", missing: "TAG no encontrada.", busy: "Límite de consultas alcanzado. Inténtalo de nuevo en breve.", unavailable: "Consulta no disponible. Inténtalo de nuevo o elige Ver ejemplo.", loading: "Consultando…" },
+  "pt-BR": { live: "Dados reais · API", note: "PNG original da KODA · dados públicos. O card mantém o idioma do renderizador.", success: "Consulta concluída.", missing: "TAG não encontrada.", busy: "Limite de consultas atingido. Tente novamente em instantes.", unavailable: "Consulta indisponível. Tente novamente ou escolha Ver exemplo.", loading: "Gerando card…", noBattles: "Nenhuma batalha ranqueada registrada.", changed: "Personalização alterada. Clique em Gerar card para atualizar a imagem." },
+  en: { live: "Real data · API", note: "Original KODA PNG · public data. The card uses the renderer’s language.", success: "Query complete.", missing: "TAG not found.", busy: "Query limit reached. Try again shortly.", unavailable: "Query unavailable. Try again or select View example.", loading: "Generating card…", noBattles: "No ranked battles recorded.", changed: "Customization changed. Select Generate card to update the image." },
+  es: { live: "Datos reales · API", note: "PNG original de KODA · datos públicos. La tarjeta conserva el idioma del renderizador.", success: "Consulta completada.", missing: "TAG no encontrada.", busy: "Límite de consultas alcanzado. Inténtalo de nuevo en breve.", unavailable: "Consulta no disponible. Inténtalo de nuevo o elige Ver ejemplo.", loading: "Generando tarjeta…", noBattles: "No hay batallas clasificatorias registradas.", changed: "Personalización modificada. Pulsa Generar tarjeta para actualizar la imagen." },
 };
 
 export function mountKodaLanding(root: HTMLElement, locale: Locale, content: LandingContent, cards: DemoCards) {
@@ -227,7 +225,9 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const generate = $<HTMLButtonElement>("#generate-card");
   const generateText = generate.textContent || "";
   const ll = liveLabels[locale];
-  let live: StudioData | null = null;
+  const liveImage = $<HTMLImageElement>("#live-card");
+  let live: string | null = null;
+  const clearLive = () => { if (live) URL.revokeObjectURL(live); live = null; liveImage.removeAttribute("src"); liveImage.hidden = true; };
   let view: "sample" | "live" | "empty" = "sample";
   let request: AbortController | null = null;
   const cancelQuery = () => {
@@ -246,7 +246,8 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     const renderer = { rank: "ranked", arsenal: "account", clan: "clan" }[kind];
     const preset = mode === "customize" ? palette.value : "original";
     const css = preset === "original" ? "" : themeMap[renderer]?.[preset] || "";
-    frame.hidden = view === "empty";
+    frame.hidden = view !== "sample";
+    liveImage.hidden = view !== "live" || !live;
     $("#card-source").hidden = view === "empty";
     $("#card-note").hidden = view === "empty";
     $("#tag-instruction").textContent = kind === "clan" ? l.clanTag : l.accountTag;
@@ -255,14 +256,20 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     $("#studio-palette-name").textContent = mode === "customize" ? palette.selectedOptions[0].textContent : "Original KODA";
     $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === preset)));
     if (view === "empty") { frame.removeAttribute("srcdoc"); return; }
-    const isLive = view === "live" && live?.kind === kind;
-    let markup = isLive && live ? renderLiveCard(live, locale, themeMap[renderer]?.[preset] || "") : cards[kind];
+    if (view === "live" && live) {
+      frame.removeAttribute("srcdoc");
+      liveImage.src = live;
+      $("#card-source").textContent = ll.live;
+      $("#card-note").textContent = ll.note;
+      return;
+    }
+    let markup = cards[kind];
     if (mode === "customize" && watermark.value === "hidden") markup = markup.replace(/<footer class="footer">[\s\S]*?<\/footer>/, "");
     else if (mode === "customize" && watermark.value === "custom") markup = markup.replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => '<footer class="footer"><strong>' + escape(watermarkText.value.trim() || "Reino Rubro") + "</strong></footer>");
-    const resize = '<script>function resize(){const card=document.querySelector("main");if(!card)return;'+ (isLive ? "" : "card.style.zoom=Math.min(1,innerWidth/1600);") + 'parent.postMessage({type:"koda-card-size",height:Math.ceil(card.getBoundingClientRect().height)+4},"*")}addEventListener("resize",resize);resize();</script>';
-    frame.srcdoc = markup.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">').replace("</head>", "<style>.asset-unavailable{position:absolute;inset:0;display:grid;place-items:center;opacity:.4;font-size:24px}body{overflow:" + (isLive ? "auto" : "hidden") + "}" + (isLive ? "" : css) + "</style></head>").replace("</body>", resize + "</body>");
-    $("#card-source").textContent = isLive ? ll.live : l.sample;
-    $("#card-note").textContent = isLive ? ll.note : l.notes[kind];
+    const resize = '<script>function resize(){const card=document.querySelector("main");if(!card)return;card.style.zoom=Math.min(1,innerWidth/1600);parent.postMessage({type:"koda-card-size",height:Math.ceil(card.getBoundingClientRect().height)+4},"*")}addEventListener("resize",resize);resize();</script>';
+    frame.srcdoc = markup.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">').replace("</head>", "<style>.asset-unavailable{position:absolute;inset:0;display:grid;place-items:center;opacity:.4;font-size:24px}body{overflow:hidden}" + css + "</style></head>").replace("</body>", resize + "</body>");
+    $("#card-source").textContent = l.sample;
+    $("#card-note").textContent = l.notes[kind];
   };
   listen(window, "message", event => {
     const e = event as MessageEvent;
@@ -271,7 +278,7 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const setMode = (next: Mode) => {
     if (!["player", "config", "cards", "customize"].includes(next)) return;
     remember();
-    cancelQuery(); live = null; view = "sample";
+    cancelQuery(); clearLive(); view = "sample";
     mode = next;
     $("#demo-title").textContent = l[mode][0];
     $("#demo-subtitle").textContent = l[mode][1];
@@ -306,7 +313,7 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const restoreOverflow = () => {
     if (savedOverflow !== null) { document.body.style.overflow = savedOverflow; savedOverflow = null; }
   };
-  listen(dialog, "close", () => { cancelQuery(); remember(); restoreOverflow(); lastFocus?.focus(); restart(); });
+  listen(dialog, "close", () => { cancelQuery(); clearLive(); remember(); restoreOverflow(); lastFocus?.focus(); restart(); });
   listen($("#card-query"), "submit", async event => {
     event.preventDefault();
     cancelQuery();
@@ -314,45 +321,52 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     const field = kind === "clan" ? clanTag : accountTag;
     const tag = "#" + field.value.trim().toUpperCase().replace(/^#+/, "");
     field.value = tag;
-    if (!/^#[0289PYLQGRJCUV]{3,15}$/.test(tag)) { live = null; view = "empty"; renderCard(); status.textContent = l.invalid; field.focus(); return; }
-    live = null; view = "empty"; renderCard();
+    if (!/^#[0289PYLQGRJCUV]{3,15}$/.test(tag)) { clearLive(); view = "empty"; renderCard(); status.textContent = l.invalid; field.focus(); return; }
+    clearLive(); view = "empty"; renderCard();
     status.textContent = l.received;
     const controller = new AbortController();
     request = controller;
     generate.disabled = true; generate.textContent = ll.loading;
-    const timer = setTimeout(() => controller.abort(), 19000);
+    const timer = setTimeout(() => controller.abort(), 90000);
     try {
-      const response = await fetch("/api/koda/studio?" + new URLSearchParams({ kind, tag }), { signal: controller.signal, cache: "no-store" });
+      const mark = mode === "customize" ? watermark.value : "original";
+      const response = await fetch("/api/koda/studio", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ kind, tag, palette: mode === "customize" ? palette.value : "original", watermark: mark, text: mark === "custom" ? watermarkText.value.trim() : "" }),
+        signal: controller.signal, cache: "no-store" });
       if (request !== controller || signal.aborted) return;
       if (!response.ok) {
-        status.textContent = response.status === 404 ? ll.missing : response.status === 429 ? ll.busy : ll.unavailable;
+        status.textContent = response.status === 404 ? ll.missing : response.status === 429 ? ll.busy : response.status === 422 ? ll.noBattles : ll.unavailable;
         return;
       }
-      const result = await response.json() as { data?: StudioData };
+      const result = await response.blob();
       if (request !== controller || signal.aborted) return;
-      if (!result.data || result.data.kind !== kind || result.data.tag !== tag) throw new Error("invalid response");
-      live = result.data; view = "live"; renderCard(); status.textContent = ll.success;
+      if (result.type !== "image/png" || !result.size || result.size > 10 * 1024 * 1024) throw new Error("invalid response");
+      clearLive(); live = URL.createObjectURL(result); view = "live"; renderCard(); status.textContent = ll.success;
     } catch {
-      if (request === controller && !signal.aborted) { live = null; view = "empty"; renderCard(); status.textContent = ll.unavailable; }
+      if (request === controller && !signal.aborted) { clearLive(); view = "empty"; renderCard(); status.textContent = ll.unavailable; }
     } finally {
       clearTimeout(timer);
       if (request === controller) cancelQuery();
     }
   });
-  listen(type, "change", () => { cancelQuery(); live = null; view = "sample"; status.textContent = l.status; renderCard(); });
+  listen(type, "change", () => { cancelQuery(); clearLive(); view = "sample"; status.textContent = l.status; renderCard(); });
   for (const field of [accountTag, clanTag]) listen(field, "input", () => {
-    if (view !== "sample" || request) { cancelQuery(); live = null; view = "empty"; status.textContent = l.status; renderCard(); }
+    if (view !== "sample" || request) { cancelQuery(); clearLive(); view = "empty"; status.textContent = l.status; renderCard(); }
   });
-  listen(palette, "change", renderCard);
-  $$(".swatch").forEach(b => listen(b, "click", () => { palette.value = b.dataset.palette || "original"; renderCard(); }));
-  listen(watermark, "change", () => { $("#demo-watermark-field").hidden = watermark.value !== "custom"; renderCard(); });
-  listen(watermarkText, "input", renderCard);
-  listen($("#sample-card"), "click", () => { cancelQuery(); live = null; view = "sample"; renderCard(); status.textContent = l.example; });
+  const changeCustomization = () => {
+    if (view === "live" || request) { cancelQuery(); clearLive(); view = "empty"; status.textContent = ll.changed; }
+    renderCard();
+  };
+  listen(palette, "change", changeCustomization);
+  $$(".swatch").forEach(b => listen(b, "click", () => { palette.value = b.dataset.palette || "original"; changeCustomization(); }));
+  listen(watermark, "change", () => { $("#demo-watermark-field").hidden = watermark.value !== "custom"; changeCustomization(); });
+  listen(watermarkText, "input", changeCustomization);
+  listen($("#sample-card"), "click", () => { cancelQuery(); clearLive(); view = "sample"; renderCard(); status.textContent = l.example; });
   restart();
 
   return () => {
     lifecycle.abort();
-    cancelQuery();
+    cancelQuery(); clearLive();
     observer?.disconnect();
     clearInterval(interval);
     clearTimeout(copyTimer);

@@ -66,3 +66,14 @@ assert(css.includes("max-width:18px;min-height:18px;max-height:18px"));
 
 assert(css.includes(".koda-landing .final .koda-unofficial{width:100%;max-width:1126px;margin:28px auto 0;"));
 console.log("KODA_LANDING_CONTENT_OK (PT/EN/ES, commands, contact links, sandboxed demos and themes)");
+const studioRoute = readFileSync(new URL("../app/api/koda/studio/route.ts", import.meta.url), "utf8");
+const runtime = read("runtime.ts");
+assert(studioRoute.includes("http://127.0.0.1:3100/internal/studio/card"));
+assert(studioRoute.includes('export async function POST'));
+assert(studioRoute.includes('"X-Content-Type-Options": "nosniff"'));
+assert(!runtime.includes("renderLiveCard("));
+assert(runtime.includes("URL.createObjectURL(result)"));
+assert(runtime.includes("URL.revokeObjectURL(live)"));
+assert(runtime.includes('response.blob()'));
+assert(css.includes(".hero-copy .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
+console.log("KODA_STUDIO_PNG_CONTRACT_OK");

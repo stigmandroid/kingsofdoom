@@ -45,25 +45,23 @@ o layout móvel (320, 375, 390 e 430 px), incluindo toques, gesto horizontal
 no carrossel, rolagem vertical, campos e diálogos. O deploy é no processo do site, não no bot KODA. Não versionar
 arquivos .env nem alterar as credenciais de produção.
 
-## Studio com dados reais (R5)
+## Studio com cards originais (R6)
 
-- A consulta por TAG utiliza GET /api/koda/studio, exclusivamente leitura.
-  Apenas arsenal, clan e rank são aceitos; o token CLASH_API_TOKEN permanece
-  no servidor com IP autorizado. Não usa o gateway privado de desenvolvimento
-  nem altera dados do bot, cadastro ou preferências.
-- A saída é uma projeção fechada de dados públicos. O orçamento por processo
-  é de 25 consultas novas por minuto (cada rank pode realizar duas chamadas),
-  até 3 simultâneas, cache de 60 segundos e 256 entradas, timeout de 8 s por
-  chamada. Em produção, recomenda-se também rate limiting no proxy reverso.
-- /arsenal: nível de unidades, heróis, feitiços e equipamentos por vila;
-  o array de tropas agrupa também pets e máquinas conforme o retorno da API.
-  /clan: dados do clã e membros; /rank: perfil e registros observados da
-  liga semanal, ou histórico recente da Lenda I. Sem inferência de pontos,
-  ataques restantes, posição ou dados ausentes. Se a fonte secundária falhar,
-  o perfil continua disponível e o histórico é marcado indisponível.
-- Cards de dados reais usam layout web responsivo com paletas e marca-d'água,
-  sem depender de imagens externas; exemplos originais continuam separados.
-  O iframe não realiza requisições nem recebe credenciais.
-- Testes: node --import tsx scripts/test-koda-studio.ts (fixtures, sem API real).
-  Homologar consulta real na VPS com TAG conhecida e validar erros 404/429/503
-  e os três idiomas antes de divulgação.
+O site envia somente tipo, TAG, paleta e marca-d'água via POST /api/koda/studio.
+O servidor envia a consulta à KODA em 127.0.0.1:3100/internal/studio/card,
+autenticada por chave dedicada compartilhada em ~/.config/koda/studio.key
+(permissão 0600; nunca no Git). Os dois processos devem executar no mesmo usuário.
+É necessário instalar também a atualização do bot antes de publicar o site.
+O bot utiliza os mesmos generateAccountCard, generateClanCard e generateRankedCard
+dos comandos WhatsApp; a imagem PNG passa sem transformação. Não lê preferências
+de grupos privados. Original KODA é a aparência padrão do renderizador; paletas
+e marca-d'água do studio são independentes. Os textos do PNG preservam o idioma
+atual do renderizador (português); a interface permanece PT/EN/ES.
+A Lenda I não faz varredura global de classificação para consultas públicas;
+quando a posição não é informada pelo perfil, o card apresenta indisponibilidade.
+O bot limita renderizações públicas novas a quatro/minuto, uma simultânea,
+somente se a fila de renderização estiver livre, com cache curto e memória limitada.
+Não há fallback fictício em erro. Escolha Ver exemplo para prévia offline.
+Alterações em paleta/marca-d'água de um card real exigem novo clique em Gerar card.
+O proxy reverso deve permitir timeout de até 90 segundos na rota pública
+e aplicar rate limiting; não publicar /internal/studio diretamente.

@@ -1,4 +1,6 @@
 import themes from "./themes.json";
+import { renderLiveCard } from "./live-card";
+import type { StudioData } from "../../../lib/koda/studio-data";
 
 type Locale = "pt-BR" | "en" | "es";
 type Kind = "rank" | "arsenal" | "clan";
@@ -14,10 +16,10 @@ const labels = {
     config: ["Configurações do grupo · /config", "Explore o painel de configuração do grupo. Dados fictícios."],
     cards: ["Cards gratuitos", "Experimente os modelos de /arsenal, /clan e /rank da KODA."],
     customize: ["Personalização de cards · Clã Premium", "Escolha um card, teste paletas e personalize a marca-d’água."],
-    sample: "Exemplo fictício", status: "Demonstração com dados fictícios. Nenhuma consulta real à API é realizada.",
+    sample: "Exemplo fictício", status: "Informe uma TAG para consultar dados reais ou veja o exemplo fictício.",
     notes: { rank: "Layout original com dados fictícios.", arsenal: "Layout original com níveis fictícios; alguns ícones não estão disponíveis na demonstração.", clan: "Layout original com dados fictícios; brasão e imagens podem estar ausentes." },
     clanTag: "Para /clan, informe a TAG do clã.", accountTag: "Informe a TAG da conta para a consulta.",
-    invalid: "Informe uma TAG válida.", received: "TAG recebida. A demonstração exibe somente dados fictícios.", example: "Exibindo o exemplo fictício, sem consultar a API.",
+    invalid: "Informe uma TAG válida.", received: "Consultando a API do Clash of Clans…", example: "Exibindo o exemplo fictício, sem consultar a API.",
   },
   en: {
     copy: "Copy", copied: "Copied!", copyCommand: "Copy command", manual: "Select and copy the command manually:", count: "commands",
@@ -26,10 +28,10 @@ const labels = {
     config: ["Group settings · /config", "Explore group configuration. Fictional data."],
     cards: ["Free cards", "Try KODA's /arsenal, /clan and /rank examples."],
     customize: ["Card customization · Clan Premium", "Choose a card, try palettes and customize the watermark."],
-    sample: "Fictional example", status: "Demo with fictional data. No real API queries are made.",
+    sample: "Fictional example", status: "Enter a TAG to query real data or view the fictional example.",
     notes: { rank: "Original layout with fictional data.", arsenal: "Original layout with fictional levels; some icons are unavailable in the demo.", clan: "Original layout with fictional data; badges and images may be absent." },
     clanTag: "For /clan, enter the clan TAG.", accountTag: "Enter the account TAG for the query.",
-    invalid: "Enter a valid TAG.", received: "TAG received. The demo displays fictional data only.", example: "Showing the fictional example without querying the API.",
+    invalid: "Enter a valid TAG.", received: "Querying the Clash of Clans API…", example: "Showing the fictional example without querying the API.",
   },
   es: {
     copy: "Copiar", copied: "¡Copiado!", copyCommand: "Copiar comando", manual: "Selecciona y copia el comando manualmente:", count: "comandos",
@@ -38,11 +40,17 @@ const labels = {
     config: ["Configuración del grupo · /config", "Explora la configuración del grupo. Datos ficticios."],
     cards: ["Tarjetas gratuitas", "Prueba los ejemplos /arsenal, /clan y /rank de KODA."],
     customize: ["Personalización de tarjetas · Clan Premium", "Elige una tarjeta, prueba paletas y personaliza la marca de agua."],
-    sample: "Ejemplo ficticio", status: "Demostración con datos ficticios. No se realizan consultas reales a la API.",
+    sample: "Ejemplo ficticio", status: "Introduce una TAG para consultar datos reales o ver el ejemplo ficticio.",
     notes: { rank: "Formato original con datos ficticios.", arsenal: "Formato original con niveles ficticios; algunos iconos no están disponibles en la demo.", clan: "Formato original con datos ficticios; escudos e imágenes pueden estar ausentes." },
     clanTag: "Para /clan, introduce la TAG del clan.", accountTag: "Introduce la TAG de la cuenta para la consulta.",
-    invalid: "Introduce una TAG válida.", received: "TAG recibida. La demostración solo muestra datos ficticios.", example: "Mostrando el ejemplo ficticio sin consultar la API.",
+    invalid: "Introduce una TAG válida.", received: "Consultando la API de Clash of Clans…", example: "Mostrando el ejemplo ficticio sin consultar la API.",
   },
+};
+
+const liveLabels = {
+  "pt-BR": { live: "Dados reais · API", note: "Prévia com dados públicos da API; dados ausentes não são estimados.", success: "Consulta concluída.", missing: "TAG não encontrada.", busy: "Limite de consultas atingido. Tente novamente em instantes.", unavailable: "Consulta indisponível. Tente novamente ou escolha Ver exemplo.", loading: "Consultando…" },
+  en: { live: "Real data · API", note: "Preview using public API data; missing data is not estimated.", success: "Query complete.", missing: "TAG not found.", busy: "Query limit reached. Try again shortly.", unavailable: "Query unavailable. Try again or select View example.", loading: "Loading…" },
+  es: { live: "Datos reales · API", note: "Vista previa con datos públicos de la API; no se estiman datos ausentes.", success: "Consulta completada.", missing: "TAG no encontrada.", busy: "Límite de consultas alcanzado. Inténtalo de nuevo en breve.", unavailable: "Consulta no disponible. Inténtalo de nuevo o elige Ver ejemplo.", loading: "Consultando…" },
 };
 
 export function mountKodaLanding(root: HTMLElement, locale: Locale, content: LandingContent, cards: DemoCards) {
@@ -208,7 +216,7 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   showSlide(0);
   updatePause();
 
-  // Sandboxed preview cards are exclusively fictional, no network requests or production endpoint.
+  // Cards are sandboxed. Only the parent calls the same-origin read-only endpoint.
   const frame = $<HTMLIFrameElement>("#actual-card");
   const type = $<HTMLSelectElement>("#studio-kind");
   const palette = $<HTMLSelectElement>("#studio-palette");
@@ -216,6 +224,16 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const watermarkText = $<HTMLInputElement>("#demo-watermark-text");
   const accountTag = $<HTMLInputElement>("#account-tag"), clanTag = $<HTMLInputElement>("#clan-tag");
   const status = $("#query-status");
+  const generate = $<HTMLButtonElement>("#generate-card");
+  const generateText = generate.textContent || "";
+  const ll = liveLabels[locale];
+  let live: StudioData | null = null;
+  let view: "sample" | "live" | "empty" = "sample";
+  let request: AbortController | null = null;
+  const cancelQuery = () => {
+    request?.abort(); request = null;
+    generate.disabled = false; generate.textContent = generateText;
+  };
   const themeMap = themes as Record<string, Record<string, string>>;
   let mode: Mode = "player";
   let lastFocus: HTMLElement | null = null;
@@ -228,24 +246,32 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     const renderer = { rank: "ranked", arsenal: "account", clan: "clan" }[kind];
     const preset = mode === "customize" ? palette.value : "original";
     const css = preset === "original" ? "" : themeMap[renderer]?.[preset] || "";
-    let markup = cards[kind];
+    frame.hidden = view === "empty";
+    $("#card-source").hidden = view === "empty";
+    $("#card-note").hidden = view === "empty";
+    $("#tag-instruction").textContent = kind === "clan" ? l.clanTag : l.accountTag;
+    accountTag.closest("label")!.hidden = kind === "clan";
+    clanTag.closest("label")!.hidden = kind !== "clan";
+    $("#studio-palette-name").textContent = mode === "customize" ? palette.selectedOptions[0].textContent : "Original KODA";
+    $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === preset)));
+    if (view === "empty") { frame.removeAttribute("srcdoc"); return; }
+    const isLive = view === "live" && live?.kind === kind;
+    let markup = isLive && live ? renderLiveCard(live, locale, themeMap[renderer]?.[preset] || "") : cards[kind];
     if (mode === "customize" && watermark.value === "hidden") markup = markup.replace(/<footer class="footer">[\s\S]*?<\/footer>/, "");
     else if (mode === "customize" && watermark.value === "custom") markup = markup.replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => '<footer class="footer"><strong>' + escape(watermarkText.value.trim() || "Reino Rubro") + "</strong></footer>");
-    const resize = '<script>function resize(){const card=document.querySelector("main");if(!card)return;card.style.zoom=Math.min(1,innerWidth/1600);parent.postMessage({type:"koda-card-size",height:Math.ceil(card.getBoundingClientRect().height)+4},"*")}addEventListener("resize",resize);resize();</script>';
-    frame.srcdoc = markup.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">').replace("</head>", "<style>.asset-unavailable{position:absolute;inset:0;display:grid;place-items:center;opacity:.4;font-size:24px}body{overflow:hidden}" + css + "</style></head>").replace("</body>", resize + "</body>");
-    $("#card-source").textContent = l.sample;
-    $("#card-note").textContent = l.notes[kind];
-    $("#studio-palette-name").textContent = mode === "customize" ? palette.selectedOptions[0].textContent : "Original KODA";
-    $("#tag-instruction").textContent = kind === "clan" ? l.clanTag : l.accountTag;
-    $$(".swatch").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.palette === preset)));
+    const resize = '<script>function resize(){const card=document.querySelector("main");if(!card)return;'+ (isLive ? "" : "card.style.zoom=Math.min(1,innerWidth/1600);") + 'parent.postMessage({type:"koda-card-size",height:Math.ceil(card.getBoundingClientRect().height)+4},"*")}addEventListener("resize",resize);resize();</script>';
+    frame.srcdoc = markup.replace("<head>", '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; connect-src \'none\'; form-action \'none\'; base-uri \'none\'">').replace("</head>", "<style>.asset-unavailable{position:absolute;inset:0;display:grid;place-items:center;opacity:.4;font-size:24px}body{overflow:" + (isLive ? "auto" : "hidden") + "}" + (isLive ? "" : css) + "</style></head>").replace("</body>", resize + "</body>");
+    $("#card-source").textContent = isLive ? ll.live : l.sample;
+    $("#card-note").textContent = isLive ? ll.note : l.notes[kind];
   };
   listen(window, "message", event => {
     const e = event as MessageEvent;
-    if (e.source === frame.contentWindow && e.data?.type === "koda-card-size" && Number.isFinite(e.data.height)) frame.style.height = Math.max(100, Math.min(2400, e.data.height)) + "px";
+    if (e.source === frame.contentWindow && e.data?.type === "koda-card-size" && Number.isFinite(e.data.height)) frame.style.height = Math.max(100, Math.min(view === "live" ? 12000 : 2400, e.data.height)) + "px";
   });
   const setMode = (next: Mode) => {
     if (!["player", "config", "cards", "customize"].includes(next)) return;
     remember();
+    cancelQuery(); live = null; view = "sample";
     mode = next;
     $("#demo-title").textContent = l[mode][0];
     $("#demo-subtitle").textContent = l[mode][1];
@@ -280,26 +306,53 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const restoreOverflow = () => {
     if (savedOverflow !== null) { document.body.style.overflow = savedOverflow; savedOverflow = null; }
   };
-  listen(dialog, "close", () => { remember(); restoreOverflow(); lastFocus?.focus(); restart(); });
-  listen($("#card-query"), "submit", event => {
+  listen(dialog, "close", () => { cancelQuery(); remember(); restoreOverflow(); lastFocus?.focus(); restart(); });
+  listen($("#card-query"), "submit", async event => {
     event.preventDefault();
-    const field = type.value === "clan" ? clanTag : accountTag;
+    cancelQuery();
+    const kind = type.value as Kind;
+    const field = kind === "clan" ? clanTag : accountTag;
     const tag = "#" + field.value.trim().toUpperCase().replace(/^#+/, "");
     field.value = tag;
-    if (!/^#[0289PYLQGRJCUV]{3,15}$/.test(tag)) { status.textContent = l.invalid; field.focus(); return; }
-    renderCard();
+    if (!/^#[0289PYLQGRJCUV]{3,15}$/.test(tag)) { live = null; view = "empty"; renderCard(); status.textContent = l.invalid; field.focus(); return; }
+    live = null; view = "empty"; renderCard();
     status.textContent = l.received;
+    const controller = new AbortController();
+    request = controller;
+    generate.disabled = true; generate.textContent = ll.loading;
+    const timer = setTimeout(() => controller.abort(), 19000);
+    try {
+      const response = await fetch("/api/koda/studio?" + new URLSearchParams({ kind, tag }), { signal: controller.signal, cache: "no-store" });
+      if (request !== controller || signal.aborted) return;
+      if (!response.ok) {
+        status.textContent = response.status === 404 ? ll.missing : response.status === 429 ? ll.busy : ll.unavailable;
+        return;
+      }
+      const result = await response.json() as { data?: StudioData };
+      if (request !== controller || signal.aborted) return;
+      if (!result.data || result.data.kind !== kind || result.data.tag !== tag) throw new Error("invalid response");
+      live = result.data; view = "live"; renderCard(); status.textContent = ll.success;
+    } catch {
+      if (request === controller && !signal.aborted) { live = null; view = "empty"; renderCard(); status.textContent = ll.unavailable; }
+    } finally {
+      clearTimeout(timer);
+      if (request === controller) cancelQuery();
+    }
   });
-  listen(type, "change", () => { status.textContent = l.status; renderCard(); });
+  listen(type, "change", () => { cancelQuery(); live = null; view = "sample"; status.textContent = l.status; renderCard(); });
+  for (const field of [accountTag, clanTag]) listen(field, "input", () => {
+    if (view !== "sample" || request) { cancelQuery(); live = null; view = "empty"; status.textContent = l.status; renderCard(); }
+  });
   listen(palette, "change", renderCard);
   $$(".swatch").forEach(b => listen(b, "click", () => { palette.value = b.dataset.palette || "original"; renderCard(); }));
   listen(watermark, "change", () => { $("#demo-watermark-field").hidden = watermark.value !== "custom"; renderCard(); });
   listen(watermarkText, "input", renderCard);
-  listen($("#sample-card"), "click", () => { renderCard(); status.textContent = l.example; });
+  listen($("#sample-card"), "click", () => { cancelQuery(); live = null; view = "sample"; renderCard(); status.textContent = l.example; });
   restart();
 
   return () => {
     lifecycle.abort();
+    cancelQuery();
     observer?.disconnect();
     clearInterval(interval);
     clearTimeout(copyTimer);

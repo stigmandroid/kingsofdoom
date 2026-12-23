@@ -5,13 +5,11 @@ const dir = new URL("../components/koda/landing/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, dir), "utf8");
 const json = (name) => JSON.parse(read(name));
 
-// International add-ons keep each plan's BRL ratio, rounded to cents.
-assert.equal(Math.round(190 * 399 / 790), 96);
-assert.equal(Math.round(290 * 599 / 1290), 135);
+// Explicit commercial pricing, not currency conversion.
 const prices = {
   "pt-BR": { player: "R$ 7,90", clan: "R$ 12,90", account: "R$ 1,90", group: "R$ 2,90", period: "mês" },
-  en: { player: "US$ 3.99", clan: "US$ 5.99", account: "US$ 0.96", group: "US$ 1.35", period: "month" },
-  es: { player: "3,99 €", clan: "5,99 €", account: "0,96 €", group: "1,35 €", period: "mes" },
+  en: { player: "US$ 3.99", clan: "US$ 5.99", account: "US$ 0.99", group: "US$ 1.99", period: "month" },
+  es: { player: "3,99 €", clan: "5,99 €", account: "0,99 €", group: "1,99 €", period: "mes" },
 };
 
 const titles = new Set();
@@ -66,4 +64,5 @@ assert(!css.includes(".koda-landing .finalgrid img{"));
 assert(css.includes(".koda-landing .btn > .wa-icon{"));
 assert(css.includes("max-width:18px;min-height:18px;max-height:18px"));
 
+assert(css.includes(".koda-landing .final .koda-unofficial{width:100%;max-width:1126px;margin:28px auto 0;"));
 console.log("KODA_LANDING_CONTENT_OK (PT/EN/ES, commands, contact links, sandboxed demos and themes)");

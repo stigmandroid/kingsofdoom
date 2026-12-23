@@ -5,12 +5,33 @@ const dir = new URL("../components/koda/landing/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, dir), "utf8");
 const json = (name) => JSON.parse(read(name));
 
+// International add-ons keep each plan's BRL ratio, rounded to cents.
+assert.equal(Math.round(190 * 399 / 790), 96);
+assert.equal(Math.round(290 * 599 / 1290), 135);
+const prices = {
+  "pt-BR": { player: "R$ 7,90", clan: "R$ 12,90", account: "R$ 1,90", group: "R$ 2,90", period: "mês" },
+  en: { player: "US$ 3.99", clan: "US$ 5.99", account: "US$ 0.96", group: "US$ 1.35", period: "month" },
+  es: { player: "3,99 €", clan: "5,99 €", account: "0,96 €", group: "1,35 €", period: "mes" },
+};
+
 const titles = new Set();
 for (const locale of ["pt-BR", "en", "es"]) {
   const content = json(locale + ".json");
   const html = content.html.join("\n");
   assert.equal(content.commands.length, 36, locale);
   assert(content.commands.some((row) => row[1].startsWith("/seguir")), locale);
+  const p = prices[locale];
+  assert(html.includes('<div class="price">' + p.player + ' <small>'), locale);
+  assert(html.includes('<div class="price">' + p.clan + ' <small>'), locale);
+  const feet = [...html.matchAll(/<p class="plan-foot">([^<]+)<\/p>/g)].map(m => m[1]);
+  assert.equal(feet.length, 3, locale);
+  assert(feet[1].includes(p.account + "/" + p.period), locale);
+  assert(feet[2].includes(p.group + "/" + p.period), locale);
+  const playerDemo = html.match(/data-view="player"[\s\S]*?<\/iframe>/)?.[0];
+  assert(playerDemo?.includes(p.player + "/" + p.period), locale);
+  if (locale !== "pt-BR") assert(!html.includes("R$"), locale);
+  if (locale !== "en") assert(!html.includes("US$"), locale);
+  if (locale !== "es") assert(!html.includes("€"), locale);
   const title = html.match(/<h1>(.*?)<\/h1>/s)?.[1];
   assert(title, locale);
   titles.add(title);
@@ -23,10 +44,26 @@ for (const locale of ["pt-BR", "en", "es"]) {
   assert.equal((html.match(/connect-src/g) || []).length >= 2, true, locale);
   assert.equal((html.match(/form-action/g) || []).length >= 2, true, locale);
   assert(html.includes("inert") && html.includes("aria-hidden"), locale);
+  const final = html.match(/<section class="final">[\s\S]*?<\/section>/)?.[0];
+  assert(final?.includes('class="wa-icon"'), locale);
+  const premiumRows = [...html.matchAll(/&lt;label class=&quot;switch-row premium-row&quot;&gt;[\s\S]*?&lt;\/label&gt;/g)];
+  assert.equal(premiumRows.length, 10, locale);
+  for (const [row] of premiumRows) {
+    const title = row.match(/&lt;strong&gt;[\s\S]*?&lt;\/strong&gt;/)?.[0];
+    assert(title && !title.includes("premium-badge"), locale);
+    assert(/premium-control&quot;&gt;&lt;span class=&quot;premium-meta&quot;&gt;[\s\S]*?premium-lock[\s\S]*?class=&quot;switch&quot;&gt;/.test(row), locale);
+    assert.equal((row.match(/type=&quot;checkbox&quot;/g) || []).length, 1, locale);
+  }
+  assert.equal((html.match(/class=&quot;premium-heading&quot;/g) || []).length, 2, locale);
   const cards = json("cards-" + locale + ".json");
   assert.deepEqual(Object.keys(cards).sort(), ["arsenal", "clan", "rank"], locale);
 }
 assert.equal(titles.size, 3);
 for (const palette of Object.values(json("themes.json"))) assert.equal(Object.keys(palette).length, 20);
-assert(read("landing.css").includes(".koda-landing"));
+const css = read("landing.css");
+assert(css.includes(".koda-landing .finalgrid > img{"));
+assert(!css.includes(".koda-landing .finalgrid img{"));
+assert(css.includes(".koda-landing .btn > .wa-icon{"));
+assert(css.includes("max-width:18px;min-height:18px;max-height:18px"));
+
 console.log("KODA_LANDING_CONTENT_OK (PT/EN/ES, commands, contact links, sandboxed demos and themes)");

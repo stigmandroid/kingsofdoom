@@ -17,6 +17,21 @@ roteamento e seletor de idioma existentes permanecem no clash-dashboard.
   de fãs devem permanecer visíveis.
 - A página reutiliza as imagens e o contato WhatsApp do portal existente.
 
+## Preços comerciais planejados
+
+O idioma da rota seleciona a moeda de exibição, sem geolocalização nem cotação dinâmica.
+
+| Idioma | Moeda | Jogador/mês | Clã/mês | Conta adicional/mês | Grupo adicional/mês |
+| --- | --- | --- | --- | --- | --- |
+| pt-BR | BRL | R$ 7,90 | R$ 12,90 | R$ 1,90 | R$ 2,90 |
+| en | USD | US$ 3.99 | US$ 5.99 | US$ 0.96 | US$ 1.35 |
+| es | EUR | 3,99 € | 5,99 € | 0,96 € | 1,35 € |
+
+Adicionais internacionais: preço adicional BRL dividido pelo plano BRL
+correspondente e multiplicado pelo plano USD, arredondado aos centavos.
+EUR usa os mesmos valores numéricos de USD. Os preços aparecem nos planos
+e no painel demonstrativo quando aplicável. Não há processamento de pagamentos.
+
 ## Validação local
 
 ```sh

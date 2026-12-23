@@ -77,3 +77,22 @@ assert(runtime.includes("URL.revokeObjectURL(live)"));
 assert(runtime.includes('response.blob()'));
 assert(css.includes(".hero-copy .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)"));
 console.log("KODA_STUDIO_PNG_CONTRACT_OK");
+
+for (const locale of ["pt-BR", "en", "es"]) {
+  const html = json(locale + ".json").html.join("\n");
+  assert(html.includes('id="studio-customize-link" data-mode="customize"'), locale);
+  assert(html.includes('id="studio-free-actions"'), locale);
+  assert(html.includes('id="studio-premium-actions"'), locale);
+  assert.equal((html.match(/id="generate-card"/g) || []).length, 1, locale);
+  assert(html.includes('<form class="studio-controls" id="card-query">'), locale);
+  assert(html.includes('id=&quot;studio-use-config&quot;'), locale);
+  assert(html.includes("type:'koda-studio-customize'"), locale);
+}
+assert(css.includes("#comecar .actions{justify-content:center;"));
+assert(runtime.includes('e.source !== configFrame.contentWindow'));
+assert(runtime.includes('e.origin !== "null"'));
+assert(runtime.includes('palette.value = data.palette'));
+assert(runtime.includes('watermark.value = data.watermark'));
+assert(runtime.includes('tagState[next] = { ...tagState[mode] }'));
+assert(runtime.includes('mode === "customize" ? palette.value : "original"'));
+console.log("KODA_STUDIO_CUSTOMIZATION_R7_OK");

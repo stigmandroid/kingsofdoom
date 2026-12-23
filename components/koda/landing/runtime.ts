@@ -46,9 +46,9 @@ const labels = {
 };
 
 const liveLabels = {
-  "pt-BR": { live: "Dados reais · API", note: "PNG original da KODA · dados públicos. O card mantém o idioma do renderizador.", success: "Consulta concluída.", missing: "TAG não encontrada.", busy: "Limite de consultas atingido. Tente novamente em instantes.", unavailable: "Consulta indisponível. Tente novamente ou escolha Ver exemplo.", loading: "Gerando card…", noBattles: "Nenhuma batalha ranqueada registrada.", changed: "Personalização alterada. Clique em Gerar card para atualizar a imagem." },
-  en: { live: "Real data · API", note: "Original KODA PNG · public data. The card uses the renderer’s language.", success: "Query complete.", missing: "TAG not found.", busy: "Query limit reached. Try again shortly.", unavailable: "Query unavailable. Try again or select View example.", loading: "Generating card…", noBattles: "No ranked battles recorded.", changed: "Customization changed. Select Generate card to update the image." },
-  es: { live: "Datos reales · API", note: "PNG original de KODA · datos públicos. La tarjeta conserva el idioma del renderizador.", success: "Consulta completada.", missing: "TAG no encontrada.", busy: "Límite de consultas alcanzado. Inténtalo de nuevo en breve.", unavailable: "Consulta no disponible. Inténtalo de nuevo o elige Ver ejemplo.", loading: "Generando tarjeta…", noBattles: "No hay batallas clasificatorias registradas.", changed: "Personalización modificada. Pulsa Generar tarjeta para actualizar la imagen." },
+  "pt-BR": { live: "Dados reais · API", invalidWatermark: "Informe um texto válido para a marca-d’água.", note: "PNG original da KODA · dados públicos. O card mantém o idioma do renderizador.", success: "Consulta concluída.", missing: "TAG não encontrada.", busy: "Limite de consultas atingido. Tente novamente em instantes.", unavailable: "Consulta indisponível. Tente novamente ou escolha Ver exemplo.", loading: "Gerando card…", noBattles: "Nenhuma batalha ranqueada registrada.", changed: "Personalização alterada. Clique em Gerar card para atualizar a imagem." },
+  en: { live: "Real data · API", invalidWatermark: "Enter valid watermark text.", note: "Original KODA PNG · public data. The card uses the renderer’s language.", success: "Query complete.", missing: "TAG not found.", busy: "Query limit reached. Try again shortly.", unavailable: "Query unavailable. Try again or select View example.", loading: "Generating card…", noBattles: "No ranked battles recorded.", changed: "Customization changed. Select Generate card to update the image." },
+  es: { live: "Datos reales · API", invalidWatermark: "Introduce un texto válido para la marca de agua.", note: "PNG original de KODA · datos públicos. La tarjeta conserva el idioma del renderizador.", success: "Consulta completada.", missing: "TAG no encontrada.", busy: "Límite de consultas alcanzado. Inténtalo de nuevo en breve.", unavailable: "Consulta no disponible. Inténtalo de nuevo o elige Ver ejemplo.", loading: "Generando tarjeta…", noBattles: "No hay batallas clasificatorias registradas.", changed: "Personalización modificada. Pulsa Generar tarjeta para actualizar la imagen." },
 };
 
 export function mountKodaLanding(root: HTMLElement, locale: Locale, content: LandingContent, cards: DemoCards) {
@@ -220,6 +220,8 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const palette = $<HTMLSelectElement>("#studio-palette");
   const watermark = $<HTMLSelectElement>("#demo-watermark");
   const watermarkText = $<HTMLInputElement>("#demo-watermark-text");
+  const configFrame = $<HTMLIFrameElement>('[data-view="config"] iframe');
+  const studioActions = $("#studio-card-actions");
   const accountTag = $<HTMLInputElement>("#account-tag"), clanTag = $<HTMLInputElement>("#clan-tag");
   const status = $("#query-status");
   const generate = $<HTMLButtonElement>("#generate-card");
@@ -278,6 +280,9 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const setMode = (next: Mode) => {
     if (!["player", "config", "cards", "customize"].includes(next)) return;
     remember();
+    if ((mode === "cards" || mode === "customize") && (next === "cards" || next === "customize")) {
+      tagState[next] = { ...tagState[mode] };
+    }
     cancelQuery(); clearLive(); view = "sample";
     mode = next;
     $("#demo-title").textContent = l[mode][0];
@@ -288,6 +293,10 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     $$("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
     $("#premium-palette").hidden = mode !== "customize";
     $("#premium-watermark").hidden = mode !== "customize";
+    $("#studio-customize-link").hidden = mode !== "cards";
+    (mode === "customize" ? $("#studio-premium-actions") : $("#studio-free-actions")).append(studioActions);
+    watermarkText.required = mode === "customize" && watermark.value === "custom";
+    $("#demo-watermark-field").hidden = watermark.value !== "custom";
     if (isCard) {
       const state = tagState[mode as "cards" | "customize"];
       accountTag.value = state.account; clanTag.value = state.clan; type.value = state.kind;
@@ -308,6 +317,23 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     $(".dialog-close").focus();
   }));
   $$("[data-mode]").forEach(button => listen(button, "click", () => setMode(button.dataset.mode as Mode)));
+  // Explicit transfer from our sandboxed /config demo; never from other frames.
+  listen(window, "message", event => {
+    const e = event as MessageEvent;
+    if (!dialog.open || mode !== "config" || e.source !== configFrame.contentWindow || e.origin !== "null") return;
+    const data = e.data;
+    if (data?.type !== "koda-studio-customize" ||
+        typeof data.palette !== "string" || !Array.from(palette.options).some(o => o.value === data.palette) ||
+        !["original", "custom", "hidden"].includes(data.watermark) ||
+        typeof data.text !== "string" || data.text.length > 80 ||
+        /[\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/.test(data.text) ||
+        (data.watermark === "custom" && !data.text.trim())) return;
+    palette.value = data.palette;
+    watermark.value = data.watermark;
+    watermarkText.value = data.watermark === "custom" ? data.text.trim() : "";
+    setMode("customize");
+    type.focus();
+  });
   listen($(".dialog-close"), "click", () => dialog.close());
   listen(dialog, "click", event => { if (event.target === dialog) dialog.close(); });
   const restoreOverflow = () => {
@@ -322,6 +348,12 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
     const tag = "#" + field.value.trim().toUpperCase().replace(/^#+/, "");
     field.value = tag;
     if (!/^#[0289PYLQGRJCUV]{3,15}$/.test(tag)) { clearLive(); view = "empty"; renderCard(); status.textContent = l.invalid; field.focus(); return; }
+    if (mode === "customize" && watermark.value === "custom" &&
+        (!watermarkText.value.trim() || /[\x00-\x1f\x7f\u202A-\u202E\u2066-\u2069]/.test(watermarkText.value))) {
+      watermarkText.focus();
+      status.textContent = ll.invalidWatermark;
+      return;
+    }
     clearLive(); view = "empty"; renderCard();
     status.textContent = l.received;
     const controller = new AbortController();
@@ -359,7 +391,7 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   };
   listen(palette, "change", changeCustomization);
   $$(".swatch").forEach(b => listen(b, "click", () => { palette.value = b.dataset.palette || "original"; changeCustomization(); }));
-  listen(watermark, "change", () => { $("#demo-watermark-field").hidden = watermark.value !== "custom"; changeCustomization(); });
+  listen(watermark, "change", () => { $("#demo-watermark-field").hidden = watermark.value !== "custom"; watermarkText.required = mode === "customize" && watermark.value === "custom"; changeCustomization(); });
   listen(watermarkText, "input", changeCustomization);
   listen($("#sample-card"), "click", () => { cancelQuery(); clearLive(); view = "sample"; renderCard(); status.textContent = l.example; });
   restart();

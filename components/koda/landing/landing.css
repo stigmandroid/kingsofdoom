@@ -174,3 +174,13 @@
 @media(min-width:651px) and (max-width:980px){
   .koda-landing .hero-copy .actions .btn{padding:10px 8px;font-size:13px}
 }
+
+/* R7: center the onboarding actions without changing the hero. */
+.koda-landing #comecar .actions{justify-content:center;gap:12px}
+.koda-landing #studio-card-actions{margin-top:12px}
+.koda-landing .studio-customize-link{width:100%;margin-top:7px;text-align:center;white-space:normal}
+.koda-landing #studio-premium-actions:empty,.koda-landing #studio-free-actions:empty{display:none}
+@media(max-width:650px){
+  .koda-landing #comecar .actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;width:min(100%,460px);margin-inline:auto}
+  .koda-landing #comecar .actions .btn{width:100%;min-width:0;min-height:46px;white-space:normal;text-align:center;padding:10px 7px;font-size:clamp(11px,3.2vw,14px);overflow-wrap:anywhere}
+}

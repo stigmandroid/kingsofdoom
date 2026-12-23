@@ -38,6 +38,8 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
+import { localizeLeague, localizeClanRole } from "@/i18n/game-terms";
 import {
   equipmentAssets, heroAssets, petAssets, siegeMachineAssets,
   spellAssets, squadAssets, troopAssets,
@@ -328,13 +330,13 @@ export default async function PlayerProfilePage({
             href={`/${locale}/members/${clanSlug}`}
             className="inline-flex min-h-11 items-center text-sm font-bold text-slate-400 transition hover:text-white"
           >
-            ← Voltar para membros
+            <UiText value="← Voltar para membros" />
           </Link>
 
           <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.28em] text-amber-400">
-                Perfil do jogador
+                <UiText value="Perfil do jogador" />
               </p>
 
               <h1
@@ -360,7 +362,7 @@ export default async function PlayerProfilePage({
                 </span>
 
                 <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-3 py-1.5 font-bold text-sky-300">
-                  {clanMember.role}
+                  {localizeClanRole(clanMember.role, locale)}
                 </span>
 
                 <span className="rounded-full border border-amber-400/25 bg-amber-400/10 px-3 py-1.5 font-bold text-amber-300">
@@ -388,11 +390,11 @@ export default async function PlayerProfilePage({
 
               <div className="min-w-0">
                 <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                  Liga atual
+                  <UiText value="Liga atual" />
                 </p>
 
                 <p className="mt-1 truncate text-base font-black text-white">
-                  {leagueName}
+                  {localizeLeague(leagueName, locale)}
                 </p>
 
                 <p className="mt-1 text-sm font-bold text-amber-300">
@@ -499,7 +501,7 @@ export default async function PlayerProfilePage({
        */}
 
       <TrophyLeaguePanel
-        leagueName={trophyLeagueContribution.leagueName}
+        leagueName={localizeLeague(trophyLeagueContribution.leagueName, locale)}
         leagueIcon={leagueIcon}
         baseScore={trophyLeagueContribution.baseScore}
         seasonalScore={trophyLeagueContribution.seasonalScore}
@@ -600,17 +602,15 @@ export default async function PlayerProfilePage({
       <section>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-sky-400">
-            Player Intelligence
+            <UiText value="Player Intelligence" />
           </p>
 
           <h2 className="mt-3 text-2xl font-black text-white sm:text-3xl">
-            Histórico e inteligência
+            <UiText value="Histórico e inteligência" />
           </h2>
 
           <p className="mt-3 max-w-3xl leading-7 text-slate-400">
-            Histórico consolidado de guerras, CWL, Jogos do Clã e Raid Weekend
-            para acompanhar participação, consistência, eficiência e evolução do
-            jogador ao longo do tempo.
+            <UiText value="Histórico consolidado de guerras, CWL, Jogos do Clã e Raid Weekend para acompanhar participação, consistência, eficiência e evolução do jogador ao longo do tempo." />
           </p>
 
           <div className="mt-6 grid gap-4 xl:grid-cols-3">
@@ -649,7 +649,7 @@ function ProfileMetric({
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
       <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <div className="mt-2 flex flex-wrap items-baseline gap-2">
@@ -678,15 +678,15 @@ function SectionHeader({
   return (
     <div>
       <p className="text-xs font-black uppercase tracking-[0.28em] text-amber-400">
-        {eyebrow}
+        <UiText value={eyebrow} />
       </p>
 
       <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-        {title}
+        <UiText value={title} />
       </h2>
 
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-        {description}
+        <UiText value={description} />
       </p>
     </div>
   );
@@ -701,9 +701,9 @@ function FutureModule({
 }) {
   return (
     <div className="rounded-2xl border border-dashed border-slate-800 bg-slate-900/30 p-5">
-      <p className="font-black text-white">{title}</p>
+      <p className="font-black text-white"><UiText value={title} /></p>
 
-      <p className="mt-2 text-sm leading-6 text-slate-500">{description}</p>
+      <p className="mt-2 text-sm leading-6 text-slate-500"><UiText value={description} /></p>
     </div>
   );
 }

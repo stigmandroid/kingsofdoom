@@ -23,6 +23,7 @@
  * Em desenvolvimento
  * ==========================================================
  */
+import { UiText } from "@/components/ui/UiText";
 import type {
   CwlPlayerFullEvaluation,
   CwlRankedPlayer,
@@ -61,16 +62,13 @@ export function CwlCompetitiveClassification({
           <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                KODA Competitive Intelligence
+                <UiText value="KODA Competitive Intelligence" />
               </p>
               <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-                Classificação competitiva
+                <UiText value="Classificação competitiva" />
               </h2>
               <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
-                Classificação dos jogadores elegíveis para a CWL, acompanhada
-                dos critérios utilizados para determinar a posição de cada
-                jogador e dos motivos que impediram os demais de entrar no
-                ranking.
+                <UiText value="Classificação dos jogadores elegíveis para a CWL, acompanhada dos critérios utilizados para determinar a posição de cada jogador e dos motivos que impediram os demais de entrar no ranking." />
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -111,9 +109,7 @@ export function CwlCompetitiveClassification({
           ) : null}
           <div className="mt-8 border-t border-slate-800 pt-5">
             <p className="text-xs leading-5 text-slate-500">
-              A classificação apresenta a análise competitiva produzida pela
-              KODA. A decisão final sobre titulares, reservas e composição da
-              CWL permanece com a liderança.
+              <UiText value="A classificação apresenta a análise competitiva produzida pela KODA. A decisão final sobre titulares, reservas e composição da CWL permanece com a liderança." />
             </p>
           </div>
         </div>
@@ -133,11 +129,11 @@ function SectionHeading({
   return (
     <div>
       <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-        {eyebrow}
+        <UiText value={eyebrow} />
       </p>
-      <h3 className="mt-1 text-xl font-black text-white">{title}</h3>
+      <h3 className="mt-1 text-xl font-black text-white"><UiText value={title} /></h3>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-500">
-        {description}
+        <UiText value={description} />
       </p>
     </div>
   );
@@ -164,7 +160,7 @@ function RankedPlayer({
                 {player.playerName ?? player.playerTag}
               </p>
               <span className="rounded-md border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-black uppercase tracking-wider text-emerald-300">
-                Elegível
+                <UiText value="Elegível" />
               </span>
             </div>
             <p className="mt-1 truncate text-xs text-slate-500">
@@ -210,16 +206,15 @@ function RankingComparison({
     <section className="mt-5 rounded-2xl border border-amber-400/20 bg-amber-400/[0.03] p-4">
       <div>
         <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
-          Evidência da posição
+          <UiText value="Evidência da posição" />
         </p>
 
         <h4 className="mt-1 text-sm font-black text-white">
-          Comparação com jogadores próximos
+          <UiText value="Comparação com jogadores próximos" />
         </h4>
 
         <p className="mt-1 text-xs leading-5 text-slate-500">
-          Comparação objetiva com até dois jogadores acima e dois abaixo da
-          posição analisada.
+          <UiText value="Comparação objetiva com até dois jogadores acima e dois abaixo da posição analisada." />
         </p>
       </div>
 
@@ -312,7 +307,7 @@ function ComparisonMetric({
   return (
     <div className="rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
       <p className="mt-1 text-xs font-black text-white">{value}</p>
     </div>
@@ -348,7 +343,7 @@ function NonRankedPlayer({ player }: { player: CwlPlayerFullEvaluation }) {
                     : "border-red-400/20 bg-red-400/10 text-red-300",
                 ].join(" ")}
               >
-                {isProvisional ? "Provisório" : "Inelegível"}
+                <UiText value={isProvisional ? "Provisório" : "Inelegível"} />
               </span>
             </div>
             <p className="mt-1 truncate text-xs text-slate-500">
@@ -394,17 +389,15 @@ function RankingReason({ player }: { player: CwlPlayerFullEvaluation }) {
     <div className="space-y-6">
       <div>
         <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">
-          Justificativa da classificação
+          <UiText value="Justificativa da classificação" />
         </p>
         <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-          A posição é determinada pela comparação hierárquica dos critérios
-          competitivos. Os critérios seguintes são utilizados quando os
-          anteriores não são suficientes para separar os jogadores.
+          <UiText value="A posição é determinada pela comparação hierárquica dos critérios competitivos. Os critérios seguintes são utilizados quando os anteriores não são suficientes para separar os jogadores." />
         </p>
       </div>
       <div>
         <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-          Evidências competitivas
+          <UiText value="Evidências competitivas" />
         </p>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           <Evidence
@@ -444,7 +437,7 @@ function RankingReason({ player }: { player: CwlPlayerFullEvaluation }) {
       </div>
       <div>
         <p className="mb-3 text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-          Indicadores gerais
+          <UiText value="Indicadores gerais" />
         </p>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           <Evidence
@@ -480,7 +473,7 @@ function EligibilityReason({ player }: { player: CwlPlayerFullEvaluation }) {
   return (
     <div>
       <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-        Critérios de elegibilidade
+        <UiText value="Critérios de elegibilidade" />
       </p>
       <div className="mt-4 space-y-2">
         {(
@@ -496,7 +489,7 @@ function EligibilityReason({ player }: { player: CwlPlayerFullEvaluation }) {
             className="flex flex-col gap-1 rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-3 sm:flex-row sm:items-center sm:justify-between"
           >
             <span className="text-sm font-bold text-slate-300">
-              {labels[key]}
+              <UiText value={labels[key]} />
             </span>
             <span
               className={
@@ -517,7 +510,7 @@ function EligibilityReason({ player }: { player: CwlPlayerFullEvaluation }) {
       {eligibility.failedCriteria.length > 0 ? (
         <div className="mt-4 rounded-xl border border-red-400/10 bg-red-400/5 px-4 py-3">
           <p className="text-xs font-black uppercase tracking-wider text-red-300">
-            Critérios não atingidos
+            <UiText value="Critérios não atingidos" />
           </p>
           <p className="mt-2 text-sm leading-6 text-slate-400">
             {eligibility.failedCriteria
@@ -529,11 +522,10 @@ function EligibilityReason({ player }: { player: CwlPlayerFullEvaluation }) {
       {eligibility.status === "provisional" ? (
         <div className="mt-4 rounded-xl border border-sky-400/10 bg-sky-400/5 px-4 py-3">
           <p className="text-xs font-black uppercase tracking-wider text-sky-300">
-            Amostra insuficiente
+            <UiText value="Amostra insuficiente" />
           </p>
           <p className="mt-2 text-sm leading-6 text-slate-400">
-            O jogador ainda não atingiu a quantidade mínima de ataques
-            necessária para entrar na classificação competitiva.
+            <UiText value="O jogador ainda não atingiu a quantidade mínima de ataques necessária para entrar na classificação competitiva." />
           </p>
         </div>
       ) : null}
@@ -544,7 +536,7 @@ function Evidence({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-3">
       <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
       <p className="mt-1 text-lg font-black text-white">{value}</p>
     </div>
@@ -562,7 +554,7 @@ function Summary({
   return (
     <div className="min-w-24 rounded-xl border border-slate-800 bg-slate-950 px-3 py-3">
       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
       <p
         className={

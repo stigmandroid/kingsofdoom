@@ -32,6 +32,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { PlayerClanGamesHistory } from "@/services/player-clan-games-history.service";
 
 /**
@@ -99,16 +100,16 @@ export function PlayerClanGamesHistoryPanel({
       <section className="w-full rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-400">
-            Jogos do Clã
+            <UiText value="Jogos do Clã" />
           </p>
 
           <h2 className="mt-1 text-lg font-black text-white">
-            Histórico individual
+            <UiText value="Histórico individual" />
           </h2>
         </div>
 
         <p className="mt-4 text-sm text-slate-400">
-          Ainda não há participações registradas para este jogador.
+          <UiText value="Ainda não há participações registradas para este jogador." />
         </p>
       </section>
     );
@@ -124,12 +125,12 @@ export function PlayerClanGamesHistoryPanel({
 
       <div className="border-b border-slate-800 px-4 py-3.5 sm:px-5 sm:py-4">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-400">
-          Jogos do Clã
+          <UiText value="Jogos do Clã" />
         </p>
 
         <div className="mt-1 flex flex-col gap-0.5 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
           <h2 className="text-lg font-black leading-tight text-white">
-            Histórico individual
+            <UiText value="Histórico individual" />
           </h2>
 
           <span className="rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
@@ -158,7 +159,7 @@ export function PlayerClanGamesHistoryPanel({
       <div className="grid grid-cols-2 border-b border-slate-800 sm:grid-cols-4">
         <div className="grid grid-rows-[2rem_auto] border-b border-r border-slate-800 px-3 py-2.5 sm:border-b-0 sm:py-3">
           <p className="self-end text-[9px] font-black uppercase leading-tight tracking-wider text-slate-500 sm:text-[10px]">
-            Melhor pontuação
+            <UiText value="Melhor pontuação" />
           </p>
 
           <p className="mt-1 text-base font-black leading-none text-white sm:text-lg">
@@ -168,7 +169,7 @@ export function PlayerClanGamesHistoryPanel({
 
         <div className="grid grid-rows-[2rem_auto] border-b border-slate-800 px-3 py-2.5 sm:border-b-0 sm:border-r sm:py-3">
           <p className="self-end text-[9px] font-black uppercase leading-tight tracking-wider text-slate-500 sm:text-[10px]">
-            Média
+            <UiText value="Média" />
           </p>
 
           <p className="mt-1 text-base font-black leading-none text-white sm:text-lg">
@@ -178,7 +179,7 @@ export function PlayerClanGamesHistoryPanel({
 
         <div className="grid grid-rows-[2rem_auto] border-r border-slate-800 px-3 py-2.5 sm:py-3">
           <p className="self-end text-[9px] font-black uppercase leading-tight tracking-wider text-slate-500 sm:text-[10px]">
-            Pontos acumulados
+            <UiText value="Pontos acumulados" />
           </p>
 
           <p className="mt-1 text-base font-black leading-none text-white sm:text-lg">
@@ -188,7 +189,7 @@ export function PlayerClanGamesHistoryPanel({
 
         <div className="grid grid-rows-[2rem_auto] px-3 py-2.5 sm:py-3">
           <p className="self-end text-[9px] font-black uppercase leading-tight tracking-wider text-slate-500 sm:text-[10px]">
-            Melhor posição
+            <UiText value="Melhor posição" />
           </p>
 
           <p className="mt-1 text-base font-black leading-none text-white sm:text-lg">
@@ -223,7 +224,7 @@ export function PlayerClanGamesHistoryPanel({
 
                 {participation.state === "active" && (
                   <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-amber-400">
-                    Em andamento
+                    <UiText value="Em andamento" />
                   </span>
                 )}
               </div>
@@ -240,7 +241,7 @@ export function PlayerClanGamesHistoryPanel({
                 </p>
 
                 <p className="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">
-                  pontos
+                  <UiText value="pontos" />
                 </p>
               </div>
 
@@ -252,7 +253,7 @@ export function PlayerClanGamesHistoryPanel({
                 </p>
 
                 <p className="text-[9px] font-bold uppercase tracking-wide text-slate-500 sm:text-[10px]">
-                  rank
+                  <UiText value="rank" />
                 </p>
               </div>
             </div>

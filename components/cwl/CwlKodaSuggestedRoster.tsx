@@ -23,6 +23,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 
 import type {
@@ -64,16 +65,15 @@ export function CwlKodaSuggestedRoster({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                KODA Competitive Intelligence
+                <UiText value="KODA Competitive Intelligence" />
               </p>
 
               <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-                Escalação sugerida — {clanName}
+                <UiText value="Escalação sugerida —" /> {clanName}
               </h2>
 
               <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
-                Formação sugerida a partir dos jogadores elegíveis e do
-                desempenho competitivo registrado pela KODA nos últimos 30 dias.
+                <UiText value="Formação sugerida a partir dos jogadores elegíveis e do desempenho competitivo registrado pela KODA nos últimos 30 dias." />
               </p>
 
               {/* ==================================================
@@ -83,22 +83,22 @@ export function CwlKodaSuggestedRoster({
               <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
                 <span title="Taxa de PT">
                   <span className="mr-1 text-slate-300">🎯</span>
-                  PT — taxa de PT
+                  <UiText value="PT — taxa de PT" />
                 </span>
 
                 <span title="Média de estrelas">
                   <span className="mr-1 text-slate-300">★</span>
-                  média de estrelas
+                  <UiText value="média de estrelas" />
                 </span>
 
                 <span title="Destruição média">
                   <span className="mr-1 text-slate-300">💥</span>
-                  destruição média
+                  <UiText value="destruição média" />
                 </span>
 
                 <span title="Ataques realizados e disponíveis">
                   <span className="mr-1 text-slate-300">⚔</span>
-                  ataques realizados / disponíveis
+                  <UiText value="ataques realizados / disponíveis" />
                 </span>
               </div>
             </div>
@@ -127,11 +127,11 @@ export function CwlKodaSuggestedRoster({
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-                  Formação principal
+                  <UiText value="Formação principal" />
                 </p>
 
                 <h3 className="mt-1 text-xl font-black text-white">
-                  Titulares
+                  <UiText value="Titulares" />
                 </h3>
               </div>
 
@@ -160,13 +160,13 @@ export function CwlKodaSuggestedRoster({
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">
-                  Banco competitivo
+                  <UiText value="Banco competitivo" />
                 </p>
 
-                <h3 className="mt-1 text-xl font-black text-white">Reservas</h3>
+                <h3 className="mt-1 text-xl font-black text-white"><UiText value="Reservas" /></h3>
 
                 <p className="mt-2 text-sm text-slate-500">
-                  Somente jogadores elegíveis podem ocupar uma vaga de reserva.
+                  <UiText value="Somente jogadores elegíveis podem ocupar uma vaga de reserva." />
                 </p>
               </div>
 
@@ -194,9 +194,7 @@ export function CwlKodaSuggestedRoster({
 
           <div className="mt-8 border-t border-slate-800 pt-5">
             <p className="text-xs leading-5 text-slate-500">
-              A classificação considera apenas jogadores aprovados nos critérios
-              competitivos da KODA. Vagas sem jogadores elegíveis permanecem
-              abertas. A decisão final da escalação permanece com a liderança.
+              <UiText value="A classificação considera apenas jogadores aprovados nos critérios competitivos da KODA. Vagas sem jogadores elegíveis permanecem abertas. A decisão final da escalação permanece com a liderança." />
             </p>
           </div>
         </div>
@@ -235,10 +233,10 @@ function PlayerSlot({
           </div>
 
           <div>
-            <p className="font-black text-slate-500">Vaga competitiva aberta</p>
+            <p className="font-black text-slate-500"><UiText value="Vaga competitiva aberta" /></p>
 
             <p className="mt-1 text-xs text-slate-600">
-              Nenhum jogador elegível disponível.
+              <UiText value="Nenhum jogador elegível disponível." />
             </p>
           </div>
         </div>
@@ -295,7 +293,7 @@ function PlayerSlot({
                 player.playerName ?? player.playerTag
               }`}
             >
-              Análise completa →
+              <UiText value="Análise completa →" />
             </Link>
           </div>
 
@@ -340,7 +338,7 @@ function Summary({ label, value }: { label: string; value: string | number }) {
   return (
     <div className="min-w-28 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-xl font-black text-white">{value}</p>

@@ -43,6 +43,9 @@
 // ✅ Produção
 // ==========================================================
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { useLocale } from "next-intl";
+import { UiText, UiCount } from "@/components/ui/UiText";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -245,8 +248,8 @@ function getRemainingTime(war: CurrentWar): string {
  * @param value Percentual de destruição retornado pela API.
  * @returns Percentual formatado.
  */
-function formatPercentage(value: number): string {
-  return `${value.toLocaleString("pt-BR", {
+function formatPercentage(value: number, locale: string): string {
+  return `${value.toLocaleString(locale, {
     minimumFractionDigits: 1,
     maximumFractionDigits: 2,
   })}%`;
@@ -290,6 +293,7 @@ export function WarOverview({
   warRoomHref = "/war",
   mode = "current",
 }: WarOverviewProps) {
+  const locale = useLocale();
   /**
    * Primeiro cenário:
    *
@@ -302,15 +306,15 @@ export function WarOverview({
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.28em] text-red-400">
-              Sala de Guerra
+              <UiText value="Sala de Guerra" />
             </p>
 
             <h2 className="mt-4 text-2xl font-black text-white sm:text-3xl">
-              Nenhuma guerra disponível
+              <UiText value="Nenhuma guerra disponível" />
             </h2>
 
             <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-              {getUnavailableMessage(result.reason)}
+              <UiText value={getUnavailableMessage(result.reason)} />
             </p>
           </div>
         </div>
@@ -339,7 +343,7 @@ export function WarOverview({
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
             <p className="font-semibold text-slate-400">
-              As informações da guerra estão incompletas.
+              <UiText value="As informações da guerra estão incompletas." />
             </p>
           </div>
         </div>
@@ -354,7 +358,7 @@ export function WarOverview({
    * Centralizar o valor evita processamento duplicado e garante
    * consistência entre os textos exibidos.
    */
-  const remainingTime = getRemainingTime(war);
+  const remainingTime = localizeUi(getRemainingTime(war), locale);
 
   /**
    * Terceiro cenário:
@@ -368,17 +372,17 @@ export function WarOverview({
         <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.28em] text-red-400">
-              {mode === "historical" ? "Relatório de Guerra" : "Sala de Guerra"}
+              <UiText value={mode === "historical" ? "Relatório de Guerra" : "Sala de Guerra"} />
             </p>
 
             <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
-              {mode === "historical" ? "Resumo do confronto" : "Guerra atual"}
+              <UiText value={mode === "historical" ? "Resumo do confronto" : "Guerra atual"} />
             </h2>
 
             <p className="mt-3 text-slate-400">
               {mode === "historical"
-                ? "Resultado final do confronto"
-                : `${warStateLabels[war.state]} · ${remainingTime}`}
+                ? localizeUi("Resultado final do confronto", locale)
+                : `${localizeUi(warStateLabels[war.state], locale)} · ${remainingTime}`}
             </p>
           </div>
 
@@ -387,7 +391,7 @@ export function WarOverview({
               href={warRoomHref}
               className="inline-flex w-fit rounded-xl border border-red-400/30 bg-red-400/10 px-5 py-3 text-sm font-bold text-red-300 transition hover:border-red-300 hover:bg-red-400/20"
             >
-              Abrir Sala de Guerra
+              <UiText value="Abrir Sala de Guerra" />
             </Link>
           )}
         </div>
@@ -439,7 +443,7 @@ export function WarOverview({
 
             <WarDetail
               label={mode === "historical" ? "Status" : "Tempo restante"}
-              value={mode === "historical" ? "Encerrada" : remainingTime}
+              value={mode === "historical" ? localizeUi("Encerrada", locale) : remainingTime}
             />
           </div>
         </div>
@@ -485,10 +489,11 @@ function WarClanSide({
   destruction,
   attacks,
 }: WarClanSideProps) {
+  const locale = useLocale();
   return (
     <div className="flex flex-col items-center p-7 text-center sm:p-10">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       {/*
@@ -497,7 +502,7 @@ function WarClanSide({
        */}
       <Image
         src={badgeUrl}
-        alt={`Escudo do clã ${name}`}
+        alt={`${localizeUi("Clã", locale)}: ${name}`}
         width={110}
         height={110}
         className="mt-6 h-[110px] w-[110px] object-contain"
@@ -512,11 +517,11 @@ function WarClanSide({
 
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <span className="rounded-lg border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-slate-300">
-          {formatPercentage(destruction)}
+          {formatPercentage(destruction, locale)}
         </span>
 
         <span className="rounded-lg border border-slate-800 bg-slate-950/70 px-4 py-2 text-sm font-semibold text-slate-300">
-          {attacks} ataques
+          <UiCount count={attacks} one="ataque" many="ataques" />
         </span>
       </div>
     </div>
@@ -547,7 +552,7 @@ function WarDetail({ label, value }: WarDetailProps) {
   return (
     <div className="bg-slate-900 px-5 py-5 text-center">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-2 font-bold text-white">{value}</p>

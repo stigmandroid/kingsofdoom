@@ -21,6 +21,7 @@
  * ==========================================================
  */
 
+import { UiText, UiCount } from "@/components/ui/UiText";
 import type {
   CwlPostSeasonPlayer,
   CwlPostSeasonSummary as CwlPostSeasonSummaryData,
@@ -40,15 +41,15 @@ export function CwlPostSeasonSummary({ data }: CwlPostSeasonSummaryProps) {
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.25em] text-sky-400">
-            Participantes
+            <UiText value="Participantes" />
           </p>
 
           <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-            Desempenho dos jogadores
+            <UiText value="Desempenho dos jogadores" />
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Quantidade de ataques por resultado na última CWL.
+            <UiText value="Quantidade de ataques por resultado na última CWL." />
           </p>
         </div>
 
@@ -73,13 +74,13 @@ export function CwlPostSeasonSummary({ data }: CwlPostSeasonSummaryProps) {
          */}
         <div className="mt-10 hidden overflow-hidden rounded-2xl border border-slate-800 md:block">
           <div className="grid grid-cols-[minmax(220px,1.6fr)_90px_90px_90px_90px_110px_110px] bg-slate-900/80 px-4 py-3 text-[10px] font-black uppercase tracking-wider text-slate-500">
-            <span>Jogador</span>
+            <span><UiText value="Jogador" /></span>
             <span className="text-center text-amber-300">⭐⭐⭐</span>
             <span className="text-center text-amber-300">⭐⭐☆</span>
             <span className="text-center text-amber-300">⭐☆☆</span>
             <span className="text-center text-slate-500">☆☆☆</span>
-            <span className="text-center">Ataques</span>
-            <span className="text-center">Não usados</span>
+            <span className="text-center"><UiText value="Ataques" /></span>
+            <span className="text-center"><UiText value="Não usados" /></span>
           </div>
 
           <div className="divide-y divide-slate-800">
@@ -97,8 +98,7 @@ export function CwlPostSeasonSummary({ data }: CwlPostSeasonSummaryProps) {
                   </p>
 
                   <p className="mt-1 text-xs font-semibold text-slate-600">
-                    {player.warsPlayed} guerra
-                    {player.warsPlayed === 1 ? "" : "s"}
+                    <UiCount count={player.warsPlayed} one="guerra" many="guerras" />
                   </p>
                 </div>
 
@@ -133,8 +133,7 @@ function MobilePlayerCard({ player }: { player: CwlPostSeasonPlayer }) {
         </p>
 
         <p className="mt-1 text-xs font-semibold text-slate-600">
-          {player.warsPlayed} guerra
-          {player.warsPlayed === 1 ? "" : "s"}
+          <UiCount count={player.warsPlayed} one="guerra" many="guerras" />
         </p>
       </div>
 
@@ -151,7 +150,7 @@ function MobilePlayerCard({ player }: { player: CwlPostSeasonPlayer }) {
       <div className="grid grid-cols-2 border-t border-slate-800">
         <div className="px-3 py-3 text-center">
           <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-            Ataques
+            <UiText value="Ataques" />
           </p>
 
           <p className="mt-1 text-lg font-black text-white">
@@ -161,7 +160,7 @@ function MobilePlayerCard({ player }: { player: CwlPostSeasonPlayer }) {
 
         <div className="border-l border-slate-800 px-3 py-3 text-center">
           <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-            Não usados
+            <UiText value="Não usados" />
           </p>
 
           <p
@@ -189,7 +188,7 @@ function MobileMetric({
   return (
     <div className="border-r border-slate-800 px-1 py-3 text-center last:border-r-0">
       <p className="text-[11px] font-black tracking-tight text-amber-300">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className={`mt-1 text-lg font-black ${getMetricColor(value, kind)}`}>

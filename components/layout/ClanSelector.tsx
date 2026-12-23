@@ -39,6 +39,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { useParams, usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
@@ -61,6 +62,7 @@ type ClanContextModule = "clans" | "war" | "cwl" | "events" | "members";
  * Renderiza o seletor responsável pela troca de clãs.
  */
 export function ClanSelector() {
+  const t = useTranslations("Navbar");
   /**
    * Controla se o menu suspenso está aberto ou fechado.
    */
@@ -166,12 +168,13 @@ export function ClanSelector() {
       <button
         type="button"
         aria-haspopup="menu"
+        aria-label={t("selectClan")}
         aria-expanded={isOpen}
         aria-controls="clan-selector-menu"
         onClick={() => {
           setIsOpen((currentState) => !currentState);
         }}
-        className="flex min-w-28 items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-amber-400/60 hover:text-amber-300 sm:min-w-36"
+        className="flex min-w-[96px] items-center justify-between gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2.5 text-sm font-semibold text-slate-200 transition duration-200 hover:border-amber-400/60 hover:text-amber-300 sm:min-w-36"
       >
         <span translate="no" className="notranslate truncate">
           {currentClan.name}
@@ -200,11 +203,11 @@ export function ClanSelector() {
         <div
           id="clan-selector-menu"
           role="menu"
-          aria-label="Selecionar clã"
+          aria-label={t("selectClan")}
           className="absolute right-0 z-50 mt-2 w-56 overflow-hidden rounded-xl border border-slate-700 bg-slate-900 p-2 shadow-2xl shadow-black/40"
         >
           <div className="px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            Selecionar clã
+            {t("selectClan")}
           </div>
 
           {clanOptions.map((clan) => {
@@ -258,7 +261,7 @@ export function ClanSelector() {
 
                 {isCurrentClan && (
                   <span
-                    aria-label="Clã atualmente selecionado"
+                    aria-label={t("currentClan")}
                     className="shrink-0 text-amber-400"
                   >
                     ✓

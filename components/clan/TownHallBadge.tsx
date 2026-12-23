@@ -24,6 +24,7 @@
 
 "use client";
 
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
@@ -172,7 +173,7 @@ export function TownHallBadge({ level }: TownHallBadgeProps) {
       )}`}
     >
       <span className="text-[10px] font-semibold uppercase tracking-wider opacity-75">
-        CV
+        <UiText value="CV" />
       </span>
 
       <span className="text-xl font-bold leading-none">{level}</span>

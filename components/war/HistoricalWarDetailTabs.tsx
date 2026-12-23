@@ -33,6 +33,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import { useState } from "react";
 
 import { WarOverview } from "@/components/dashboard/WarOverview";
@@ -94,7 +95,7 @@ export function HistoricalWarDetailTabs({
                       : "border-slate-800 bg-slate-900/60 text-slate-400 hover:text-white",
                   ].join(" ")}
                 >
-                  {tab.label}
+                  <UiText value={tab.label} />
                 </button>
               );
             })}

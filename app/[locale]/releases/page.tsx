@@ -17,7 +17,10 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { Metadata } from "next";
+import { useLocale } from "next-intl";
+import { localizeUi } from "@/i18n/ui-copy";
 
 import {
   releases,
@@ -30,21 +33,17 @@ import {
  * Metadados utilizados pelo navegador e pelos mecanismos
  * de busca.
  */
-export const metadata: Metadata = {
-  title: "Atualizações | Kings of Doom Command Center",
-  description:
-    "Histórico de versões e roadmap do Kings of Doom Command Center.",
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title: localizeUi("Atualizações do Kings of Doom Command Center", locale),
+    description: localizeUi("Histórico de versões e roadmap do Kings of Doom Command Center.", locale),
+  };
+}
 
 /**
  * Formata a data da versão seguindo a convenção brasileira.
  */
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  day: "2-digit",
-  month: "long",
-  year: "numeric",
-  timeZone: "UTC",
-});
 
 /**
  * Define os textos e as classes visuais de cada categoria
@@ -115,6 +114,10 @@ const roadmapStatusConfiguration: Record<
  * planejamento futuro do portal.
  */
 export default function ReleasesPage() {
+  const locale = useLocale();
+  const dateFormatter = new Intl.DateTimeFormat(locale, {
+    day: "2-digit", month: "long", year: "numeric", timeZone: "UTC",
+  });
   return (
     <main className="min-h-screen bg-slate-950">
       {/*
@@ -127,12 +130,11 @@ export default function ReleasesPage() {
           </p>
 
           <h1 className="mt-3 text-4xl font-black tracking-tight text-white sm:text-5xl">
-            Atualizações
+            <UiText value="Atualizações" />
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-400">
-            Acompanhe a evolução do Command Center, conheça as novas
-            funcionalidades e veja as próximas etapas planejadas para o portal.
+            <UiText value="Acompanhe a evolução do Command Center, conheça as novas funcionalidades e veja as próximas etapas planejadas para o portal." />
           </p>
         </div>
       </section>
@@ -143,16 +145,15 @@ export default function ReleasesPage() {
       <section className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-400">
-            Histórico
+            <UiText value="Histórico" />
           </p>
 
           <h2 className="mt-2 text-3xl font-black tracking-tight text-white">
-            Release Notes
+            <UiText value="Release Notes" />
           </h2>
 
           <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-            Confira as funcionalidades, melhorias e mudanças técnicas
-            adicionadas em cada versão do Command Center.
+            <UiText value="Confira as funcionalidades, melhorias e mudanças técnicas adicionadas em cada versão do Command Center." />
           </p>
         </div>
 
@@ -189,17 +190,20 @@ export default function ReleasesPage() {
 
                         {release.current && (
                           <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-emerald-300">
-                            Versão atual
+                            <UiText value="Versão atual" />
                           </span>
                         )}
                       </div>
 
                       <h3 className="mt-4 text-2xl font-bold text-white sm:text-3xl">
-                        {release.title}
+                        <UiText value={release.title} />
                       </h3>
 
                       <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-                        {release.summary}
+                        <UiText value={release.summary} />
+                        {locale !== "pt-BR" && localizeUi(release.summary, locale) === release.summary && (
+                          <span className="block mt-2 text-xs text-slate-500"><UiText value="Arquivo original em português" /></span>
+                        )}
                       </p>
                     </div>
 
@@ -225,16 +229,16 @@ export default function ReleasesPage() {
                             <span
                               className={`inline-flex w-fit shrink-0 rounded-full border px-2.5 py-1 text-xs font-bold ${typeConfiguration.className}`}
                             >
-                              {typeConfiguration.label}
+                              <UiText value={typeConfiguration.label} />
                             </span>
 
                             <div>
                               <h4 className="font-bold text-slate-100">
-                                {change.title}
+                                <UiText value={change.title} />
                               </h4>
 
                               <p className="mt-1.5 text-sm leading-6 text-slate-400">
-                                {change.description}
+                                <UiText value={change.description} />
                               </p>
                             </div>
                           </div>
@@ -259,16 +263,15 @@ export default function ReleasesPage() {
         <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mb-10">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-400">
-              Próximas etapas
+              <UiText value="Próximas etapas" />
             </p>
 
             <h2 className="mt-2 text-3xl font-black tracking-tight text-white">
-              Roadmap
+              <UiText value="Roadmap" />
             </h2>
 
             <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-              Conheça as fases planejadas para a evolução do Kings of Doom
-              Command Center.
+              <UiText value="Conheça as fases planejadas para a evolução do Kings of Doom Command Center." />
             </p>
           </div>
 
@@ -286,22 +289,25 @@ export default function ReleasesPage() {
                     <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                       <div>
                         <p className="text-sm font-bold uppercase tracking-[0.18em] text-slate-500">
-                          Fase {phase.phase}
+                          <UiText value="Fase" /> {phase.phase}
                         </p>
 
                         <h3 className="mt-2 text-2xl font-bold text-white">
-                          {phase.title}
+                          <UiText value={phase.title} />
                         </h3>
 
                         <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-                          {phase.description}
+                          <UiText value={phase.description} />
+                          {locale !== "pt-BR" && localizeUi(phase.description, locale) === phase.description && (
+                            <span className="block mt-2 text-xs text-slate-500"><UiText value="Arquivo original em português" /></span>
+                          )}
                         </p>
                       </div>
 
                       <span
                         className={`inline-flex w-fit shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-wider ${statusConfiguration.className}`}
                       >
-                        {statusConfiguration.label}
+                        <UiText value={statusConfiguration.label} />
                       </span>
                     </div>
                   </div>
@@ -313,11 +319,11 @@ export default function ReleasesPage() {
                         className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5"
                       >
                         <h4 className="font-bold text-slate-100">
-                          {item.title}
+                          <UiText value={item.title} />
                         </h4>
 
                         <p className="mt-2 text-sm leading-6 text-slate-400">
-                          {item.description}
+                          <UiText value={item.description} />
                         </p>
                       </div>
                     ))}

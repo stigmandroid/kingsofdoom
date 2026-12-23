@@ -177,7 +177,12 @@ export default function KodaVerifyPage() {
       };
 
       if (!response.ok || !data.success) {
-        setMessage(data.error ?? t("verificationFailed"));
+        setMessage(
+          response.status === 410 ? t("expiredDescription") :
+          response.status === 429 ? t("rateLimited") :
+          response.status >= 500 ? t("serviceUnavailable") :
+          t("verificationFailed"),
+        );
 
         return;
       }

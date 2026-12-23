@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+import { localizeLeague } from "@/i18n/game-terms";
 import Image from "next/image";
 import type { Clan } from "@/types/clan";
 
@@ -6,6 +8,7 @@ type ClanHeaderProps = {
 };
 
 export function ClanHeader({ clan }: ClanHeaderProps) {
+  const locale = useLocale();
   return (
     <section className="border-b border-slate-800 bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -93,7 +96,7 @@ export function ClanHeader({ clan }: ClanHeaderProps) {
 
                 <ClanInformation
                   label="Liga de Guerra"
-                  value={clan.warLeague?.name ?? "Sem liga"}
+                  value={localizeLeague(clan.warLeague?.name, locale)}
                 />
 
                 <ClanInformation

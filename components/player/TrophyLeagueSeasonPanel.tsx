@@ -59,6 +59,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import { useState } from "react";
 
 import type { TrophyLeagueSeasonHistory } from "@/services/trophy-league-season-history.service";
@@ -112,7 +113,7 @@ export function TrophyLeagueSeasonPanel({
     return (
       <div className="mt-5 rounded-xl border border-dashed border-slate-800 bg-slate-950/40 px-4 py-5 text-center">
         <p className="text-sm font-semibold text-slate-400">
-          Ainda não há dados disponíveis para esta temporada.
+          <UiText value="Ainda não há dados disponíveis para esta temporada." />
         </p>
       </div>
     );
@@ -146,7 +147,7 @@ export function TrophyLeagueSeasonPanel({
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-            Temporada atual
+            <UiText value="Temporada atual" />
           </p>
 
           <div className="mt-2 flex items-baseline gap-2">
@@ -162,7 +163,7 @@ export function TrophyLeagueSeasonPanel({
 
         <div className="text-right">
           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-            Batalhas registradas
+            <UiText value="Batalhas registradas" />
           </p>
 
           <p className="mt-2 text-lg font-black text-white">
@@ -201,7 +202,7 @@ export function TrophyLeagueSeasonPanel({
 
       <div className="mt-6">
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-          Registro da temporada
+          <UiText value="Registro da temporada" />
         </p>
 
         {/**
@@ -282,7 +283,7 @@ function SeasonSummaryMetric({
       ].join(" ")}
     >
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-base font-black text-white">
@@ -327,7 +328,7 @@ function RecordTab({
           : "text-slate-500 hover:bg-slate-900 hover:text-slate-300",
       ].join(" ")}
     >
-      <span className="truncate">{label}</span>
+      <span className="truncate"><UiText value={label} /></span>
 
       <span
         className={[
@@ -367,7 +368,7 @@ function BattleCategory({
     return (
       <div className="mt-3 rounded-lg border border-dashed border-slate-800 px-3 py-4 text-center">
         <p className="text-[11px] text-slate-600">
-          Nenhum registro disponível nesta categoria.
+          <UiText value="Nenhum registro disponível nesta categoria." />
         </p>
       </div>
     );
@@ -415,8 +416,7 @@ function BattleCategory({
 
       {type === "defense" && (
         <p className="mt-3 text-[10px] leading-4 text-slate-600">
-          Nas defesas, estrelas e destruição representam o resultado obtido pelo
-          adversário.
+          <UiText value="Nas defesas, estrelas e destruição representam o resultado obtido pelo adversário." />
         </p>
       )}
     </div>

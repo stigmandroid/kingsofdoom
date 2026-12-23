@@ -34,6 +34,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 
 import type { CwlClan } from "@/types/cwl";
@@ -73,16 +74,15 @@ export function CwlRoster({ clans, highlightedClanTag }: CwlRosterProps) {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-              Escalações da liga
+              <UiText value="Escalações da liga" />
             </p>
 
             <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-              Distribuição dos Centros de Vila
+              <UiText value="Distribuição dos Centros de Vila" />
             </h2>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-              Consulte a composição dos jogadores inscritos por cada clã e
-              compare o equilíbrio dos níveis presentes no grupo.
+              <UiText value="Consulte a composição dos jogadores inscritos por cada clã e compare o equilíbrio dos níveis presentes no grupo." />
             </p>
           </div>
 
@@ -129,7 +129,7 @@ function CwlRosterCard({ clan, highlighted }: CwlRosterCardProps) {
     >
       {highlighted && (
         <span className="absolute right-4 top-4 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-          Nosso clã
+          <UiText value="Nosso clã" />
         </span>
       )}
 
@@ -158,7 +158,7 @@ function CwlRosterCard({ clan, highlighted }: CwlRosterCardProps) {
           </p>
 
           <p className="mt-2 text-xs font-bold text-slate-400">
-            {clan.members.length} jogadores inscritos
+            {clan.members.length} <UiText value="jogadores inscritos" />
           </p>
         </div>
       </div>

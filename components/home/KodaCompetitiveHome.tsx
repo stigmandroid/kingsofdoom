@@ -36,8 +36,10 @@
  * ==========================================================
  */
 
+import { localizeLeague } from "@/i18n/game-terms";
 import Image from "next/image";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 import { getCwlLeagueAsset } from "@/lib/cwl/cwl-league-assets";
 import type { Clan } from "@/types/clan";
@@ -100,6 +102,7 @@ export function KodaCompetitiveHome({
 
   summary,
 }: KodaCompetitiveHomeProps) {
+  const t = useTranslations("Home");
   const isKod = clanSlug === "kod";
 
   const clanName = isKod ? "K.O.D." : "K.O.D.rec";
@@ -109,19 +112,19 @@ export function KodaCompetitiveHome({
         title: "👑 Kings of Doom 👑",
 
         description:
-          "Clã competitivo focado em guerras,\nCWL, push e evolução constante.",
+          t("clanDescription"),
 
-        values: "★ Organização • Respeito • Compromisso ★",
+        values: t("clanValues"),
 
         motto: "★ Veni • Vidi • Vici ★",
       }
     : {
-        title: "👑 Kings of Doom Recruta 👑",
+        title: t("recruitClan"),
 
         description:
-          "Clã competitivo focado em guerras,\nCWL, push e evolução constante.",
+          t("clanDescription"),
 
-        values: "★ Organização • Respeito • Compromisso ★",
+        values: t("clanValues"),
 
         motto: "★ Veni • Vidi • Vici ★",
       };
@@ -221,7 +224,7 @@ export function KodaCompetitiveHome({
                     "0 1px 2px rgba(0,0,0,1), 0 2px 8px rgba(0,0,0,0.85)",
                 }}
               >
-                Força · Inteligência · Performance
+                {t("strength")}
               </p>
 
               <h1
@@ -233,16 +236,15 @@ export function KodaCompetitiveHome({
                     "0 2px 3px rgba(0,0,0,0.95), 0 4px 14px rgba(0,0,0,0.65)",
                 }}
               >
-                Dados vencem
-                <span className="block text-amber-400">guerras.</span>
+                {t("headlineFirst")}
+                <span className="block text-amber-400">{t("headlineSecond")}</span>
               </h1>
 
               <p
-                className="mt-6 max-w-xl rounded-2xl border border-white/5 bg-slate-950/55 px-4 py-3 text-sm font-medium leading-6 text-white shadow-2xl backdrop-blur-md sm:px-5 sm:text-base sm:leading-7"
+                className="mx-auto mt-6 w-full max-w-xl rounded-2xl border border-white/5 bg-slate-950/55 px-4 py-3 text-sm font-medium leading-6 text-white shadow-2xl backdrop-blur-md sm:px-5 sm:text-base sm:leading-7"
                 style={{ textShadow: "0 1px 3px rgba(0,0,0,0.95)" }}
               >
-                A força dos Kings of Doom encontra a inteligência da KODA para
-                transformar dados competitivos em decisões de guerra.
+                {t("intro")}
               </p>
             </div>
           </div>
@@ -258,7 +260,7 @@ export function KodaCompetitiveHome({
 
             <div className="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
               <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
-                Guerra agora
+                {t("warNow")}
               </p>
 
               {hasCurrentWar && warClan && warOpponent ? (
@@ -304,11 +306,11 @@ export function KodaCompetitiveHome({
                   <div className="mt-auto grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 pt-3 text-center">
                     <div className="px-2">
                       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                        Destruição
+                        {t("destruction")}
                       </p>
 
                       <p className="mt-1 text-xs font-black text-slate-300">
-                        {warClan.destructionPercentage.toLocaleString("pt-BR", {
+                        {warClan.destructionPercentage.toLocaleString(locale, {
                           maximumFractionDigits: 2,
                         })}
                         %
@@ -317,7 +319,7 @@ export function KodaCompetitiveHome({
 
                     <div className="px-2">
                       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                        Ataques
+                        {t("attacks")}
                       </p>
 
                       <p className="mt-1 text-xs font-black text-slate-300">
@@ -327,7 +329,7 @@ export function KodaCompetitiveHome({
 
                     <div className="px-2">
                       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                        Guerra
+                        {t("war")}
                       </p>
 
                       <p className="mt-1 text-xs font-black text-slate-300">
@@ -343,7 +345,7 @@ export function KodaCompetitiveHome({
               ) : (
                 <div className="mt-4 flex min-h-24 items-center justify-center rounded-xl border border-slate-800 bg-slate-950/40 px-4">
                   <p className="text-sm font-bold text-slate-500">
-                    Nenhuma guerra disponível no momento.
+                    {t("noWar")}
                   </p>
                 </div>
               )}
@@ -355,11 +357,11 @@ export function KodaCompetitiveHome({
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
-                    Informações do clã
+                    {t("clanInfo")}
                   </p>
 
                   <div className="shrink-0 rounded-lg border border-amber-400/20 bg-amber-400/5 px-3 py-1.5 text-xs font-black text-amber-400">
-                    Nível {clan.clanLevel}
+                    {t("level", { level: clan.clanLevel })}
                   </div>
                 </div>
 
@@ -409,7 +411,7 @@ export function KodaCompetitiveHome({
               <div className="mt-5 grid grid-cols-3 divide-x divide-slate-800 border-t border-slate-800 pt-3 text-center">
                 <div className="px-2">
                   <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                    Membros
+                    {t("members")}
                   </p>
 
                   <p className="mt-1 text-xs font-black text-slate-300">
@@ -419,24 +421,24 @@ export function KodaCompetitiveHome({
 
                 <div className="px-2">
                   <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                    Liga
+                    {t("league")}
                   </p>
 
                   <p className="mt-1 flex items-center justify-center gap-1 text-xs font-black text-slate-300">
                     {leagueAsset && (
                       <Image src={leagueAsset} alt="" width={20} height={20} className="shrink-0 object-contain" />
                     )}
-                    <span className="min-w-0">{clan.warLeague?.name ?? "Indisponível"}</span>
+                    <span className="min-w-0">{clan.warLeague?.name ? localizeLeague(clan.warLeague.name, locale) : t("unavailable")}</span>
                   </p>
                 </div>
 
                 <div className="px-2">
                   <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                    Pontos
+                    {t("points")}
                   </p>
 
                   <p className="mt-1 text-xs font-black text-slate-300">
-                    {clan.clanPoints.toLocaleString("pt-BR")}
+                    {clan.clanPoints.toLocaleString(locale)}
                   </p>
                 </div>
               </div>
@@ -450,17 +452,15 @@ export function KodaCompetitiveHome({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                Formação sugerida
+                {t("suggested")}
               </p>
 
               <h2 className="mt-2 text-3xl font-black">
-                Escalação competitiva
+                {t("competitive")}
               </h2>
 
               <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
-                O pool de K.O.D. e K.O.D.rec é analisado em conjunto. A
-                associação atual do jogador a um dos clãs não garante posição na
-                formação sugerida.
+                {t("pool")}
               </p>
             </div>
           </div>
@@ -474,7 +474,7 @@ export function KodaCompetitiveHome({
             <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-                  Formação KODA
+                  {t("kodaRoster")}
                 </p>
 
                 <h3 className="mt-2 text-2xl font-black text-white">
@@ -483,18 +483,18 @@ export function KodaCompetitiveHome({
               </div>
 
               <div className="flex flex-wrap gap-3">
-                <SmallMetric label="Titulares" value={`${startersFilled}/15`} />
+                <SmallMetric label={t("starters")} value={`${startersFilled}/15`} />
 
-                <SmallMetric label="Reservas" value={`${reservesFilled}/3`} />
+                <SmallMetric label={t("reserves")} value={`${reservesFilled}/3`} />
 
-                <SmallMetric label="Vagas" value={starterOpen + reserveOpen} />
+                <SmallMetric label={t("vacancies")} value={starterOpen + reserveOpen} />
               </div>
             </div>
 
             <div className="mt-8">
               <SectionHeading
-                eyebrow="Formação principal"
-                title="Titulares"
+                eyebrow={t("mainRoster")}
+                title={t("starters")}
                 counter={`${startersFilled}/15`}
               />
 
@@ -512,8 +512,8 @@ export function KodaCompetitiveHome({
 
             <div className="mt-10 border-t border-slate-800 pt-8">
               <SectionHeading
-                eyebrow="Banco competitivo"
-                title="Reservas"
+                eyebrow={t("bench")}
+                title={t("reserves")}
                 counter={`${reservesFilled}/3`}
               />
 
@@ -545,46 +545,43 @@ export function KodaCompetitiveHome({
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                Critérios KODA
+                {t("criteria")}
               </p>
 
               <h2 className="mt-2 text-2xl font-black">
-                Elegibilidade competitiva
+                {t("eligibility")}
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-400">
-                A elegibilidade é avaliada antes da classificação. Um desempenho
-                forte em um indicador não compensa a reprovação em outro
-                critério obrigatório.
+                {t("eligibilityIntro")}
               </p>
 
               <div className="mt-6 space-y-3">
-                <Criterion title="Atividade competitiva" value="12+ ataques" />
+                <Criterion title={t("activity")} value={t("minAttacks")} />
 
                 <Criterion
-                  title="Comprometimento"
-                  value="90%+ dos ataques disponíveis"
+                  title={t("commitment")}
+                  value={t("minUsage")}
                 />
 
-                <Criterion title="Média de estrelas" value="2,60+" />
+                <Criterion title={t("avgStars")} value={new Intl.NumberFormat(locale, { minimumFractionDigits: 2 }).format(2.6) + "+"} />
 
-                <Criterion title="Destruição média" value="90%+" />
+                <Criterion title={t("avgDestruction")} value="90%+" />
 
-                <Criterion title="Taxa de PT" value="80%+" />
+                <Criterion title={t("tripleRate")} value="80%+" />
               </div>
 
               <p className="mt-5 text-xs leading-5 text-slate-500">
-                Janela competitiva móvel de 30 dias. Na configuração atual, CWL
-                e guerras normais compõem as evidências.
+                {t("window")}
               </p>
             </div>
 
             <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                Necessidade competitiva
+                {t("need")}
               </p>
 
-              <h2 className="mt-2 text-2xl font-black">Recrutamento</h2>
+              <h2 className="mt-2 text-2xl font-black">{t("recruitment")}</h2>
 
               <div className="mt-6">
                 <p className="text-5xl font-black text-white">
@@ -592,26 +589,24 @@ export function KodaCompetitiveHome({
                 </p>
 
                 <p className="mt-2 text-sm font-bold text-slate-400">
-                  vagas titulares sem jogador elegível
+                  {t("openStarters")}
                 </p>
               </div>
 
               <div className="mt-8 grid grid-cols-2 gap-3">
                 <SmallMetric
                   label="K.O.D."
-                  value={`${allocation.summary.kodOpen} abertas`}
+                  value={t("openCount", { count: allocation.summary.kodOpen })}
                 />
 
                 <SmallMetric
                   label="K.O.D.rec"
-                  value={`${allocation.summary.kodRecOpen} abertas`}
+                  value={t("openCount", { count: allocation.summary.kodRecOpen })}
                 />
               </div>
 
               <p className="mt-6 text-sm leading-6 text-slate-400">
-                A KODA não completa a escalação artificialmente. Quando o pool
-                não possui jogadores elegíveis suficientes, a posição permanece
-                aberta e se torna uma necessidade objetiva de recrutamento.
+                {t("noArtificial")}
               </p>
             </div>
           </div>
@@ -620,18 +615,16 @@ export function KodaCompetitiveHome({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-                  Universo analisado
+                  {t("analyzed")}
                 </p>
 
                 <p className="mt-2 font-bold text-slate-300">
-                  {evaluations.length} jogadores com evidência competitiva
+                  {t("playersEvidence", { count: evaluations.length })}
                 </p>
               </div>
 
               <p className="max-w-xl text-xs leading-5 text-slate-500 sm:text-right">
-                A classificação apresentada é uma ferramenta de apoio à decisão.
-                A definição final das escalações permanece com a liderança Kings
-                of Doom.
+                {t("leadership")}
               </p>
             </div>
           </div>
@@ -642,12 +635,12 @@ export function KodaCompetitiveHome({
 }
 
 const eligibilityCriterionLabels = {
-  activity: "Ataques válidos",
-  reliability: "Utilização dos ataques",
-  averageStars: "Média de estrelas",
-  averageDestruction: "Destruição média",
-  tripleRate: "Taxa de PT",
-};
+  activity: "validAttacks",
+  reliability: "usage",
+  averageStars: "avgStars",
+  averageDestruction: "avgDestruction",
+  tripleRate: "tripleRate",
+} as const;
 
 function UnallocatedPlayers({
   locale,
@@ -660,6 +653,7 @@ function UnallocatedPlayers({
   evaluations: PlayerEvaluation[];
   eligiblePlayers: CwlRosterAllocation["unallocatedEligiblePlayers"];
 }) {
+  const t = useTranslations("Home");
   const eligibleRanks = new Map(eligiblePlayers.map(player => [player.playerTag, player.rank]));
   const fallbackRanks = new Map(
     rankCwlFallbackPlayers(evaluations.map(({ evidence }) => evidence))
@@ -689,15 +683,15 @@ function UnallocatedPlayers({
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"
         />
-        <span id="unallocated-players">Fora da escalação sugerida</span>{" "}
+        <span id="unallocated-players">{t("unallocated")}</span>{" "}
         <span className="text-sm text-amber-400">({players.length})</span>
       </summary>
       <div className="space-y-3 px-5 pb-5 sm:px-7 sm:pb-7">
         <p className="text-sm text-slate-400">
-          Ordem sugerida para preencher vagas de K.O.D. e K.O.D.rec. Primeiro vêm os elegíveis sem vaga, depois os candidatos com amostra suficiente, os de amostra insuficiente e os sem ataques válidos. Dentro de cada grupo, vale a ordem competitiva da KODA. A liderança decide a convocação.
+          {t("unallocatedIntro")}
         </p>
         {players.length === 0 && (
-          <p className="text-sm text-slate-400">Nenhum jogador com evidência ficou sem vaga nesta janela.</p>
+          <p className="text-sm text-slate-400">{t("unallocatedEmpty")}</p>
         )}
         <ol className="space-y-2">
           {players.map(({ eligibility }, index) => {
@@ -710,21 +704,21 @@ function UnallocatedPlayers({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-bold text-white">
-                      {summary.attacksUsed > 0 && <span className="mr-2 text-amber-400">{index + 1}º</span>}
+                      {summary.attacksUsed > 0 && <span className="mr-2 text-amber-400">#{index + 1}</span>}
                       {playerName ?? playerTag}
                     </p>
                     <p className="text-xs text-slate-400">
-                      {status === "eligible" ? `Elegível sem vaga · #${rank}` :
-                        summary.attacksUsed === 0 ? "Sem ataques válidos para recomendar" :
-                        !criteria.activity.passed ? "Amostra insuficiente · avaliar com cautela" : "Abaixo da régua · convocação excepcional"}
+                      {status === "eligible" ? t("eligibleRank", { rank: rank ?? "—" }) :
+                        summary.attacksUsed === 0 ? t("noValid") :
+                        !criteria.activity.passed ? t("insufficient") : t("below")}
                     </p>
                   </div>
-                  <Link href={href} className="text-sm font-semibold text-amber-400 hover:underline">
-                    Análise completa<span className="sr-only"> de {playerName ?? playerTag}</span>
+                  <Link href={href} aria-label={t("fullAnalysisOf", { name: playerName ?? playerTag })} className="text-sm font-semibold text-amber-400 hover:underline">
+                    {t("fullAnalysis")}
                   </Link>
                 </div>
                 <p className="mt-3 text-sm text-slate-300">
-                  Ataques {summary.attacksUsed}/{summary.attacksAvailable} · Utilização {percentage.format(summary.reliabilityRate)} · PT {percentage.format(summary.tripleRate)} · Estrelas {decimal.format(summary.averageStars)} · Destruição {percentage.format(summary.averageDestruction / 100)}
+                  {t("metrics", { used: summary.attacksUsed, available: summary.attacksAvailable, usage: percentage.format(summary.reliabilityRate), triple: percentage.format(summary.tripleRate), stars: decimal.format(summary.averageStars), destruction: percentage.format(summary.averageDestruction / 100) })}
                 </p>
                 {failedCriteria.length > 0 && (
                   <ul className="mt-2 space-y-1 text-xs text-slate-400">
@@ -732,7 +726,7 @@ function UnallocatedPlayers({
                       const { value, required } = criteria[key];
                       const format = (n: number) => key === "averageDestruction" ? percentage.format(n / 100) :
                         key === "reliability" || key === "tripleRate" ? percentage.format(n) : decimal.format(n);
-                      return <li key={key}>{eligibilityCriterionLabels[key]} · {format(value)} de {format(required)} exigidos</li>;
+                      return <li key={key}>{t("required", { criterion: t(eligibilityCriterionLabels[key]), value: format(value), required: format(required) })}</li>;
                     })}
                   </ul>
                 )}
@@ -756,6 +750,7 @@ function PlayerSlot({
   locale: string;
   clanSlug: "kod" | "kod-rec";
 }) {
+  const t = useTranslations("Home");
   const player = slot.player;
 
   if (!player) {
@@ -768,10 +763,10 @@ function PlayerSlot({
 
           <div className="min-w-0 flex-1">
             <p className="font-black text-slate-500">
-              {reserve ? "Reserva em aberto" : "Vaga competitiva aberta"}
+              {reserve ? t("openReserve") : t("openSlot")}
             </p>
             <p className="mt-2 text-xs leading-5 text-slate-600">
-              Nenhum jogador elegível disponível para esta posição.
+              {t("noEligible")}
             </p>
           </div>
         </div>
@@ -787,7 +782,7 @@ function PlayerSlot({
     <Link
       href={playerHref}
       className="block rounded-2xl border border-amber-400/25 bg-slate-950/80 p-4 transition hover:border-amber-400/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-      aria-label={`Ver análise completa de ${player.playerName ?? player.playerTag}`}
+      aria-label={t("fullAnalysisOf", { name: player.playerName ?? player.playerTag })}
     >
       <div className="flex items-start gap-4">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/5 text-sm font-black text-amber-400">
@@ -801,7 +796,7 @@ function PlayerSlot({
             </p>
 
             <span className="shrink-0 text-xs font-black text-amber-400">
-              Análise completa →
+              {t("fullAnalysis")} →
             </span>
           </div>
 
@@ -811,13 +806,13 @@ function PlayerSlot({
 
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
             <span className="font-black text-slate-300">
-              🎯 {(player.metrics.tripleRate * 100).toFixed(1)}%
+              🎯 {(player.metrics.tripleRate * 100).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
             </span>
             <span className="font-black text-slate-300">
-              ★ {player.metrics.averageStars.toFixed(2)}
+              ★ {player.metrics.averageStars.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </span>
             <span className="font-black text-slate-300">
-              💥 {player.metrics.averageDestruction.toFixed(1)}%
+              💥 {player.metrics.averageDestruction.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
             </span>
             <span className="font-black text-slate-300">
               ⚔ {player.metrics.attacksUsed}/{player.metrics.attacksAvailable}

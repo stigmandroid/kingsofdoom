@@ -27,6 +27,8 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -81,17 +83,17 @@ export default async function HistoricalWarPage({
             href={`/${locale}/war/${clanSlug}`}
             className="inline-flex min-h-11 items-center text-sm font-bold text-slate-400 transition hover:text-white"
           >
-            ← Voltar para Sala de Guerra
+            <UiText value="← Voltar para Sala de Guerra" />
           </Link>
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.25em] text-sky-400">
-                Histórico de guerra
+                <UiText value="Histórico de guerra" />
               </p>
 
               <h1 className="mt-2 text-2xl font-black text-white sm:text-4xl">
-                Guerra completa
+                <UiText value="Guerra completa" />
               </h1>
 
               <p
@@ -104,16 +106,16 @@ export default async function HistoricalWarPage({
 
             <div className="w-fit rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-3">
               <p className="text-[10px] font-black uppercase tracking-wider text-slate-600">
-                Resultado
+                <UiText value="Resultado" />
               </p>
 
-              <p className="mt-1 font-black text-white">{detail.statusLabel}</p>
+              <p className="mt-1 font-black text-white"><UiText value={detail.statusLabel} /></p>
             </div>
           </div>
 
           <p className="mt-4 text-xs text-slate-600">
-            Snapshot atualizado em{" "}
-            {formatSnapshotDate(detail.snapshotUpdatedAt)}.
+            <UiText value="Snapshot atualizado em" />{" "}
+            {formatSnapshotDate(detail.snapshotUpdatedAt, locale)}.
           </p>
         </div>
       </section>
@@ -123,14 +125,14 @@ export default async function HistoricalWarPage({
   );
 }
 
-function formatSnapshotDate(value: string): string {
+function formatSnapshotDate(value: string, locale: string): string {
   const date = new Date(value);
 
   if (Number.isNaN(date.getTime())) {
-    return "horário indisponível";
+    return localizeUi("horário indisponível", locale);
   }
 
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

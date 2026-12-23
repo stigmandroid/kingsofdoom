@@ -36,6 +36,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 
 import type { CwlRoundWar } from "./CwlRounds";
@@ -155,16 +156,15 @@ export function CwlSeasonProgress({
          */}
         <div>
           <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-            Visão geral da temporada
+            <UiText value="Visão geral da temporada" />
           </p>
 
           <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-            Desempenho por rodada
+            <UiText value="Desempenho por rodada" />
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Compare rapidamente quantas estrelas cada clã conquistou em cada
-            rodada da CWL.
+            <UiText value="Compare rapidamente quantas estrelas cada clã conquistou em cada rodada da CWL." />
           </p>
         </div>
 
@@ -187,7 +187,7 @@ export function CwlSeasonProgress({
               gridTemplateColumns: `minmax(240px, 1fr) repeat(${totalRounds}, 90px)`,
             }}
           >
-            <span>Clã</span>
+            <span><UiText value="Clã" /></span>
 
             {Array.from({ length: totalRounds }, (_, index) => (
               <span
@@ -232,7 +232,7 @@ export function CwlSeasonProgress({
                     </p>
 
                     <p className="mt-1 text-xs font-semibold text-slate-600">
-                      Pontuação por confronto
+                      <UiText value="Pontuação por confronto" />
                     </p>
                   </div>
                 </div>
@@ -294,7 +294,7 @@ export function CwlSeasonProgress({
                   </p>
 
                   <p className="mt-1 text-xs font-semibold text-slate-600">
-                    Desempenho por rodada
+                    <UiText value="Desempenho por rodada" />
                   </p>
                 </div>
               </div>
@@ -335,27 +335,27 @@ export function CwlSeasonProgress({
          */}
         <div className="mt-5 flex flex-wrap justify-center gap-2 text-[11px] font-semibold sm:justify-start sm:gap-x-4 sm:gap-y-2 sm:text-xs">
           <span className="rounded-full border border-emerald-400/20 bg-emerald-400/5 px-2.5 py-1 text-emerald-400">
-            Vitória
+            <UiText value="Vitória" />
           </span>
 
           <span className="rounded-full border border-red-400/20 bg-red-400/5 px-2.5 py-1 text-red-400">
-            Derrota
+            <UiText value="Derrota" />
           </span>
 
           <span className="rounded-full border border-slate-500/20 bg-slate-500/5 px-2.5 py-1 text-slate-200">
-            Empate
+            <UiText value="Empate" />
           </span>
 
           <span className="rounded-full border border-sky-400/20 bg-sky-400/5 px-2.5 py-1 text-sky-300">
-            Parcial
+            <UiText value="Parcial" />
           </span>
 
           <span className="rounded-full border border-amber-400/20 bg-amber-400/5 px-2.5 py-1 text-amber-400">
-            Preparação
+            <UiText value="Preparação" />
           </span>
 
           <span className="rounded-full border border-slate-700 bg-slate-900/50 px-2.5 py-1 text-slate-500">
-            — Ainda não disponível
+            <UiText value="— Ainda não disponível" />
           </span>
         </div>
       </div>
@@ -401,7 +401,7 @@ function SeasonRoundCell({ round }: SeasonRoundCellProps) {
     return (
       <div className="text-center" title={`vs ${round.opponent.name}`}>
         <span className="text-[10px] font-black uppercase tracking-wider text-amber-400">
-          Prep
+          <UiText value="Prep" />
         </span>
       </div>
     );
@@ -449,7 +449,7 @@ function SeasonRoundCell({ round }: SeasonRoundCellProps) {
        */}
       {round.state === "inWar" && (
         <p className="mt-1 text-[8px] font-black uppercase tracking-wider text-sky-500">
-          Parcial
+          <UiText value="Parcial" />
         </p>
       )}
     </div>
@@ -481,7 +481,7 @@ function MobileSeasonRoundCell({
         <p className="mt-1 font-black text-slate-700">—</p>
       ) : round.state === "preparation" ? (
         <p className="mt-1 text-[10px] font-black uppercase text-amber-400">
-          Prep
+          <UiText value="Prep" />
         </p>
       ) : (
         <>

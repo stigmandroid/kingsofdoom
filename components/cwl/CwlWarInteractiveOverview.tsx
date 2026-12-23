@@ -33,6 +33,7 @@
 
 "use client";
 
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -207,7 +208,7 @@ function CwlSelectableClanCard({
       <div className="mt-6 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-            Destruição
+            <UiText value="Destruição" />
           </p>
 
           <p className="mt-2 text-xl font-black text-white">
@@ -217,7 +218,7 @@ function CwlSelectableClanCard({
 
         <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-            Ataques
+            <UiText value="Ataques" />
           </p>
 
           <p className="mt-2 text-xl font-black text-white">{clan.attacks}</p>

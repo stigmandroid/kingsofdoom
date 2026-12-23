@@ -1,2782 +1,2744 @@
-# ==========================================================
+# KODA — Roadmap
 
-# Kings of Doom Command Center
+Roadmap oficial de desenvolvimento da KODA.
 
-# ----------------------------------------------------------
+O roadmap representa a direção planejada do produto.
 
-# Arquivo:
+Itens e prioridades podem mudar conforme testes, uso real e evolução da arquitetura.
 
-# ROADMAP.md
-
-#
-
-# Responsabilidade:
-
-# Documentar o planejamento oficial de evolução do
-
-# Kings of Doom Command Center.
-
-#
-
-# Objetivo:
-
-# Definir as entregas planejadas para cada versão do
-
-# projeto, servindo como referência para engenharia,
-
-# produto e documentação.
-
-#
-
-# Autor:
-
-# stigmandroid
-
-#
-
-# Última atualização:
-
-# 12/12/2026
-
-#
-
-# Versão:
-
-# v1.1.0
-
-#
-
-# Status:
-
-# 🚧 Em desenvolvimento
-
-# ==========================================================
-
-# Roadmap
-
-> **Grandes plataformas não são construídas de uma só vez. São construídas versão após versão.**
+A numeração das fases abaixo representa trilhas de produto e não precisa coincidir com a numeração das releases públicas da KODA.
 
 ---
 
-# Objetivo
+# Phase 1 — Foundation
 
-Este documento apresenta o planejamento oficial de evolução do Kings of Doom Command Center.
+## v0.1 — Core Infrastructure
 
-O roadmap representa a direção estratégica do projeto.
+**Status:** ✅ Implementado
 
-As funcionalidades descritas podem sofrer alterações conforme novas necessidades forem identificadas durante o desenvolvimento.
+- Node.js + TypeScript
 
----
+- WhatsApp integration
 
-# Legenda
+- SQLite
 
-| Status | Significado        |
+- grupos autorizados
 
-| ------ | ------------------ |
+- administração
 
-| ⬜     | Planejado          |
+- configuração de usuários
 
-| 🟨     | Em desenvolvimento |
+- idiomas
 
-| ✅     | Concluído          |
+- estrutura Clash API
 
-| 🚫     | Cancelado          |
+- estrutura de verificação web
 
----
+- private API
 
-# Situação Atual
+- persistência de sessão do WhatsApp
 
-**Versão atual**
-
-`v1.1.0`
-
-**Fase do projeto**
-
-`KODA — Competitive Command Center`
-
-**Objetivo atual**
-
-Consolidar a Home como centro de inteligência competitiva do ecossistema Kings of Doom, utilizando dados históricos de K.O.D. e K.O.D.rec para avaliar elegibilidade, classificar jogadores, sugerir formações competitivas e identificar objetivamente necessidades de recrutamento.
+- implantação inicial em VPS
 
 ---
 
-## Prioridades atuais
+# Phase 2 — Identity
 
-1. **Recrutamento pelo WhatsApp.** Adicionar um único botão **Quero entrar no clã** à navbar. O candidato envia nome no jogo, tag e Centro de Vila. A liderança avalia a vila e as vagas antes de indicar um clã.
-2. **CWL: elegibilidade, classificação geral e convocação excepcional.** Manter a régua atual, mostrar o desempenho de todos e indicar candidatos para completar vagas, com decisão final da liderança.
+## v0.2 — Player Identity
 
-O perfil individual já integra Guerras, CWL, Jogos do Clã e Raid Weekend. O histórico completo com filtros, paginação e comparações permanece planejado.
+**Status:** ✅ MVP implementado
+
+Objetivo:
+
+Criar uma identidade confiável entre o usuário do WhatsApp e suas contas do Clash of Clans.
+
+### Player Linking
+
+Implementado:
+
+- \`/linkplayer #TAG\`
+
+- \`/addjogador #TAG\`
+
+- validação através do Clash API Token
+
+- sessões temporárias
+
+- vínculo WhatsApp ↔ Player
+
+- estado \`verified\`
+
+- proteção contra vínculos duplicados
+
+### Player Profile
+
+Implementado:
+
+- \`/profile\`
+
+- \`/perfil\`
+
+- listar contas vinculadas
+
+- identificar conta principal
+
+- mostrar status de verificação
+
+- suportar múltiplas contas
+
+- consultar dados ao vivo do jogador
+
+- mostrar Town Hall
+
+- mostrar vitórias de ataque
+
+### Player Arsenal
+
+Implementado:
+
+- /account
+
+- /conta
+
+- consulta da conta principal vinculada ao usuário
+
+- geração de uma única imagem vertical com o Arsenal completo
+
+- Heróis
+
+- Equipamentos de Herói
+
+- Tropas
+
+- Feitiços
+
+- Máquinas de Cerco
+
+- Pets
+
+- níveis individuais
+
+- destaque visual de itens maximizados
+
+- diferenciação visual de raridade dos Equipamentos de Herói
+
+- renderer em HTML/CSS + Playwright
+
+- renderização em alta resolução
+
+- envio como imagem HD no WhatsApp com sendMediaAsHd: true
+
+- rodapé powered by kingsofdoom.com
+
+- status temporário durante a geração do card
+
+- remoção automática do status após envio bem-sucedido para reduzir poluição no grupo
+
+- fallback de confirmação curta caso a remoção do status falhe
+
+- porcentagem de progressão por seção com contraste visual reforçado
+
+- renderer com retry automático e fallback visual para assets problemáticos
+
+Validação técnica:
+
+- 119 assets catalogados
+
+- 119 arquivos encontrados
+
+- 0 arquivos faltando
+
+### Atualização de Equipamentos
+
+Implementado em 09/10/2026:
+
+- suporte ao novo Equipamento de Herói `Portal Pendant`;
+- nome visual PT-BR `Portal Portátil`;
+- equipamento do Príncipe Servo / Minion Prince;
+- asset incorporado ao catálogo local;
+- raridade épica preservada;
+- integração automática ao renderer existente do `/arsenal`;
+- validação em produção realizada pelo comando `/arsenal`.
+
+### Ranked League
+
+Implementado:
+
+- \`/rank\`
+
+- \`/rankeada\`
+
+- \`/ranked\`
+
+- \`/rankataques\`
+
+- \`/rankdefesas\`
+
+- \`/rankattacks\`
+
+- \`/rankdefenses\`
+
+- visão geral da temporada ranqueada;
+
+- histórico de ataques;
+
+- histórico de defesas;
+
+- pontos, estrelas e destruição;
+
+- cards em HTML/CSS + Playwright;
+
+- envio HD no WhatsApp;
+
+- seleção por conta principal, INDEX ou #TAG vinculada.
+
+Validação em produção:
+
+- visão geral da temporada;
+
+- seleção por INDEX;
+
+- estado sem dados da temporada;
+
+- cards HD da Ranqueada;
+
+- battlelog da Legend I;
+
+- regras de promoção e rebaixamento das ligas semanais.
+
+Pendente:
+
+- posição global da Legend I quando a Clash API não fornece rank no Player endpoint e a posição não pode ser determinada com segurança.
+
+### Account Management
+
+Implementado:
+
+- \`/unlinkplayer #TAG\`
+
+- \`/remjogador #TAG\`
+
+- promoção automática de um novo jogador principal quando necessário
+
+Futuro:
+
+- comando explícito para definir conta principal
+
+- regras adicionais de ownership
+
+- auditoria de vínculos
 
 ---
 
-# Roadmap
+# Phase 3 — Clan Identity
+
+## v0.3 — Clan Linking
+
+**Status:** ✅ MVP implementado
+
+Objetivo:
+
+Permitir que usuários e grupos trabalhem com clãs do Clash of Clans sem misturar identidade pessoal e tracking operacional.
+
+Implementado:
+
+- \`/linkclan #TAG\`
+
+- \`/addcla #TAG\`
+
+- \`/unlinkclan #TAG\`
+
+- \`/remcla #TAG\`
+
+- clãs vinculados ao perfil
+
+- informações básicas do clã
+
+- nível do clã
+
+- vitórias de guerra
+
+Arquitetura:
+
+\`WhatsApp User\`
+
+↓
+
+\`user_clans\`
+
+↓
+
+\`Clash Clan\`
+
+Tracking operacional utiliza estrutura separada:
+
+\`WhatsApp Group\`
+
+↓
+
+\`group_tracked_clans\`
+
+↓
+
+\`Clash Clan\`
+
+### Clan Profile
+
+Implementado:
+
+- \`/clan\`;
+
+- seleção por clã vinculado padrão, INDEX ou #TAG;
+
+- card inicial V1 em HTML/CSS + Playwright;
+
+- envio em HD;
+
+- brasão, nível, membros e liga;
+
+- troféus e Base do Construtor;
+
+- liderança;
+
+- estatísticas de guerra;
+
+- distribuição dos Centros de Vila;
+
+- descrição do clã;
+
+- assets locais TH1–TH18;
+
+- suporte aprimorado a emojis na descrição.
+
+Validação em produção:
+
+- \`/clan\`;
+
+- seleção por INDEX;
+
+- renderer HD;
+
+- distribuição de Town Halls;
+
+- descrição e emojis.
+
+Evolução planejada do card V1:
+
+- assets de categoria/label do clã;
+
+- assets da liga/nível de CWL;
+
+- ampliação dos assets oficiais utilizados no card.
+
+### Clan Administration
+
+Implementado:
+
+- \`/membros\`;
+
+- \`/members\`;
+
+- seleção por clã vinculado padrão, INDEX ou #TAG;
+
+- o clã solicitado precisa permanecer vinculado ao perfil do usuário;
+
+- autorização administrativa baseada no cargo do solicitante no grupo do WhatsApp;
+
+- acesso permitido a administradores e superadministradores do grupo;
+
+- cargo de Líder/Colíder dentro do Clash não é mais requisito de autorização;
+
+- listagem de todos os membros atuais do clã;
+
+- identificação de contas vinculadas;
+
+- identificação de jogadores ainda sem vínculo;
+
+- suporte a vínculos pendentes;
+
+- exibição do telefone completo quando disponível;
+
+- menções reais e clicáveis no WhatsApp;
+
+- múltiplas contas Clash do mesmo telefone em linhas independentes;
+
+- resumo administrativo no cabeçalho;
+
+- até 50 membros em uma única mensagem;
+
+- seção própria em \`/ajudaclash\` / \`/helpclash\`;
+
+- associação administrativa de jogadores pelo \`/config\`;
+
+- associação em lote no formato \`#TAG telefone\`;
+
+- validação da TAG pela Clash API antes de persistir;
+
+- validação do telefone contra participantes do grupo;
+
+- persistência de TAG, nome da conta e telefone;
+
+- distinção entre vínculo administrativo e propriedade verificada;
+
+- reconciliação defensiva de vínculos administrativos ao abrir o \`/config\`.
+
+- remoção manual de vínculo administrativo pelo \`/config\`;
+
+- remoção refletida imediatamente no diretório \`/membros\` / \`/members\`.
+
+Validação já concluída para o diretório:
+
+- listagem completa;
+
+- contatos vinculados;
+
+- jogadores sem vínculo;
+
+- menções clicáveis;
+
+- 50 membros em uma única mensagem.
+
+- remoção de vínculo administrativo validada em produção pelo \`/config\`;
+
+- remoção confirmada em produção pelo \`/membros\` / \`/members\`.
+
+Validação pendente após a mudança de autorização:
+
+- administrador/superadministrador do grupo consegue utilizar \`/membros\`;
+
+- usuário não administrador é bloqueado;
+
+- INDEX e #TAG continuam respeitando apenas os clãs vinculados ao perfil;
+
+- comportamento equivalente em grupo configurado para English.
+
+Futuro:
+
+- clã principal do usuário
+
+- configuração administrativa avançada por grupo
+
+- filtros administrativos do diretório de membros
+
+- ações de acompanhamento de vinculação
 
 ---
 
-# ✅ v0.5.0 — War Center
+# Phase 4 — Tracking Engine
 
-## Objetivo
+## v0.4 — Tracking
 
-Criar a primeira Sala de Guerra conectada aos dados reais da Clash API.
+**Status:** ✅ MVP implementado
 
-### Entregas
+Objetivo:
 
-✅ Página dedicada da Sala de Guerra
+Criar o motor central de acompanhamento contínuo da Clash API.
 
-✅ Placar em tempo real
+Implementado:
 
-✅ Estrelas, destruição e ataques realizados
+- coleta periódica
 
-✅ Contagem regressiva
+- Event Monitor
 
-✅ Tratamento de guerra privada ou indisponível
+- polling configurável
 
-✅ Componente de guerra reutilizável
+- proteção contra ciclos sobrepostos
 
----
+- tratamento isolado de falhas
 
-````md# ✅ v0.6.0 — War Intelligence Foundation
+- tracking de clãs por grupo
 
-## Objetivo
+- persistência do tracking
 
-Transformar a Sala de Guerra em uma ferramenta prática de acompanhamento e consulta.
+- habilitar/desabilitar acompanhamento
 
-### Entregas concluídas
+- sistema genérico de eventos
 
-✅ Sala de Guerra dinâmica por clã
+- prevenção de notificações duplicadas
 
-✅ Mapa comparativo K.O.D. × adversário
+- lifecycle básico de eventos \`found\` / \`started\` / \`ended\`
 
-✅ Participantes organizados pela posição do mapa
+- serviço genérico de menções
 
-✅ Bases destruídas, danificadas e intactas
+- correção do parser de datas do lifecycle utilizando Date.UTC(...)
 
-✅ Ataques pendentes por jogador
+- preservação da janela de segurança de 20 minutos para eventos started / ended
 
-✅ Navegação contextual entre K.O.D. e K.O.D.rec
+Comandos implementados:
 
-✅ Dashboard unificado
+- \`/track #TAG\`
 
-✅ Diagnóstico aprimorado da Clash API
+- \`/seguir #TAG\`
 
-✅ Fundação tipada para ataques, participantes e resultados defensivos
+- \`/untrack #TAG\`
 
----
+- \`/parar #TAG\`
 
-# ✅ v0.7.0 — War Intelligence
+- \`/tracked\`
 
-## Objetivo
+- \`/seguidos\`
 
-Organizar os eventos da guerra para responder rapidamente às principais dúvidas dos jogadores.
+Infraestrutura:
 
-### Entregas concluídas
+- \`group_tracked_clans\`
 
-✅ Indicadores ofensivos individuais
+- \`event_notifications\`
 
-✅ Quantidade de ataques utilizados e restantes
+- \`event_lifecycle_notifications\`
 
-✅ Total de estrelas conquistadas
+- \`war_details_notifications\`
 
-✅ Destruição acumulada por jogador
+- estruturas persistentes de archive para Guerra e CWL
 
-✅ Quantidade de ataques recebidos por base
+- \`event-notification.service.ts\`
 
-✅ Melhor ataque recebido
+- \`war-archive-collector.service.ts\`
 
-✅ Histórico expansível de ataques realizados
+- \`war-archive-finalization.service.ts\`
 
-✅ Histórico expansível de ataques recebidos
+- \`regular-war-reconciliation.service.ts\`
 
-✅ Identificação do atacante e do alvo
+- \`cwl-archive-collector.service.ts\`
 
-✅ Nome e posição dos participantes envolvidos
+- \`cwl-archive-finalization.service.ts\`
 
-✅ Estrelas e destruição de cada ataque
+- \`player-mention.service.ts\`
 
-✅ Duração formatada em minutos e segundos
+Futuro:
 
-✅ Resumo compacto do melhor ataque recebido
+- snapshots genéricos
 
-✅ Posições padronizadas com dois dígitos
+- histórico persistente de mudanças
 
-✅ Cores defensivas adaptadas à perspectiva do clã selecionado
+- alteração de troféus
 
-✅ Nome real dos clãs no layout mobile
+- alteração de Town Hall
 
-✅ Layout responsivo otimizado para dispositivos móveis
+- doações
 
-✅ Botão "Detalhes" otimizado para mobile
+- mudanças no clã
 
-✅ Footer global
-
-✅ Navegação direta entre Release Notes e Roadmap
-
-✅ Hero atualizado com o logotipo oficial do K.O.D.
-
-✅ Hero redesenhado com identidade visual própria
-
-✅ Animação, iluminação e destaque visual no logotipo
-
-### Evoluções futuras da Sala de Guerra
-
-⬜ Pesquisa por jogador
-
-⬜ Pesquisa por posição do mapa
-
-⬜ Filtros por resultado
-
-⬜ Timeline cronológica completa
-
-⬜ Melhor e pior desempenho ofensivo
-
-⬜ Melhor desempenho defensivo
-
-⬜ Relatório individual da guerra
-
-⬜ Resumo final da guerra
-
-⬜ Histórico de guerras anteriores
+- \`/trackstatus\`
 
 ---
 
-# 🟨 v0.8.0 — CWL Intelligence Foundation
+# Phase 5 — War Intelligence
 
-## Objetivo
+## v0.5 — Clan Wars
 
-Construir o primeiro Command Center dedicado à Liga de Guerras de Clãs, permitindo acompanhar temporadas, escalações, rodadas, confrontos e, futuramente, a classificação completa da liga.
+**Status:** 🟡 MVP avançado de monitoramento implementado
 
-### Entregas concluídas
+Objetivo:
 
-✅ Página completa da Clash War League
+Transformar dados de guerra em informação útil dentro do WhatsApp.
 
-✅ Suporte multi-clã na CWL (K.O.D. e K.O.D.rec)
+Implementado:
 
-✅ Detecção automática de temporada ativa
+- guerra atual
 
-✅ Estado profissional para períodos sem CWL
+- participantes
 
-✅ Visão geral da temporada
+- ataques realizados
 
-✅ Lista de clãs participantes
+- ataques restantes
 
-✅ Distribuição dos Centros de Vila por clã
+- estrelas
 
-✅ Calendário completo das 7 rodadas
+- participação
 
-✅ Consulta automática de todas as guerras disponíveis
+- tempo restante
 
-✅ Identificação do confronto do clã selecionado
+- identificação de jogadores pendentes
 
-✅ Placar em tempo real das guerras
+- menções reais de WhatsApp para jogadores vinculados
 
-✅ Indicador visual do clã que está na frente
+- alertas automáticos
 
-✅ Indicador de confrontos aguardando primeiros ataques
+- deduplicação por guerra e janela
 
-✅ Destaque visual para o clã selecionado nos confrontos
+- base de lifecycle \`started\` / \`ended\`
 
-✅ Seleção de clã compatível com todas as páginas da CWL
+- resultado final
 
-✅ Integração com o grupo atual da Clash War League
+- proteção contra notificações retroativas após deploy/restart
 
-✅ Consulta individual das guerras através de warTags
+- \`/guerra\` / \`/war\` para consulta sob demanda da guerra atual
 
-✅ Estrutura dedicada da CWL reutilizando a arquitetura da Sala de Guerra
+- seleção do clã por padrão, \`INDEX\` ou \`#TAG\` vinculada
 
-✅ Estado atual da liga
+- \`/detalhesguerra\` / \`/wardetails\` para visão detalhada da guerra
 
-✅ Quantidade de clãs participantes
+- participantes dos dois clãs na visão detalhada
 
-✅ Quantidade de rodadas
+- ataques realizados por jogador
 
-✅ Quantidade de guerras disponíveis
+- melhores defesas por jogador
 
-✅ Cards dos clãs participantes
+- persistência de snapshots de guerras normais
 
-✅ Destaque automático do clã selecionado
+- persistência de clãs, membros e ataques associados à guerra
 
-✅ Distribuição dos Centros de Vila por clã
+- reconciliação de guerras anteriores entre ciclos do Event Monitor
 
-✅ Quantidade de jogadores inscritos
+- finalização histórica quando a Clash API entrega explicitamente \`warEnded\`
 
-✅ Calendário das sete rodadas
+- estado intermediário de finalização para guerras cujo encerramento não pôde ser observado diretamente
 
-✅ Identificação da rodada disponível
+- opção configurável para envio automático dos detalhes completos ao término da guerra
 
-✅ Consulta automática dos confrontos da rodada
+- deduplicação independente dos detalhes automáticos por grupo, clã e guerra
 
-✅ Cards dos confrontos
+- opção configurável para suspender @menções quando o clã já atingiu uma guerra perfeita
 
-✅ Identificação visual do confronto do clã selecionado
+- preservação dos nomes, TAGs e ataques restantes quando as @menções de guerra perfeita são suspensas
 
-✅ Estado visual para períodos sem CWL ativa
+Alertas:
 
-✅ Navegação independente da CWL para K.O.D. e K.O.D.rec
+- início do evento
 
-### Próximas entregas
+- 12h
 
-⬜ Classificação geral da liga em tempo real
+- 6h
 
-⬜ Histórico completo de temporadas anteriores
+- 3h
 
-⬜ Histórico permanente das rodadas
+- 1h
 
-⬜ Exportação da distribuição dos Centros de Vila (PNG/JPG)
+- encerramento com resultado
 
-⬜ Compartilhamento das escalações
+Validação:
 
-⬜ Comparação automática entre escalações
+- alertas de 12h / 6h / 3h / 1h validados em produção
 
-⬜ Estatísticas ofensivas da CWL
+- menções reais validadas em produção
 
-⬜ Estatísticas defensivas da CWL
+- identificado e corrigido erro no parser de datas que podia impedir o envio de started / ended
 
-⬜ Ranking de jogadores da temporada
+- lifecycle de Guerra normal com \`found\`, \`started\` e \`ended\` validado em produção
 
-⬜ Linha do tempo dos confrontos
+Ainda planejado:
 
-✅ Página individual de cada guerra da CWL
+- consulta do histórico persistente de guerras
 
-⬜ Medalhas e desempenho histórico dos clãs
+- desempenho individual histórico
 
-⬜ Atualização automática dos confrontos ao trocar de rodada
+- \`/warstats\`
 
-⬜ Placar em tempo real da rodada atual
+- estatísticas agregadas por jogador
 
-⬜ Classificação geral da temporada
-
-⬜ Vitórias, derrotas e empates
-
-⬜ Total de estrelas conquistadas
-
-⬜ Destruição acumulada
-
-⬜ Destaque da posição do clã selecionado
-
-⬜ Navegação para a Sala de Guerra da CWL
-
-✅ Histórico das temporadas anteriores
-
-✅ Persistência das temporadas encerradas
-
-⬜ Estatísticas históricas da CWL
-
-⬜ Exportação de imagens das escalações
-
-⬜ Exportação da classificação
-
-⬜ Motor de exportação reutilizável para todo o portal
+- estatísticas agregadas por clã
 
 ---
 
-# 🟨 v0.8.1 — CWL War Room
+# Phase 6 — CWL Intelligence
 
-## Objetivo
+## v0.6 — Clan War League
 
-Transformar a Clash War League em uma verdadeira Sala de Guerra, permitindo acompanhar cada confronto individualmente, consultar os ataques realizados e preparar a arquitetura para a inteligência completa da temporada.
+**Status:** ✅ MVP operacional implementado
 
-### Entregas concluídas
+Objetivo:
 
-✅ Sala de Guerra exclusiva para cada confronto da CWL
+Acompanhar automaticamente a Clan War League e oferecer consulta manual da temporada, das rodadas, das escalações e do estado atual diretamente no WhatsApp.
 
-✅ Navegação direta para a Sala de Guerra através dos confrontos
+Implementado:
 
-✅ Resumo completo da guerra
+- consulta do grupo atual da CWL
 
-✅ Placar em tempo real
+- temporada atual
 
-✅ Estrelas
+- clãs participantes
 
-✅ Destruição
+- rodadas
 
-✅ Quantidade de ataques realizados
+- \`warTags\`
 
-✅ Estado atual da guerra
+- descoberta da guerra ativa do clã acompanhado
 
-✅ Alternância entre os dois clãs do confronto
+- consulta individual da guerra da CWL
 
-✅ Acompanhamento ofensivo
+- identificação da rodada
 
-✅ Identificação de jogadores que já atacaram
+- orientação correta do lado do clã
 
-✅ Identificação de jogadores pendentes
+- ataques faltantes
 
-✅ Quantidade de ataques realizados
+- menções reais de WhatsApp
 
-✅ Quantidade de ataques pendentes
+- alertas automáticos
 
-✅ Informações completas do atacante
+- deduplicação por \`warTag\`
 
-✅ Nome do jogador
+- suporte a English e Português do Brasil
 
-✅ Centro de Vila
+- separação entre guerra ativa, última guerra encerrada e próxima guerra em preparação
 
-✅ Posição no mapa
+- prioridade para \`inWar\`
 
-✅ Estrelas conquistadas
+- base de lifecycle para início e encerramento da rodada
 
-✅ Porcentagem de destruição
+- proteção contra temporada histórica de CWL retornada fora da janela atual
 
-✅ Informações completas do alvo atacado
+- validação defensiva da temporada antes de emitir CWL encontrada
 
-✅ Nome do defensor
+- persistência de snapshots da CWL
 
-✅ Centro de Vila do defensor
+- base de archive persistente para guerras, clãs, membros e ataques da CWL
 
-✅ Posição da base atacada
+- serviço de finalização dos snapshots persistidos
 
-✅ Estrutura preparada para qualquer confronto da temporada
+### Consulta manual
 
-✅ Componentes reutilizáveis para futuras expansões da Sala de Guerra
+Implementado:
+
+- \`/cwl\`
+
+- \`/liga\`
+
+- consulta do estado atual da temporada
+
+- identificação da rodada atual
+
+- clã acompanhado e adversário
+
+- estrelas
+
+- destruição
+
+- ataques realizados
+
+- tempo restante
+
+- liga de guerra atual
+
+- lista de ataques do clã
+
+- suporte aos modificadores especiais das ligas Titan e Lendária
+
+### Rodadas da CWL
+
+Implementado:
+
+- \`/cwlround\`
+
+- \`/rodadaliga\`
+
+- seleção da rodada
+
+- card HD em HTML/CSS + Playwright
+
+- brasões dos dois clãs
+
+- estado da guerra
+
+- tempo restante
+
+- placar de estrelas
+
+- destruição
+
+- ataques realizados
+
+- distribuição dos Centros de Vila das duas escalações
+
+- assets locais de Town Hall
+
+- tradução PT-BR / English
+
+- identidade visual alinhada ao \`/rank\`
+
+- apresentação dos modificadores especiais quando aplicáveis
+
+### Escalação automática
+
+Implementado:
+
+- envio automático da escalação quando a rodada entra em \`started\`;
+
+- jogadores ordenados por \`mapPosition\`;
+
+- integração com \`player-mention.service.ts\`;
+
+- @menções reais para jogadores vinculados;
+
+- deduplicação pelo lifecycle existente;
+
+- configuração independente no \`/config\` para ativar ou desativar a escalação e as @menções sem desligar o aviso de início da rodada.
+
+Alertas:
+
+- início da rodada
+
+- 12h
+
+- 6h
+
+- 3h
+
+- 1h
+
+- encerramento da rodada com resultado
+
+Validação em produção:
+
+- descoberta da rodada ativa corrigida e validada;
+
+- correção do caso em que \`preparation\` escondia a rodada atual em \`inWar\`;
+
+- alerta de 12h validado com a \`warTag\` correta;
+
+- \`/liga\` validado;
+
+- \`/rodadaliga\` validado;
+
+- card HD da rodada validado;
+
+- modificadores de Lendária validados;
+
+- escalação automática validada em rodada real;
+
+- @menções da escalação validadas em rodada real;
+
+- opção de desativar escalação e @menções validada pelo \`/config\`.
+
+### Grupo da CWL
+
+Implementado:
+
+- `/grupoliga`;
+- `/cwlgroup`;
+- todos os clãs da chave atual;
+- brasões reais;
+- roster completo inscrito na CWL;
+- distribuição de Centros de Vila por clã;
+- seleção por clã padrão, `INDEX` ou `#TAG`;
+- card HD validado em produção.
+
+### Detalhes da rodada
+
+Implementado:
+
+- `/detalhesliga`;
+- `/cwldetails`;
+- rodada atual automática quando `#RODADA` não é informada;
+- consulta de rodada específica com `#RODADA`;
+- seleção por clã padrão, `INDEX` ou `#TAG`;
+- ataques e defesas individuais;
+- placar, destruição e ataques utilizados;
+- card HD com placar centralizado;
+- rodadas atuais e históricas validadas em produção.
+
+### Classificação da CWL
+
+Implementado:
+
+- `/rankingliga`;
+- `/cwlranking`;
+- classificação atual do grupo;
+- estrelas, destruição e guerras disputadas;
+- zonas de promoção e rebaixamento;
+- card HD;
+- validação em produção durante temporada ativa.
+
+### Automações de encerramento
+
+Implementado:
+
+- configuração para detalhes automáticos após resultado final de cada rodada;
+- configuração para ranking final automático ao concluir a última rodada;
+- deduplicação independente para o ranking final;
+- controles no `/config`.
+
+Validação pendente:
+
+- disparo dos detalhes automáticos em uma transição natural futura;
+- disparo do ranking final ao término real da temporada.
+
+### Visão geral completa da rodada
+
+Implementado em 09/10/2026 para `/rodadaliga` / `/cwlround`:
+
+- exibição de **todos os confrontos da rodada da chave atual da CWL**;
+- seleção por clã padrão, `INDEX` ou `#TAG` preservada para identificar a chave/temporada;
+- sem `#RODADA`, utilização automática da rodada atual;
+- com `#RODADA`, consulta de rodada específica;
+- clãs, brasões, estrelas, destruição, ataques utilizados e estado da guerra em cada confronto;
+- destaque visual do confronto do clã selecionado;
+- asset da liga atual no cabeçalho;
+- identidade visual alinhada ao tema compartilhado dos cards da KODA;
+- remoção da responsabilidade de escalações e distribuição de Centros de Vila do `/rodadaliga`.
+
+Validação em produção concluída:
+
+- rodada atual;
+- rodada específica com `#RODADA`;
+- seleção de outro clã;
+- rodada em batalha;
+- rodada encerrada;
+- quatro confrontos da chave;
+- destaque do confronto selecionado.
+
+Objetivo de produto consolidado:
+
+```text
+/grupoliga
+→ composição da chave
+
+/rodadaliga
+→ visão geral de todos os confrontos da rodada
+
+/detalhesliga
+→ detalhes jogador a jogador de uma guerra
+
+/rankingliga
+→ classificação da chave
+```
+
+### @menções inteligentes da escalação
+
+Implementado em 09/10/2026:
+
+- rodada 1: mencionar todos os jogadores escalados e vinculados;
+- rodada 2 em diante: mencionar somente jogadores da escalação atual que **não participaram da rodada anterior**;
+- comparação obrigatoriamente por TAG do jogador;
+- a mensagem de escalação continua listando todos os titulares atuais;
+- somente a lista efetiva de @menções é filtrada;
+- se a rodada anterior não puder ser consultada ou validada com segurança, a KODA menciona **todos os jogadores elegíveis da escalação atual**;
+- preservada a configuração `cwlRoundLineupMentionsEnabled`.
+
+Validação pendente:
+
+- confirmar a nova filtragem de @menções em uma transição natural para a próxima rodada da CWL.
+
+### Correção de /detalhesliga
+
+Validado em produção em 09/10/2026:
+
+- numeração visual dos jogadores normalizada de `1` a `15` em guerra 15 x 15;
+- posições internas de ataque e defesa continuam usando os dados originais da Clash API.
+
+Ainda planejado:
+
+- \`/cwlstats\`
+
+- desempenho individual consolidado
+
+- consulta e inteligência sobre o histórico persistido
+
+- validação dos modificadores em um clã Titan real
+
+- refinamentos futuros da posição global da Legend I no módulo Ranqueado
+
+# Phase 7 — Raid Weekend
+
+## v0.7 — Clan Capital
+
+**Status:** ✅ Core operacional implementado em 21/10/2026
+
+Objetivo:
+
+Transformar a Raid Weekend em um evento acompanhado continuamente pela KODA, com consulta sob demanda, histórico persistente, alertas automáticos e rastreamento de contribuição de Capital Gold.
+
+Implementado:
+
+- consulta da Raid Weekend atual e recente;
+- `/raid` / `/raide`;
+- seleção por clã vinculado padrão, `INDEX` ou `#TAG`;
+- consulta histórica por índice e data;
+- suporte PT-BR / English;
+- ataques usados;
+- ataques possíveis;
+- ataques restantes;
+- Capital Gold saqueado;
+- distritos destruídos;
+- participantes ordenados por Capital Gold;
+- membros atuais ainda sem ataque exibidos como `0/5`;
+- preservação histórica de participantes que deixam o clã durante o evento;
+- reconciliação com a composição atual do clã;
+- snapshot persistente por evento e jogador;
+- archive de Raid Weekend em SQLite;
+- integração com o Event Monitor existente, sem worker paralelo;
+- coleta por clã único em cada ciclo do monitor;
+- polling operacional de aproximadamente 5 minutos;
+- janela de segurança de 20 minutos para lifecycle de início e encerramento;
+- captura do estado final após mudança da API para `ended`.
+
+Persistência:
+
+- `raid_weekends`;
+- `raid_weekend_members`;
+- `raid_capital_contributions`;
+- identidade do evento por clã + `start_time`;
+- preservação de membros atuais e participantes históricos;
+- deduplicação persistente de notificações por grupo, clã, evento e estágio.
+
+Contribuição de Capital Gold:
+
+- `/capitalraide`;
+- `/raidcapital`;
+- `clanCapitalContributions` tratado como contador cumulativo;
+- primeiro valor observado no evento utilizado como baseline;
+- maior valor observado preservado;
+- contribuição do evento calculada por `max_observed_total - baseline_total`;
+- regressões do valor cumulativo não reduzem o maior valor conhecido;
+- contribuições individuais coletadas somente enquanto a Raid está `ongoing`;
+- dados anteriores ao primeiro snapshot da KODA não são inventados retroativamente.
+
+Alertas automáticos:
+
+- início da Raid Weekend;
+- sexta-feira às 18h;
+- sábado às 18h;
+- domingo às 12h;
+- domingo às 18h;
+- segunda-feira às 00h;
+- resumo final;
+- modo agressivo opcional com lembretes a cada 1 hora;
+- @menções reais para jogadores vinculados que ainda possuem ataques disponíveis;
+- lembrete oficial tem prioridade sobre o modo agressivo na mesma hora;
+- estágios desabilitados no `/config` não consomem deduplicação.
+
+`/config`:
+
+- controle independente para início da Raid Weekend;
+- controle independente para sexta-feira às 18h;
+- controle independente para sábado às 18h;
+- controle independente para domingo às 12h;
+- controle independente para domingo às 18h;
+- controle independente para segunda-feira às 00h;
+- controle independente para resumo final;
+- controle independente para lembretes agressivos;
+- lembretes agressivos desabilitados por padrão.
+
+Validação concluída em 21/10/2026:
+
+- `/raide` com evento recente;
+- formato compacto de participantes;
+- jogadores atuais sem participação exibidos em sequência própria;
+- seleção de outro clã;
+- consulta histórica por data;
+- consulta histórica por índice;
+- comportamento defensivo de `/capitalraide` quando não existe snapshot histórico de contribuição;
+- seção completa de Raid Weekend no `/config`;
+- compilação com `npx tsc --noEmit`;
+- deploy em produção;
+- inicialização do Event Monitor após deploy.
+
+Limitação histórica conhecida:
+
+- Raids anteriores à implantação do collector não possuem participação e contribuição reconstruíveis quando esses dados já não estão presentes na Clash API;
+- a KODA preserva daqui em diante os snapshots que observar durante os eventos.
+
+Validação pendente em evento real futuro:
+
+- alerta automático de início;
+- sexta-feira às 18h;
+- sábado às 18h;
+- domingo às 12h;
+- domingo às 18h;
+- segunda-feira às 00h;
+- modo agressivo;
+- @menções automáticas de ataques pendentes;
+- resumo final após transição natural para `ended`;
+- baseline e deltas reais de Capital Gold durante um evento completo.
 
 ---
 
-## Próximas entregas
+# Phase 8 — Clan Games
 
-⬜ Histórico completo das sete rodadas da temporada
+## v0.8 — Clan Games
 
-⬜ Sala de Guerra para qualquer confronto da CWL
+**Status:** 🟡 Implementado e validado localmente em 13/12/2026; release pública v0.20.0 preparada, deploy e homologação real pendentes.
 
-⬜ Linha do tempo dos ataques
+Objetivo:
 
-⬜ Melhor ataque da guerra
+Acompanhar participação e progresso dos jogadores nos Jogos do Clã.
 
-⬜ Estatísticas ofensivas por jogador
+Implementado:
 
-⬜ Estatísticas defensivas por jogador
+- `/jogosdocla` / `/clangames`: consulta integral em texto durante o evento e ranking HD de edição finalizada;
+- seleção de clã vinculado padrão, `INDEX` ou `#TAG`; histórico por `#MM-AAAA` / `#MM-YYYY`;
+- calendário mensal automático, dia 22 às 05h até dia 28 às 05h (Brasília); baseline dia 22 às 04h, 04h30 e 04h50;
+- worker independente, roster a cada 60 segundos e coleta geral de pontuação a cada 15 minutos como cadências-alvo;
+- reconciliação a cada 10 minutos, histórico SQLite e preservação de contribuições atribuídas a jogadores que saíram;
+- deltas de `Games Champion`, deduplicação e tratamento conservador de cobertura parcial, pontuação desconhecida e atribuição ambígua;
+- fila exclusiva da API com concorrência configurável, prioridade de roster, backoff e métricas;
+- `/config` / `/settings`: meta individual, notificações independentes, menções, resumo e ranking final; modo agressivo na última posição;
+- avisos de início, dias 22–26 às 18h, dia 27 às 12h e 18h, dia 28 às 00h; agressivos opcionais a cada hora durante o evento ativo enquanto habilitados, com prioridade do aviso normal na mesma hora;
+- automações de mensagem desativadas por padrão; meta zero desativa cobranças;
+- renderer HD compartilhado, brasão quando disponível, pontuação sem teto da meta, menus e aliases PT-BR/EN.
 
-⬜ Eficiência ofensiva
+Direção técnica consolidada:
 
-⬜ Comparativo entre os dois clãs
+- Acompanhamento dos clãs seguidos pelos grupos aprovados, deduplicado por TAG; sem dependência de runtime ou SQLite compartilhado com o site.
+- Worker independente do Event Monitor, reutilizando o serviço de menções e a infraestrutura central de renderização.
+- A conquista cumulativa não é pontuação oficial da edição; histórico anterior à coleta não é reconstruído artificialmente.
 
-⬜ MVP da guerra
+Validação local concluída:
 
-⬜ Classificação geral da liga em tempo real
+- TypeScript, Git, sete testes de regressão e renderização PT-BR/EN com 50 jogadores fictícios.
 
-⬜ Vitórias, derrotas e empates
+Pendente:
 
-⬜ Total de estrelas conquistadas
-
-⬜ Destruição acumulada
-
-⬜ Destaque automático da posição do clã selecionado
-
-⬜ Histórico permanente de temporadas
-
-✅ Persistência das temporadas encerradas
-
-⬜ Estatísticas históricas da CWL
-
-⬜ Ranking histórico de jogadores
-
-⬜ Exportação da distribuição dos Centros de Vila (PNG)
-
-⬜ Exportação da distribuição dos Centros de Vila (JPG)
-
-⬜ Exportação da classificação da temporada
-
-⬜ Compartilhamento de imagens
-
-⬜ Motor de exportação reutilizável para todo o portal
+- deploy controlado e validação dos comandos, painel, persistência e transporte HD na VPS;
+- homologação durante evento real, inclusive baseline, visitantes, capacidade da API, cadência, alertas, menções e encerramento;
+- especificação e critérios de aceite em `SPRINT-BRIEF.md`.
 
 ---
 
-# ✅ v0.8.2 — CWL Intelligence
+# Phase 9 — Smart Notifications
 
-## Objetivo
+## v0.9 — Notifications
 
-Transformar a CWL em um painel inteligente de tomada de decisão, permitindo acompanhar o andamento da temporada, navegar entre rodadas e prever matematicamente o resultado de cada confronto.
+**Status:** 🟡 Base avançada implementada
 
-### Entregas
+Princípio:
 
-✅ Seleção dinâmica de rodadas
+Tracking observa.
 
-✅ Seleção instantânea sem recarregar a página
+Notifications decide quando comunicar.
 
-✅ Navegação totalmente client-side
+Base já implementada:
 
-✅ Atualização dinâmica dos confrontos
+- serviço genérico de notificações
 
-✅ Consulta automática das guerras de cada rodada
+- deduplicação
 
-✅ Navegação entre rodadas sem recarregar a página
+- deduplicação de lifecycle
 
-✅ Destaque visual do confronto do clã selecionado
+- estrutura \`event_lifecycle_notifications\`
 
-✅ Identificação automática do adversário
+- idioma operacional do grupo
 
-✅ Nome do adversário exibido diretamente nos cards das rodadas
+- serviço genérico de menções \`player-mention.service.ts\`
 
-✅ Indicadores visuais para preparação, guerra em andamento e encerrada
+- menções reais por telefone + LID
 
-✅ Cálculo matemático do cenário da guerra
+- alertas por janela de tempo
 
-✅ Algoritmo de projeção matemática da rodada
+- suporte inicial a \`war\`
 
-✅ Detecção automática de:
+- suporte inicial a \`cwl\`
 
-• Vitória confirmada
+- lifecycle \`started\` / \`ended\`
 
-• Derrota confirmada
+- resultado final de Guerra/CWL
 
-• Clã atualmente na frente
+- proteção contra notificações retroativas
 
-• Possibilidade matemática de vitória
+- correção do parser de datas do lifecycle para o formato YYYYMMDDTHHMMSS.000Z
 
-• Possibilidade matemática de empate
+- sistema de notificações de release por grupo aprovado
 
-• Quantidade mínima de estrelas necessárias para evitar a derrota
+- deduplicação de release por group_id + version
 
-• Quantidade máxima de estrelas ainda alcançáveis
+- idioma da notificação de release conforme configuração do grupo
 
-✅ Melhorias de interface para desktop e mobile
+- envio automático da release atual após o WhatsApp entrar em ready
 
-✅ Primeira funcionalidade de inteligência estratégica do Kings of Doom Command Center
+- consulta manual de novidades através de /novidades / /whatsnew
+
+- modo administrativo de manutenção para grupos aprovados
+
+- deduplicação de avisos de manutenção por ciclo e grupo
+
+- reconciliação de manutenção ativa após restart
+
+- comandos privados \`/maintenance on\`, \`/maintenance status\` e \`/maintenance off\`
+
+- \`/config\` para administração das preferências operacionais do grupo
+
+- idioma operacional configurável por administrador do grupo
+
+- controles individuais de Guerra normal para \`found\`, \`started\`, 12h, 6h, 3h, 1h e \`ended\`
+
+- preferências de Guerra preservadas como habilitadas por padrão para grupos existentes
+
+- notificações desabilitadas são ignoradas sem consumir a deduplicação de envio
+
+- painel web temporário e de uso único para /config
+
+- controles individuais de CWL para descoberta, início de rodada, 12h, 6h, 3h, 1h e resultado da rodada
+
+- controle independente da escalação automática e das @menções no início da rodada da CWL
+
+- escalação automática da CWL vinculada ao lifecycle \`started\` sem consumir notificações quando desativada
+
+- entrega privada do /config compatível com usuários @lid
+
+- rota pública kingsofdoom.com/cocbot/config/... integrada ao servidor privado do COC Bot
+
+- resumo das alterações do /config enviado ao próprio grupo após o salvamento
+
+- proteção contra temporada histórica de CWL antes de notificações automáticas
+
+- configuração opt-in para suspender @menções em guerra perfeita
+
+- configuração opt-in para envio automático dos detalhes completos ao término da guerra
+
+- deduplicação independente do envio automático de detalhes de guerra
+
+- configurações opcionais novas preservadas como desabilitadas por padrão para grupos existentes
+
+- boas-vindas automáticas para novos participantes através de \`group_join\`
+
+- onboarding restrito a grupos aprovados
+
+- preferência \`welcome_new_members_enabled\` configurável pelo \`/config\`
+
+- boas-vindas opt-in e desabilitadas por padrão
+
+- idioma das boas-vindas conforme configuração operacional do grupo
+
+- apresentação inicial dos comandos \`/language\`, \`/addjogador\`, \`/addcla\`, \`/perfil\` e menus de ajuda
+
+- apresentação das @menções dos lembretes de Guerra alinhada ao padrão visual de \`/membros\`
+
+- comandos \`/seguir\`, \`/track\`, \`/parar\`, \`/untrack\`, \`/seguidos\` e \`/tracked\` submetidos à governança administrativa do grupo
+
+- associação administrativa em lote de jogadores pelo \`/config\`
+
+- validação individual de TAG e telefone antes da persistência
+
+- \`group_player_associations.player_name\` para apresentação humana dos vínculos
+
+- enriquecimento progressivo de nomes para vínculos antigos
+
+- reconciliação defensiva de participantes para remover somente vínculos comprovadamente obsoletos
+
+- sessão do \`/config\` com janela de 10 minutos iniciada na primeira abertura e renovada apenas por ação administrativa real
+
+- suporte operacional a Raid Weekend no Event Monitor existente
+- deduplicação persistente específica em `raid_notifications`
+- alertas de início, horários programados, resumo final e modo agressivo opcional
+- controles independentes da Raid Weekend no `/config`
+- @menções de jogadores com ataques pendentes
+- prioridade do lembrete oficial sobre o agressivo na mesma hora
+
+Infraestrutura adicionada:
+
+- release_notifications
+
+- src/releases/current-release.ts
+
+- src/releases/release-notification.service.ts
+
+- src/commands/whats-new\.command.ts
+
+- maintenance_state
+
+- maintenance_notifications
+
+- src/maintenance/maintenance.service.ts
+
+- \`src/groups/group-config.service.ts\`
+
+- \`src/groups/group-admin.service.ts\`
+
+- \`src/commands/config.command.ts\`
+
+- \`src/groups/group-config-session.service.ts\`
+
+- \`src/http/server.ts\`
+
+Validação:
+
+- lifecycle de Guerra normal com estágios \`found\`, \`started\` e \`ended\` validado em produção
+
+- modo de manutenção validado em produção
+
+- entrega privada do \`/config\` validada em produção
+
+- abertura pública do painel \`/config\` validada em produção
+
+- salvamento do painel e encerramento da sessão de uso único validados em produção
+
+- proteção contra temporada histórica de CWL validada em produção
+
+- alterações finais compiladas com \`npx tsc --noEmit\`
+
+- retorno ao grupo da alteração da preferência de boas-vindas pelo \`/config\` validado em produção
+
+- nova preferência de boas-vindas validada no painel \`/config\`
+
+- persistência da preferência de boas-vindas validada em produção
+
+- evento \`group_join\` validado com participante real
+
+- envio automático das boas-vindas validado em produção
+
+- escalação automática da CWL com @menções validada em produção
+
+- desligamento independente da escalação/@menções da CWL validado pelo \`/config\`
+
+- remoção de vínculo administrativo pelo \`/config\` validada em produção e confirmada pelo \`/membros\`
+
+Validação pendente:
+
+- validar o ciclo completo de lifecycle em CWL
+
+- validar \`/config\` com usuário não administrador
+
+- validar cada controle de notificação de Guerra normal em transições reais
+
+- validar cada controle de notificação de CWL em transições reais
+
+- validar em produção \`/guerra\` / \`/war\`
+
+- validar em produção \`/detalhesguerra\` / \`/wardetails\`
+
+- validar em guerra real a suspensão configurável de @menções após guerra perfeita
+
+- validar em guerra real o envio automático dos detalhes após \`warEnded\`
+
+- validar persistência e finalização do archive de Guerra no ambiente da VPS
+
+- validar persistência e finalização do archive de CWL no ambiente da VPS
+
+Planejado:
+
+- mudança de rodada da CWL como evento explícito
+
+- Clan Games
+
+- saída de membro
+
+- eventos importantes do clã
+
+- configuração avançada por clã acompanhado
+
+- horários silenciosos
+
+- políticas inteligentes de prioridade e agrupamento de alertas
 
 ---
 
-# ✅ v0.8.3 — CWL Season Pass Event
+# Phase 10 — Player Intelligence
 
-## Objetivo
+## v0.10 — Player History
 
-Transformar o acompanhamento da CWL em uma experiência completa de temporada e criar a infraestrutura do evento automático do Passe de Temporada, permitindo acompanhar jogadores elegíveis, congelar os participantes ao término da liga, realizar um sorteio único e persistente e preparar uma revelação sincronizada para todos os jogadores.
+**Status:** ⏳ Planejado
 
-### Entregas
+Planejado:
 
-✅ Classificação geral consolidada da CWL
+- histórico do jogador
 
-✅ Soma automática das estrelas conquistadas nas rodadas
+- progressão
 
-✅ Aplicação do bônus oficial de 10 estrelas por vitória
+- Town Hall
 
-✅ Destruição acumulada utilizada como critério de desempate
+- troféus
 
-✅ Identificação das zonas de promoção, permanência e rebaixamento
+- doações
 
-✅ Adaptação das zonas de acordo com a liga atual
+- participação em guerras
 
-✅ Refinamento visual das zonas no desktop
+- CWL
 
-✅ Refinamento visual das zonas no mobile
+- Raid Weekend
 
-✅ Remoção das setas redundantes de promoção e rebaixamento
+- Clan Games
 
-✅ Visão geral das rodadas da temporada
+- consistência
 
-✅ Exibição dos clãs que se enfrentaram em cada rodada
+- atividade
 
-✅ Exibição da pontuação de cada confronto
-
-✅ Diferenciação visual entre vencedor e derrotado
-
-✅ Tratamento visual para empates
-
-✅ Tratamento visual para guerras em preparação
-
-✅ Tratamento visual para guerras em andamento
-
-✅ Melhorias de responsividade da visão geral das rodadas
-
-✅ Regra automática de elegibilidade ao Passe de Temporada
-
-✅ Participação mínima de três guerras
-
-✅ Exigência de utilização de todos os ataques disponíveis
-
-✅ Exigência de três estrelas em cada participação válida
-
-✅ Exigência de 100% de destruição em cada participação válida
-
-✅ Acompanhamento dinâmico dos jogadores elegíveis durante a CWL
-
-✅ Definição do sorteio automático após o encerramento da temporada
-
-✅ Horário oficial definido para 12:00 do dia seguinte
-
-✅ Utilização do fuso horário America/Sao_Paulo
-
-✅ Persistência local utilizando SQLite nativo
-
-✅ Integração com node:sqlite no Node.js 24
-
-✅ Criação do schema persistente do Passe de Temporada
-
-✅ Persistência dos eventos por clã e temporada
-
-✅ Persistência da lista definitiva de jogadores elegíveis
-
-✅ Congelamento da elegibilidade após o encerramento da CWL
-
-✅ Persistência permanente do vencedor
-
-✅ Proteção contra execução duplicada do sorteio
-
-✅ Separação entre horário do sorteio e horário da revelação
-
-✅ Criação do repository do Passe de Temporada
-
-✅ Criação do service responsável pelo ciclo completo do evento
-
-✅ Sorteio realizado exclusivamente no servidor
-
-✅ Seleção segura do vencedor
-
-✅ Criação da API interna /api/season-pass
-
-✅ Proteção contra exposição antecipada do vencedor
-
-✅ Criação do CwlSeasonPassEvent
-
-✅ Estado tracking
-
-✅ Estado scheduled
-
-✅ Estado revealing
-
-✅ Estado revealed
-
-✅ Polling automático para sincronização do evento
-
-✅ Contagem regressiva preparada para o sorteio
-
-✅ Interface preparada para acompanhar o evento em tempo real
-
-✅ Correção da renderização duplicada de Rodadas e confrontos
+- desempenho histórico
 
 ---
 
-## Validações operacionais pendentes
+# Phase 11 — Clan Intelligence
 
-⬜ Confirmar o comportamento do primeiro sorteio oficial em produção
+## v0.11 — Clan Analytics
 
-⬜ Confirmar sincronização da revelação em múltiplos acessos simultâneos
+**Status:** ⏳ Planejado
 
-⬜ Confirmar persistência do vencedor após reinicialização do servidor
+Planejado:
 
-⬜ Registrar evidências da primeira execução oficial do evento
+- evolução do clã
+
+- retenção
+
+- movimentação de membros
+
+- atividade
+
+- guerras
+
+- CWL
+
+- Raid Weekend
+
+- Clan Games
+
+- rankings internos
+
+- métricas históricas
+
+- tendências
+
+- alertas de comportamento
 
 ---
 
----
+# Phase 12 — Bot Information
 
-# 🚧 v0.8.4 — CWL Historical Archive & Infrastructure
+## v0.12 — Product Information
 
-## Objetivo
+**Status:** 🟡 Parcialmente implementado
 
-Construir a infraestrutura de persistência histórica da Clash War League, garantindo que os dados completos de cada temporada sejam preservados para análises futuras, inteligência estratégica e evolução histórica dos jogadores e do clã.
+### /novidades / /whatsnew
 
-### Entregas concluídas
+Implementado:
 
-✅ Estrutura histórica da CWL em SQLite
+- exibir a versão atual
 
-✅ Persistência independente por temporada
+- exibir o título da release
 
-✅ Arquivamento dos 8 clãs participantes do grupo
+- exibir as principais novidades
 
-✅ Arquivamento das 7 rodadas da temporada
+- exibir melhorias e correções
 
-✅ Arquivamento de todas as 28 guerras do grupo
+- consulta manual disponível a qualquer momento
 
-✅ Persistência das participações individuais em cada guerra
+- anúncio automático uma única vez por versão em cada grupo aprovado
 
-✅ Persistência individual de todos os ataques realizados
+### Release Notifications
 
-✅ Registro do atacante e defensor de cada ataque
+Implementado:
 
-✅ Registro do Centro de Vila do atacante e defensor
+- definição central da release atual em src/releases/current-release.ts
 
-✅ Registro de estrelas e percentual de destruição
+- persistência de envio em release_notifications
 
-✅ Registro da ordem dos ataques
+- deduplicação por group_id + version
 
-✅ Preservação dos dados brutos necessários para futuras análises
+- idioma da mensagem conforme configuração do grupo
 
-✅ Atualização idempotente através de UPSERT, evitando duplicação de temporadas e registros
+- envio após o evento ready do WhatsApp
 
-✅ Endpoint administrativo para atualização manual do arquivo histórico
+### /roadmap
 
-✅ Auditoria automática da integridade do arquivo histórico
+Planejado:
 
-✅ Validação da estrutura completa da temporada
+- exibir dentro do WhatsApp a versão atual
 
-✅ Validação de ataques sem atacante ou defensor
+- fase atual
 
-✅ Validação de ataques sem informação de Centro de Vila
+- próximos recursos
 
-✅ Validação da ordem dos ataques
+### /releases
 
-✅ Distribuição histórica de ataques por 0★, 1★, 2★ e 3★
+Planejado:
 
-✅ Cálculo da taxa de triplas do clã monitorado
+- histórico resumido de versões
 
-✅ Identificação de jogadores que deixaram ataques
+- principais mudanças por release
 
-✅ Backup físico consistente do banco SQLite
+Os arquivos:
 
-✅ Backup compatível com SQLite em WAL mode
+- docs/ROADMAP.md
 
-✅ Validação automática do backup através de PRAGMA integrity_check
+- docs/RELEASES.md
 
-✅ Reabertura isolada do banco de backup para confirmação dos dados
-
-✅ Primeiro snapshot histórico da CWL de Agosto/2026 protegido
-
-✅ Configuração do PM2 como gerenciador do processo de produção
-
-✅ Persistência da aplicação através de pm2 save
-
-✅ Inicialização automática do PM2 através do systemd
-
-✅ Recuperação automática da aplicação através de pm2 resurrect
-
-✅ Validação do Next.js após reinicialização controlada do PM2
-
-### Validação atual — CWL Agosto/2026
-
-✅ 1 temporada arquivada
-
-✅ 8 clãs
-
-✅ 7 rodadas
-
-✅ 28 guerras
-
-✅ 840 participações em guerras
-
-✅ 744 ataques preservados no snapshot atual
-
-✅ 100 ataques registrados do K.O.D.
-
-✅ 85 triplas do K.O.D.
-
-✅ Taxa atual de triplas de 85%
-
-✅ Nenhum ataque arquivado sem atacante
-
-✅ Nenhum ataque arquivado sem defensor
-
-✅ Nenhum ataque arquivado sem CV do atacante
-
-✅ Nenhum ataque arquivado sem CV do defensor
-
-✅ Nenhum ataque arquivado sem ordem
-
-✅ Integridade geral do arquivo histórico aprovada
-
-✅ Backup físico validado com os mesmos totais do banco principal
-
-### Pendente para fechamento da temporada
-
-⬜ Executar snapshot definitivo após o encerramento da última rodada
-
-⬜ Confirmar estado final da temporada
-
-⬜ Executar auditoria definitiva da CWL de Agosto/2026
-
-⬜ Gerar backup definitivo pós-temporada
-
-⬜ Validar os números finais contra os dados exibidos na CWL
-
-### Automação do arquivo histórico
-
-✅ Detecção automática de temporadas CWL disponíveis
-
-✅ Arquivamento automático de K.O.D. e K.O.D.rec
-
-✅ Execução automática de snapshots durante a temporada
-
-✅ Atualização de guerras já conhecidas através de UPSERT
-
-✅ Execução automática do arquivamento a cada 15 minutos em produção
-
-✅ Endpoint administrativo protegido por segredo privado
-
-✅ Execução multi-clã através de uma única rotina administrativa
-
-✅ Tratamento seguro quando nenhum dos clãs possui CWL ativa
-
-⬜ Detectar automaticamente o encerramento definitivo da temporada
-
-⬜ Executar auditoria automática após o encerramento
-
-⬜ Gerar backup automático da temporada concluída
-
-⬜ Marcar a temporada como definitivamente arquivada
-
-⬜ Registrar falhas de arquivamento ou integridade para intervenção administrativa
-
-⬜ Proteger também os demais endpoints administrativos de auditoria e backup
+permanecem como fonte oficial das informações de produto.
 
 ---
 
-# ✅ v0.8.5 — CWL Season Pass Ceremony
+# Core UX — Menu privado e navegação
 
-## Objetivo
+**Status:** ✅ Revisão implementada e validada em produção em 22/10/2026
 
-Concluir a experiência pública do Passe de Temporada da CWL, conectando o vencedor oficial persistido no servidor a uma cerimônia cinematográfica responsiva, sem permitir que o frontend determine ou altere o resultado do sorteio.
+Objetivo:
 
-### Entregas concluídas
+Tornar o fluxo privado da KODA previsível, evitando estados residuais, opções ambíguas e retornos inconsistentes entre menu principal, serviços comerciais e suporte.
 
-✅ Cerimônia cinematográfica oficial do Passe de Temporada
+Implementado:
 
-✅ Contagem regressiva 3–2–1
+- remoção de `0️⃣ Menu principal` da própria tela principal;
+- `/idioma` e `/language` visíveis e acessíveis no fluxo privado;
+- estados explícitos de submenu para `add_group`, `walls`, `walls_delivery` e `donation_bot`;
+- navegação previsível entre menu principal, upgrade de muros, explicação e contratação;
+- etapas explicativas alteradas para `Passo 1...8` / `Step 1...8`, evitando que instruções pareçam opções selecionáveis;
+- em `Como funciona`, `1️⃣ Contratar` representa ação real;
+- `0️⃣` em `Como funciona` retorna à tela de preços/opções de muros;
+- entradas inválidas em submenus recebem orientação curta sem repetir telas inteiras;
+- troca de idioma limpa estado anterior do submenu privado;
+- cancelamento do fluxo comercial retorna ao menu principal;
+- cancelamento do suporte retorna ao menu principal;
+- fluxo equivalente em PT-BR e English;
+- padronização textual para `a KODA` e `/idioma`.
 
-✅ Rotação visual dos jogadores elegíveis
+Validação isolada:
 
-✅ Desaceleração progressiva antes da revelação
+- adicionar KODA ao grupo;
+- retorno ao menu principal;
+- menu de muros;
+- tela `Como funciona`;
+- contratação iniciando o fluxo comercial;
+- bot de doações mantendo estado próprio;
+- suporte acionando fluxo específico;
+- entradas inválidas mantendo o estado correto;
+- fluxo inglês validado.
 
-✅ Travamento visual no vencedor oficial
+Validação em produção concluída em 22/10/2026:
 
-✅ Integração da imagem oficial do Passe de Temporada
+- primeiro contato privado testado com usuário sem idioma selecionado;
+- primeira mensagem exibiu uma única vez o seletor bilíngue de idioma;
+- escolha `2` aplicou Português (Brasil) uma única vez;
+- confirmação de idioma enviada uma única vez;
+- menu principal enviado uma única vez após a escolha;
+- nenhuma duplicação de resposta observada no fluxo;
+- estado persistente de idioma confirmado por `user_settings.language_selected = 1`;
+- navegação posterior permaneceu no idioma selecionado.
 
-✅ Animação de entrada e entrega do Passe
+Acompanhamento residual:
 
-✅ Efeito de impacto no momento da premiação
-
-✅ Halo, partículas e iluminação de celebração
-
-✅ Transição contínua entre sorteio, entrega e resultado final
-
-✅ Exibição das métricas do vencedor
-
-✅ Composição responsiva específica para desktop
-
-✅ Composição responsiva específica para dispositivos móveis
-
-✅ Ajustes para telas estreitas próximas de 320px
-
-✅ Dimensionamento adaptativo do nome do jogador
-
-✅ Integração do CwlSeasonPassCeremony ao CwlSeasonPassEvent
-
-✅ Utilização exclusiva do vencedor oficial retornado pelo backend
-
-✅ Remoção do Math.random() como fonte de decisão no frontend
-
-✅ Remoção da antiga CwlSeasonPassSimulation do fluxo principal
-
-✅ Remoção da trava que limitava a cerimônia ao ambiente de desenvolvimento
-
-✅ Correção do conflito de declaração duplicada de winner
-
-✅ Build de produção validado no Next.js 16.2.11 com Turbopack
-
-### Arquitetura da revelação
-
-✅ Sorteio permanece exclusivamente server-side
-
-✅ Vencedor permanece persistido no SQLite
-
-✅ Frontend atua somente como camada de apresentação
-
-✅ Cerimônia não possui autoridade para trocar o vencedor
-
-✅ Resultado público continua protegido até o momento autorizado pelo backend
-
-### Próximas validações
-
-⬜ Validar a cerimônia no primeiro evento oficial em produção
-
-⬜ Confirmar sincronização visual entre múltiplos acessos durante a revelação
-
-⬜ Registrar evidências do vencedor e da cerimônia após a primeira execução oficial
+- continuar observando regressões de navegação causadas por replays do WhatsApp;
+- confirmar em uso prolongado que cancelamentos de suporte e comercial permanecem retornando ao menu principal.
 
 ---
 
-# ✅ v0.8.6 — War Historical Archive & Navigation
+# Near-Term Priorities
 
-## Objetivo
+**Atualização de prioridade — 12/12/2026:** a próxima sprint é Jogos do Clã (Phase 8). As prioridades listadas abaixo são históricas/backlog, não autorização para abrir frentes simultâneas. A manutenção da VPS foi concluída; o resgate do Facebook Collector foi consolidado no Git, mas seu aceite integral permanece não demonstrado. O brief anterior está preservado em `SPRINT-BRIEF-FACEBOOK-20261123.md`.
 
-Transformar a Sala de Guerra em uma estrutura persistente de acompanhamento histórico, permitindo preservar guerras normais de K.O.D. e K.O.D.rec e consultar confrontos encerrados mesmo após deixarem de estar disponíveis pela API oficial.
+Próximas prioridades recomendadas no planejamento anterior:
 
-### Persistência histórica
+**P0 (alta prioridade, próxima atualização comercial):** conciliação e ciclo de vida de cobranças Pix Mercado Pago; verificar `pending` prolongado, expiração/cancelamento externo, sincronização idempotente por webhook e consulta periódica, e fluxo administrativo seguro para cobrança já gerada. Não interrompe a sprint atual de Content Collector. Ver seção “P0 — Conciliação de Pix e cancelamento seguro”.
 
-✅ Criação da estrutura histórica de guerras normais em SQLite
+1. acompanhar a **produção assistida do Bot de Doações**, observando fila FIFO com múltiplos clientes, expiração natural das reservas de 24h, pagamentos rejeitados/cancelados e restart durante oportunidade reservada;
 
-✅ Persistência independente das guerras monitoradas
+2. concluir a limpeza pós-homologação do Bot de Doações: remover logs temporários de diagnóstico, desativar `KODA_COMMERCIAL_TEST_MODE` quando os testes administrativos terminarem e retirar o modo de manutenção após o smoke test final;
 
-✅ Identificação determinística de cada guerra através de warKey
+3. acompanhar nos próximos dias o novo fluxo do menu privado da KODA e confirmar ausência de regressões de navegação;
 
-✅ Atualização idempotente através de UPSERT
+4. validar a Raid Weekend na próxima execução natural: início, lembretes programados, modo agressivo, @menções e resumo final;
 
-✅ Persistência dos participantes dos dois clãs
+5. observar durante uma Raid completa o baseline e os deltas reais de `clanCapitalContributions`;
 
-✅ Persistência individual dos ataques realizados
+6. validar na próxima transição natural de rodada a filtragem inteligente de @menções da escalação CWL;
 
-✅ Registro do atacante e defensor
+7. validar o disparo automático de `/detalhesliga` ao término natural de uma rodada e o ranking final ao término real da temporada;
 
-✅ Registro do Centro de Vila do atacante
+8. concluir `/cwlstats` com visão consolidada da temporada;
 
-✅ Registro do Centro de Vila do defensor
+9. validar os modificadores da CWL em um clã Titan real;
 
-✅ Registro da diferença de Centro de Vila entre atacante e defensor
+10. validar persistência e finalização dos archives de Guerra e CWL na VPS;
 
-✅ Registro de estrelas conquistadas
+11. validar em guerra real a suspensão configurável de @menções após guerra perfeita;
 
-✅ Registro do percentual de destruição
+12. validar em guerra real o envio automático dos detalhes após `warEnded`;
 
-✅ Registro da ordem do ataque
+13. evoluir o card V1 de `/clan` com assets de categoria/label e liga/nível de CWL.
 
-✅ Registro da duração do ataque
+# Future
 
-✅ Classificação dos ataques em 0★, 1★, 2★ e 3★
+Recursos a serem avaliados após estabilização do core:
 
-✅ Preservação do payload bruto da guerra para auditoria e análises futuras
+- dashboards web da KODA
 
-### Suporte multi-clã
+- painel administrativo
 
-✅ Histórico independente para K.O.D.
+- gerenciamento de grupos via web
 
-✅ Histórico independente para K.O.D.rec
+- evolução do onboarding de novos participantes
 
-✅ Arquivamento dos dois clãs através da mesma rotina administrativa
+- detecção e automação de saída de participantes
 
-✅ Separação histórica através da tag do clã monitorado
+- permissões avançadas
 
-### Automação
+- roles
 
-✅ Endpoint administrativo para arquivamento das guerras normais
+- sistema de liderança
 
-✅ Proteção do endpoint através de segredo privado
+- automações de guerra
 
-✅ Execução automática do War Archive em produção
+- recomendações baseadas em desempenho
 
-✅ Snapshot automático a cada 5 minutos
+- ranking interno
 
-✅ Atualização contínua da guerra durante preparação e ataques
+- integração com múltiplos clãs
 
-✅ Ausência de duplicação entre snapshots sucessivos
+- inteligência histórica
 
-✅ Tratamento seguro quando o clã não está participando de guerra
+- relatórios automáticos
 
-### Histórico de guerras
+- sistema de eventos extensível
 
-✅ Seção de guerras recentes integrada à Sala de Guerra
+- API própria da KODA
 
-✅ Exibição exclusiva de guerras encerradas no histórico
+- histórico persistente de CWL
 
-✅ Diferenciação visual entre vitória, derrota e empate
+- histórico persistente de guerras
 
-✅ Lista compacta para reduzir o tamanho da página
+- métricas de consistência
 
-✅ Limitação inicial das guerras exibidas na Sala de Guerra
+- recomendações baseadas em performance
 
-✅ Navegação para detalhamento completo de cada confronto
+- lifecycle genérico para novos tipos de evento
 
-### Detalhamento histórico
+- expansão dos cards visuais em alta definição para novos módulos
 
-✅ Rota dedicada para cada guerra histórica
+- evolução do card V1 de clã com assets de categoria/label e liga/nível de CWL
 
-✅ Reconstrução da guerra a partir do snapshot persistido no SQLite
+- histórico de releases consultável dentro do WhatsApp
 
-✅ Consulta histórica independente da disponibilidade atual da Clash API
+- automação de release notes a partir do processo de publicação
 
-✅ Reutilização do resumo completo da guerra
+- health check da sessão WhatsApp / LocalAuth
 
-✅ Reutilização do mapa comparativo da guerra
-
-✅ Consulta dos ataques e situação dos participantes
-
-✅ Subnavegação interna para evitar páginas excessivamente longas
-
-✅ Separação entre Resumo, Mapa e Ataques não utilizados
-
-### Experiência responsiva
-
-✅ Histórico compacto adaptado para desktop
-
-✅ Histórico adaptado para dispositivos móveis
-
-✅ Botões com área de toque adequada
-
-✅ Navegação horizontal responsiva nas áreas internas da guerra
-
-✅ Conteúdo pesado exibido somente sob demanda
-
-✅ Estratégia de resumo primeiro e detalhamento posterior
-
-### Validação atual
-
-✅ War Archive validado localmente
-
-✅ War Archive validado em produção
-
-✅ Idempotência validada para os dois clãs
-
-✅ Cron validado através de execução automática real
-
-✅ Primeira guerra de K.O.D. preservada
-
-✅ Primeira guerra de K.O.D.rec preservada
-
-✅ Membros e ataques persistidos corretamente
-
-### Próximas evoluções — War Intelligence
-
-✅ Página completa do histórico de guerras
-
-⬜ Estatísticas gerais de vitórias, derrotas e empates
-
-✅ Histórico individual de guerras por jogador
-
-✅ Taxa de 0★, 1★, 2★ e 3★ por jogador
-
-✅ Taxa de triplas por jogador
-
-✅ Média de estrelas por ataque
-
-✅ Média de destruição por ataque
-
-⬜ Desempenho por Centro de Vila
-
-⬜ Desempenho por matchup de Centro de Vila
-
-⬜ Identificação histórica de ataques não utilizados
-
-⬜ Análise defensiva dos jogadores
-
-⬜ Evolução de desempenho ao longo do tempo
-
-⬜ Índice de consistência ofensiva
-
-⬜ Ranking histórico dos membros
-
-⬜ Comparação entre guerras normais e CWL
-
-⬜ Identificação de tendências de evolução ou queda de performance
-
-⬜ Base histórica para recomendações futuras de escalação
-
-⬜ Base histórica para inteligência estratégica de guerra
+- estratégia de recuperação segura da sessão após mudanças do WhatsApp Web
 
 ---
 
-# ✅ v0.8.7 — Members Module & Development Gateway
+# Product Principle
 
-## Objetivo
+A KODA deve evoluir em três camadas:
 
-Separar a gestão e consulta de membros do Dashboard principal e consolidar uma infraestrutura de desenvolvimento independente do IP residencial, preparando o Command Center para os futuros perfis individuais e análises históricas dos jogadores.
+**Observe → Understand → Act**
 
-### Entregas concluídas
+### Observe
 
-✅ Página dedicada de Membros
+Coletar dados confiáveis do Clash of Clans.
 
-✅ Rotas independentes para K.O.D. e K.O.D.rec
+### Understand
 
-✅ Reutilização dos cards existentes de jogadores
+Transformar dados em histórico, contexto e inteligência.
 
-✅ Remoção da listagem completa de membros do Dashboard
+### Act
 
-✅ Redução das consultas desnecessárias à Player API na página inicial
-
-✅ Service reutilizável para enriquecimento dos membros
-
-✅ Gateway privado para dados de clã
-
-✅ Gateway privado para perfis individuais de jogadores
-
-✅ Gateway privado já integrado à guerra atual
-
-✅ Gateway privado já integrado ao histórico de guerras
-
-✅ Flag KOD_USE_DEV_PROXY independente de NODE_ENV
-
-✅ Build local utilizando dados reais através da VPS
-
-✅ Navegação contextual no seletor de clãs
-
-✅ Preservação do módulo Painel ao trocar de clã
-
-✅ Preservação do módulo Guerra ao trocar de clã
-
-✅ Preservação do módulo CWL ao trocar de clã
-
-✅ Preservação do módulo Membros ao trocar de clã
-
-✅ Interface da página de Membros reorganizada
-
-✅ Fundação preparada para perfis individuais dos jogadores
-
-### Próximas evoluções do módulo de Membros
-
-⬜ Busca por nome ou tag
-
-⬜ Filtros por Centro de Vila
-
-⬜ Filtros por cargo
-
-⬜ Filtros por liga
-
-⬜ Ordenação por troféus, doações e posição
-
-✅ Página individual do jogador
-
-✅ Histórico de participação em guerras
-
-✅ Histórico de desempenho na CWL
-
-✅ Integração com Raid Weekend
-
-✅ Integração com Jogos do Clã
+Entregar informações, alertas e automações úteis dentro do WhatsApp.
 
 ---
 
----
-
-# ✅ v0.8.8 — Player Profiles & Hero Equipment
-
-## Objetivo
-
-Iniciar a construção dos perfis individuais dos jogadores e estabelecer a fundação visual do Player Intelligence, permitindo consultar informações detalhadas de cada membro e acompanhar a evolução de heróis e equipamentos diretamente a partir dos dados da Clash API.
-
-### Entregas concluídas
-
-✅ Página individual de cada jogador
-
-✅ Rota dinâmica de perfil por clã e playerTag
-
-✅ Navegação direta da página de Membros para o perfil individual
-
-✅ Integração com dados reais da Player API
-
-✅ Cabeçalho individual do jogador
-
-✅ Exibição de tag, Centro de Vila, nível de experiência e troféus
-
-✅ Exibição da liga atual do jogador
-
-✅ Exibição de doações realizadas e recebidas
-
-✅ Exibição de estrelas de guerra
-
-✅ Seção dedicada ao Exército
-
-✅ Cards individuais dos heróis
-
-✅ Exibição dos níveis atuais dos heróis
-
-✅ Identificação visual de heróis no nível máximo
-
-✅ Integração de assets visuais oficiais dos heróis
-
-✅ Catálogo visual de equipamentos de herói
-
-✅ Integração dos equipamentos retornados pela Clash API
-
-✅ Assets locais dos equipamentos obtidos através do Fan Kit oficial
-
-✅ Organização centralizada dos assets dos equipamentos
-
-✅ Exibição do nível atual de cada equipamento
-
-✅ Identificação visual de equipamentos no nível máximo através do contorno do nível
-
-✅ Diferenciação visual entre equipamentos comuns e épicos
-
-✅ Paleta visual própria para raridade comum
-
-✅ Paleta visual própria para raridade épica
-
-✅ Layout responsivo dos equipamentos para desktop e mobile
-
-✅ Correção do asset visual da Lança-Foguetes
-
-✅ Integração visual do Baralho Vingativo
-
-✅ Fallback seguro para equipamentos sem asset disponível
-
-✅ Build de produção validado com Next.js 16.2.11 e Turbopack
-
-### Player Intelligence — próxima evolução
-
-⬜ Tropas
-
-⬜ Feitiços
-
-⬜ Máquinas de Cerco
-
-⬜ Pets
-
-⬜ Conquistas
-
-⬜ Histórico de guerras por jogador
-
-✅ Histórico de desempenho na CWL
-
-⬜ Estatísticas ofensivas individuais
-
-⬜ Estatísticas defensivas individuais
-
-⬜ Evolução histórica do jogador
-
-⬜ Índice de consistência
-
----
-
-# ✅ v0.8.9 — Player Army & Pets
-
-## Objetivo
-
-Expandir o perfil individual dos jogadores e avançar o Player Intelligence através da integração visual do Exército da Vila Principal, permitindo consultar tropas, feitiços, Máquinas de Cerco e Pets diretamente a partir dos dados retornados pela Clash API.
-
-### Entregas concluídas
-
-✅ Seção visual de Tropas da Vila Principal
-
-✅ Integração das tropas retornadas pela Player API
-
-✅ Exibição dos níveis atuais das tropas
-
-✅ Identificação visual de tropas no nível máximo
-
-✅ Catálogo local de assets das tropas
-
-✅ Seção visual de Feitiços
-
-✅ Integração dos feitiços retornados pela Player API
-
-✅ Exibição dos níveis atuais dos feitiços
-
-✅ Identificação visual de feitiços no nível máximo
-
-✅ Catálogo local de assets dos feitiços
-
-✅ Integração dos feitiços mais recentes retornados pela API
-
-✅ Seção visual de Máquinas de Cerco
-
-✅ Separação das Máquinas de Cerco das tropas convencionais
-
-✅ Integração das Máquinas de Cerco retornadas pela Player API
-
-✅ Exibição dos níveis atuais das Máquinas de Cerco
-
-✅ Identificação visual de Máquinas de Cerco no nível máximo
-
-✅ Catálogo local de assets das Máquinas de Cerco
-
-✅ Seção visual de Pets
-
-✅ Integração dos Pets retornados pela Player API
-
-✅ Suporte aos 12 Pets atualmente retornados pela API
-
-✅ Exibição dos níveis atuais dos Pets
-
-✅ Identificação visual de Pets no nível máximo
-
-✅ Catálogo local de assets dos Pets
-
-✅ Organização centralizada dos novos assets do Exército
-
-✅ Integração dos assets obtidos através do Fan Kit oficial
-
-✅ Criação de scripts internos para busca, classificação, seleção e exportação de assets do Fan Kit
-
-✅ Componentes visuais reutilizáveis para Tropas, Feitiços, Máquinas de Cerco e Pets
-
-✅ Fallback seguro para unidades sem asset visual disponível
-
-✅ Layout responsivo das novas categorias para desktop e mobile
-
-✅ Expansão da fundação visual do Player Intelligence
-
-✅ Build de produção validado com Next.js 16.2.11 e Turbopack
-
-### Pendências visuais
-
-⬜ Revisar assets de algumas tropas recentes que ainda não correspondem exatamente aos ícones utilizados no jogo
-
-⬜ Revisar assets de algumas Máquinas de Cerco que ainda não correspondem exatamente aos ícones utilizados no jogo
-
-⬜ Corrigir definitivamente a nomenclatura visual de Sky Wagon para Táxi Aéreo e garantir sua exibição exclusiva em Máquinas de Cerco
-
----
-
-# ✅ v0.9.0 — Trophy League & Season Intelligence
-
-## Objetivo
-
-Expandir o Player Intelligence através da integração da Liga de Troféus ao perfil individual, criando uma base histórica própria para acompanhar temporadas, evolução de pontuação, contribuição individual para o Clan Score e movimentações observadas entre capturas.
-
-### Entregas concluídas
-
-✅ Painel de Liga de Troféus no perfil individual
-
-✅ Exibição da liga atual do jogador
-
-✅ Exibição da pontuação observada da temporada
-
-✅ Exibição do peso-base da liga
-
-✅ Cálculo da contribuição estimada do jogador para o Clan Score
-
-✅ Exibição da melhor marca histórica do jogador
-
-✅ Validação da composição do Clan Score através dos 30 maiores pesos individuais
-
-✅ Correspondência exata entre o Clan Score calculado e o clanPoints oficial do K.O.D.
-
-✅ Correspondência exata entre o Clan Score calculado e o clanPoints oficial do K.O.D.rec
-
-✅ Endpoint interno para auditoria automática do Clan Score
-
-✅ Estrutura persistente de snapshots da Liga de Troféus em SQLite
-
-✅ Coleta de snapshots dos membros do K.O.D.
-
-✅ Coleta de snapshots dos membros do K.O.D.rec
-
-✅ Associação dos snapshots ao clã monitorado
-
-✅ Deduplicação de snapshots sem alterações relevantes
-
-✅ Histórico cronológico de pontuação por jogador
-
-✅ Cálculo das variações entre snapshots
-
-✅ Separação do histórico através do leagueSeasonId
-
-✅ Estrutura de histórico individual por temporada
-
-✅ Identificação da temporada atual do jogador
-
-✅ Registro visual da temporada no perfil
-
-✅ Navegação entre Observados, Ataques e Defesas
-
-✅ Classificação segura de movimentos observados
-
-✅ Identificação de movimentos positivos possíveis
-
-✅ Identificação de movimentos negativos possíveis
-
-✅ Identificação de períodos sem alteração líquida
-
-✅ Identificação de intervalos com movimentos agregados
-
-✅ Regra empírica inicial para inferência de estrelas
-
-✅ Suporte a resultados de zero estrela
-
-✅ Fundação para interpretação dos resultados defensivos
-
-✅ Cards compactos para movimentações da temporada
-
-✅ Grade de alta densidade preparada para grandes quantidades de resultados
-
-✅ Centralização dos cards e indicadores no mobile
-
-✅ Redução de espaços vazios no painel da Liga de Troféus
-
-✅ Investigação de possíveis endpoints públicos para battle log individual da Ranked League
-
-✅ Definição de snapshots próprios como base histórica do Command Center
-
-✅ Reformulação responsiva da navegação do Arsenal
-
-✅ Remoção do scroll horizontal das categorias do Arsenal no mobile
-
-✅ Organização das categorias do Arsenal em duas linhas centralizadas no mobile
-
-✅ Build de produção validado com Next.js 16.2.11 e Turbopack
-
-### Trophy League — em validação
-
-🟨 Acumular novos snapshots durante a temporada para aumentar a resolução do histórico
-
-🟨 Refinar a identificação entre ataques, defesas e movimentos agregados
-
-🟨 Validar empiricamente os limites utilizados para inferência de estrelas
-
-🟨 Comparar resultados reconstruídos pelo Command Center com registros reais observados no jogo
-
-🟨 Refinar a interpretação de resultados defensivos
-
-🟨 Identificar casos de múltiplas batalhas ocorridas entre snapshots
-
-🟨 Preparar a interface para temporadas com até dezenas de ataques e defesas por jogador
-
-### Próxima evolução da Liga de Troféus
-
-⬜ Automatizar a coleta recorrente de snapshots
-
-⬜ Exibir ataques reconstruídos na aba Ataques
-
-⬜ Exibir defesas reconstruídas na aba Defesas
-
-⬜ Exibir estrelas inferidas nos resultados em que houver confiança suficiente
-
-⬜ Exibir totais ofensivos observados da temporada
-
-⬜ Exibir totais defensivos observados da temporada
-
-⬜ Comparar temporadas anteriores do jogador
-
-⬜ Criar indicadores de evolução entre temporadas
-
-⬜ Avaliar métricas de consistência ofensiva
-
-⬜ Avaliar métricas de consistência defensiva
+# Prioridade imediata — Estabilidade do Renderer e Fluxo Comercial
+
+## Renderer Stability & Memory Protection
+
+**Status:** ✅ Implementado localmente — deploy e validação de produção pendentes
+
+Objetivo:
+
+- impedir que múltiplos cards HD abram Chromiums pesados simultaneamente;
+- proteger a sessão persistente do WhatsApp contra novos eventos de OOM;
+- centralizar a execução Playwright em uma única camada controlada.
+
+Implementado no candidato de release:
+
+- serviço central `src/cards/playwright-renderer.service.ts`;
+- fila global de renderização;
+- `concurrency = 1`;
+- timeout global controlado;
+- `renderId` para rastreabilidade;
+- logs de início, fim, falha e memória;
+- `memory guard` antes de iniciar nova renderização pesada;
+- liberação de recursos em sucesso, erro e timeout;
+- retries sequenciais, sem browsers concorrentes para a mesma solicitação;
+- migração dos renderers:
+  - Arsenal / conta;
+  - CWL Round;
+  - CWL Details;
+  - CWL Group;
+  - CWL Ranking;
+  - Ranked;
+- teste isolado de concorrência preparado.
+
+Pendente de produção:
+
+- validar fila com solicitações reais próximas;
+- observar quantidade de processos Chromium;
+- comparar RAM antes, durante e após renderizações;
+- validar Arsenal e cards CWL sem regressão;
+- adicionar e validar 2 GiB de swap na VPS como proteção complementar.
+
+## Serviço comercial — Upgrade de muros
+
+**Status:** ✅ Funcional e validado em produção
+
+O escopo evoluiu além do submenu originalmente planejado. A KODA agora possui um fluxo comercial transacional completo para upgrade de muros.
+
+### Análise da vila
+
+Fluxo implementado:
+
+```text
+cliente escolhe o serviço
+↓
+KODA explica o uso do JSON da vila
+↓
+cliente exporta o JSON pelo Clash of Clans
+↓
+KODA identifica CV, quantidade e níveis dos muros
+↓
+KODA calcula apenas os upgrades realmente necessários
+↓
+orçamento proporcional
+```
+
+Caminho informado ao cliente:
+
+```text
+Configurações
+→ Mais configurações
+→ Exportação de dados
+→ Exportar dados da vila em formato JSON
+```
+
+Regras:
+
+- a KODA não solicita senha;
+- a KODA não solicita código de verificação;
+- a KODA não solicita acesso à conta;
+- o JSON é utilizado para identificar a situação atual dos muros e calcular o orçamento;
+- pedidos podem conter múltiplas etapas de upgrade;
+- itens do pedido são persistidos individualmente em `commercial_order_items`.
+
+### Preços-base BRL
+
+| Centro de Vila | Upgrade completo |    Valor |
+| -------------- | ---------------- | -------: |
+| CV18           | Muros 18 → 19    | R$ 50,00 |
+| CV17           | Muros 17 → 18    | R$ 40,00 |
+| CV16           | Muros 16 → 17    | R$ 35,00 |
+| CV15           | Muros 15 → 16    | R$ 25,00 |
+| CV14           | Muros 14 → 15    | R$ 20,00 |
+| CV13           | Muros 13 → 14    | R$ 15,00 |
+| CV12           | Muros 12 → 13    | R$ 10,00 |
+
+A cobrança é proporcional à quantidade de muros que ainda precisa de cada upgrade.
+
+Exemplo real validado localmente em 15/10/2026:
+
+```text
+CV18
+325 muros encontrados
+117 muros no nível 18
+208 muros no nível 19
+↓
+117 muros precisam de 18 → 19
+↓
+orçamento proporcional: R$ 18,00
+```
+
+### USD
+
+A tabela em USD continua disponível como referência comercial no primeiro contato.
+
+O checkout PIX automatizado, porém, opera em **BRL**, independentemente do idioma da conversa.
+
+Isso evita tentar criar uma cobrança PIX em USD.
+
+### Mercado Pago / PIX
+
+**Status:** ✅ Implementado e validado em produção com cobrança real, webhook autenticado e transição automática do pedido.
+
+Fluxo:
+
+```text
+pedido criado
+↓
+cliente informa e-mail do pagador
+↓
+KODA cria cobrança PIX
+↓
+copia e cola + link de pagamento
+↓
+Mercado Pago confirma
+↓
+pedido: waiting_payment → waiting_execution
+```
+
+Implementado:
+
+- Payments API `/v1/payments`;
+- `MERCADO_PAGO_ACCESS_TOKEN`;
+- webhook público `https://kingsofdoom.com/koda/mercadopago`;
+- validação HMAC através de `MERCADOPAGO_WEBHOOK_SECRET`;
+- `X-Idempotency-Key`;
+- persistência da chave **antes** do POST externo;
+- reutilização da mesma chave em retry após timeout;
+- associação do Payment ID ao pedido;
+- consulta manual pelo cliente através de `1 — Verificar pagamento`;
+- sincronização por webhook;
+- deduplicação persistente de notificações;
+- pagamento aprovado move o pedido para `waiting_execution`;
+- cancelamento local não invalida silenciosamente um PIX já criado.
+
+### Grupo seguro de atendimento
+
+**Status:** ✅ Implementado e validado em produção
+
+Após pagamento aprovado:
+
+```text
+pagamento confirmado
+↓
+cliente recebe orientação privada
+↓
+KODA cria "KODA • Atendimento"
+↓
+tenta incluir cliente + ADMIN_NOTIFY_NUMBER
+↓
+confirma participantes reais
+↓
+cliente + equipe presentes?
+├─ não → nenhum dado do pedido é publicado
+│        lembretes automáticos
+└─ sim → dados do pedido liberados no grupo
+```
+
+Regras implementadas:
+
+- `ADMIN_NOTIFY_NUMBER` representa o responsável humano incluído no grupo;
+- nome inicial neutro: `KODA • Atendimento`;
+- `autoSendInviteV4` desabilitado no caminho crítico devido a incompatibilidade real do WhatsApp Web;
+- detecção do `403` de privacidade mesmo com identidade alternando entre `@lid` e telefone;
+- geração de link explícito `https://chat.whatsapp.com/...` pela própria KODA;
+- instrução privada para o cliente entrar pelo link;
+- dados comerciais não são enviados antes de cliente e equipe estarem presentes;
+- resolução defensiva de IDs `@lid` / telefone;
+- persistência em `commercial_service_groups`;
+- proteção contra criação duplicada de grupo;
+- proteção contra envio duplicado dos dados;
+- evento `group_join` permite liberação imediata;
+- worker periódico reconcilia pedidos após restart ou perda de evento;
+- lembretes ao cliente em 10 min, 1 h, 6 h e 24 h;
+- após 24 h, `ADMIN_NOTIFY_NUMBER` recebe alerta para contato manual;
+- pedido pago não é cancelado automaticamente se o cliente não entrar no grupo;
+- atendimento permanece reservado até a entrada do cliente.
+
+### Validação local concluída
+
+Executado com sucesso:
+
+- `npx tsc --noEmit`;
+- JSON real da vila;
+- orçamento proporcional;
+- pedido com múltiplas etapas;
+- transições `pending → approved → waiting_execution → in_progress → completed`;
+- handler comercial;
+- validação de assinatura do webhook;
+- fluxo completo PIX com mock;
+- persistência da idempotency key antes do POST;
+- retry reutilizando a mesma idempotency key;
+- deduplicação da confirmação;
+- grupo comercial com bloqueio por privacidade;
+- ausência de dados no grupo incompleto;
+- liberação dos dados após cliente + equipe presentes;
+- repetição de `group_join` sem duplicar mensagem.
+
+### Estado de produção em 19/10/2026
+
+Validado de ponta a ponta:
+
+- cobrança PIX real;
+- confirmação real no Mercado Pago;
+- webhook autenticado;
+- transição para `waiting_execution`;
+- criação real do grupo comercial;
+- imagem padrão do atendimento;
+- cliente + responsável humano presentes;
+- promoção administrativa do responsável;
+- `/iniciar`;
+- `/entregue`;
+- confirmação do cliente;
+- avaliação e comentário;
+- fechamento do grupo;
+- proteção contra reconfiguração repetida;
+- reconciliação persistente por worker.
+
+Refinamentos atuais do serviço comercial:
+
+- ✅ fallback explícito de link de grupo quando a privacidade bloqueia inclusão automática;
+- ✅ pedido pago preservado sem expiração por ausência do cliente;
+- ✅ reconciliação contínua com cliente/equipe tratados separadamente;
+- ✅ avaliação privada alinhada ao suporte: após confirmação da entrega, o responsável humano é removido antes de qualquer nota;
+- ✅ se a remoção do responsável falhar, a avaliação não avança;
+- ⏳ validação real final da avaliação privada comercial no próximo deploy controlado;
+- revisar UX de mensagens;
+- continuar endurecendo operações dependentes do WhatsApp Web;
+- preservar renderer/swap como trilha operacional separada.
+
+## P0 — Conciliação de Pix e cancelamento seguro (24/11/2026)
+
+**Prioridade:** 🔴 P0 / alta — próxima atualização comercial, **não executar nesta janela de estabilização**.
+
+**Status:** ⏳ Planejado — diagnóstico inicial concluído; sem alteração de código, credenciais ou banco de produção nesta etapa.
+
+**Contexto confirmado em 24/11/2026:**
+
+- A correção simplificada dos upgrades de muros considera, **somente no orçamento**, os muros abaixo do nível 12 como nível 12, sem modificar o JSON original; a contratação `1 — Contratar` foi validada pelo E2E isolado e por pedido real no WhatsApp.
+- O pedido de teste `WALL-20261124-61C429` foi cancelado antes do Pix; tanto `payment_status` quanto `order_status` ficaram `cancelled`, sem `payment_external_id`.
+- O pedido `WALL-20261124-8266ED` (R$ 39,13; Payment ID `190287108871`) **não é Pix pendente**: o banco passou a registrar `payment_status=approved`, `payment_status_detail=accredited`, `order_status=waiting_execution`. **Não cancelar, estornar nem tratar como teste sem confirmar titularidade e origem.**
+- O cancelamento atual pelo WhatsApp bloqueia o cancelamento local se já existir `paymentExternalId` **ou** `paymentIdempotencyKey`, orientando a aguardar o Pix expirar; não foi localizada uma operação de cancelamento externo no serviço comercial.
+- `syncMercadoPagoPaymentByExternalId` consulta o Mercado Pago e sincroniza status; há webhook autenticado e consulta manual, mas **não foi identificada** rotina periódica de conciliação de Pix pendentes.
+- `mapMercadoPagoStatus` converte estados desconhecidos em `pending`; o tratamento explícito de expiração ou de estados inesperados precisa ser revisado.
+- O e-mail do pagador não é persistido em `commercial_orders`; a tentativa de consulta autenticada falhou porque `MERCADO_PAGO_ACCESS_TOKEN` não estava disponível no ambiente consultado pelo script de diagnóstico. **Não copiar tokens para logs ou arquivos nem presumir que o pagamento pertence a determinada pessoa.**
+
+**Escopo da próxima implementação:**
+
+1. Definir máquina de estados explícita para `pending`, `approved`, `rejected`, `cancelled`, `refunded` e expiração, distinguindo status desconhecidos para impedir encerramento indevido.
+2. Implementar conciliação periódica, limitada e idempotente de cobranças pendentes com confirmação via Payments API, incluindo backoff, logs sem dados sensíveis e deduplicação de webhooks.
+3. Definir procedimento de cancelamento de pedidos com Pix gerado: verificar estado real no Mercado Pago, verificar se existe operação de cancelamento aplicável e **nunca cancelar só o SQLite** quando houver cobrança externa.
+4. Garantir que aprovação tardia não seja perdida e que pagamento aprovado nunca seja cancelado automaticamente; tratar reembolso como processo separado, com autorização e trilha de auditoria.
+5. Definir política de expiração e UX de cliente (consulta, orientação, nova contratação e suporte humano), considerando limitações da API e do meio de pagamento.
+6. Criar testes isolados com mocks para `pending → approved`, expiração, cancelamento externo, webhook atrasado/duplicado, timeout, reinício e corrida entre conciliação e webhook.
+7. Validar em homologação antes do deploy, preservando pagamentos legítimos e sem gerar Pix real em testes automatizados.
+
+**Critérios de aceite:** nenhum Pix pago é cancelado por engano; nenhum Pix externo permanece com estado local divergente após conciliação bem-sucedida; não há duplicidade de cobrança nem perda de confirmação; pedidos cancelados antes de criar cobrança continuam cancelando corretamente; testes E2E aprovados e logs auditáveis sem credenciais/PII.
 
 ---
 
-# 🟨 Assets e refinamento visual
+## Bot de Doações — Opção 3
 
-## Objetivo
+**Status:** 🟢 Produção assistida — fluxo principal implementado e validado de ponta a ponta em 28/10/2026
 
-Revisar os assets já integrados ao perfil individual e corrigir elementos que ainda não correspondem exatamente às representações utilizadas no jogo.
+Objetivo alcançado:
 
-### Pendências
+Transformar a opção `3 — Bot de doações` em um serviço comercial completo dentro do mesmo lifecycle transacional já utilizado pelo upgrade de muros, sem criar um segundo sistema de cobrança ou pós-pagamento.
 
-⬜ Revisar assets de tropas recentes que ainda não correspondem exatamente aos ícones utilizados no jogo
+### Planos
 
-⬜ Revisar assets de Máquinas de Cerco que ainda precisam de correção
+- Plano Automação — **R$ 60,00 / 30 dias corridos**;
+- Plano Completo — **R$ 90,00 / 30 dias corridos**.
 
-⬜ Corrigir definitivamente Sky Wagon para Táxi Aéreo
+### Core comercial implementado
 
-⬜ Garantir a exibição do Táxi Aéreo exclusivamente na categoria Máquinas de Cerco
+- submenu próprio;
+- validação de clã pela Clash API;
+- responsável pela contratação;
+- resumo e confirmação;
+- e-mail do pagador;
+- PIX Mercado Pago;
+- idempotência e webhook existentes reutilizados;
+- `waiting_execution`;
+- grupo de implantação;
+- `/iniciar`;
+- `/entregue`;
+- contrato/vigência;
+- suporte posterior pela opção 4.
 
-⬜ Revisar enquadramento e consistência visual dos assets do Arsenal
+### Plano Completo — estoque
 
-### Status
+Estados persistentes:
 
-✅ A v1.1.0 publicou as Equipes, o catálogo completo em três idiomas e os novos ícones. A revisão visual dos assets listados acima permanece pendente de confirmação.
+```text
+available
+reserved
+active
+maintenance
+disabled
+```
+
+Comandos administrativos:
+
+```text
+/addcontadoacao #TAG
+/remcontadoacao #TAG
+/contasdoacao
+```
+
+A capacidade é dinâmica e não fica hardcoded.
+
+### Fila FIFO e transparência
+
+Grupo oficial:
+
+`KODA • Fila Bot de Doações`
+
+Implementado:
+
+- entrada por link;
+- `joined_at` persistente;
+- ordem FIFO;
+- saída = perda imediata da posição;
+- reentrada = final da fila;
+- confirmação privada da posição;
+- painel público da fila no grupo;
+- atualização em entrada, saída, promoção e expiração;
+- nome público quando resolvível, com fallback seguro;
+- nenhuma identidade/TAG de conta interna KODA exibida.
+
+### Promoção automática
+
+O caminho normal não depende mais de `/disponivel`.
+
+```text
+vaga available
+↓
+primeiro cliente waiting
+↓
+CLI-XXXXXX
+↓
+conta reserved
+↓
+cliente promoted
+↓
+24h
+↓
+aviso privado
+↓
+fila pública atualizada
+```
+
+`/disponivel CLI-XXXXXX` permanece como ferramenta administrativa/fallback.
+
+### Checkout rápido
+
+Cliente promovido recebe:
+
+```text
+1️⃣ Continuar contratação
+0️⃣ Desistir da vaga
+```
+
+`1` pula a navegação `menu → Bot de Doações → Plano Completo` e segue diretamente para os dados do serviço usando a conta já reservada.
+
+`0` cancela a oportunidade, devolve a conta ao estoque e permite nova reconciliação da fila.
+
+### Renovação e vencimento
+
+Implementado:
+
+- `/renovar` / `/renew`;
+- restrição administrativa em grupos;
+- múltiplos contratos por WhatsApp com seletor;
+- uma renovação pendente por contrato;
+- +30 dias após a vigência atual;
+- mesma conta preservada no Plano Completo;
+- lembretes nos últimos 5 dias;
+- grupos vinculados + grupos acompanhados;
+- privado como fallback;
+- vencimento sem renovação libera a conta ao estoque.
+
+### Configuração e internacionalização
+
+- `group_clans` + `group_tracked_clans` suportados;
+- migração de `donation_bot_group_settings`;
+- proteção do último grupo de renovação ativo por clã;
+- PT-BR usa `/config`;
+- English usa `/settings`;
+- English usa `/renew`.
+
+### Validação em produção controlada
+
+Validado em 28/10/2026:
+
+- fila e posição;
+- reentrada;
+- promoção automática;
+- oportunidade `CLI-8247E0`;
+- reserva de 24h;
+- checkout rápido;
+- pedido `DON-20261028-A6AB62`;
+- PIX de R$ 90,00;
+- pagamento aprovado;
+- contrato #5 `pending_activation`;
+- `/entregue`;
+- contrato #5 `active`;
+- estoque final `active: 3`;
+- fila final `0`.
+
+### Produção assistida
+
+A funcionalidade permanece disponível para clientes reais enquanto casos de borda são observados.
+
+Acompanhar:
+
+- múltiplos clientes simultâneos na FIFO;
+- expiração natural de 24h com próximo cliente;
+- restart durante reserva;
+- pagamentos rejeitados/cancelados;
+- regressões de grupo/WhatsApp;
+- comportamento de longo prazo de renovação e vencimento.
+
+Pendências operacionais antes do fechamento definitivo:
+
+- remover logs temporários de diagnóstico da fila;
+- desligar `KODA_COMMERCIAL_TEST_MODE` após a janela de testes;
+- smoke test final sem comandos de teste;
+- `/maintenance off` quando a janela controlada for encerrada.
+
+
+# Prioridade imediata — Suporte Humano e Hardening de Fluxos
+
+## Suporte humano — Opção 4
+
+**Status:** ✅ Implementado e validado de ponta a ponta em produção em 16/10/2026
+
+Fluxo:
+
+```text
+opção 4
+↓
+confirmação do cliente
+↓
+KODA • Suporte XX
+↓
+cliente + KODA + responsável humano
+↓
+atendimento
+↓
+/encerrar
+↓
+responsável humano removido
+↓
+avaliação privada cliente + KODA
+↓
+resolução + nota + comentário
+↓
+feedback persistido
+↓
+grupo encerrado
+```
+
+Implementado:
+
+- tickets persistentes em `support_tickets`;
+- numeração histórica `KODA • Suporte 01`, `02`, `03`...;
+- prevenção de atendimento ativo duplicado por cliente;
+- criação de grupo com lazy-load do bundle do WhatsApp;
+- imagem padrão imediatamente após a criação;
+- suporte a privacidade com **link explícito gerado pela KODA**, após detecção do bloqueio de inclusão;
+- reconciliação por `group_join` + worker periódico;
+- equivalência defensiva entre `@lid` e telefone;
+- promoção do responsável humano a administrador;
+- `/encerrar` reservado ao responsável;
+- remoção do atendente antes de qualquer pergunta de avaliação;
+- confirmação de resolução;
+- nota de 1 a 5;
+- comentário opcional;
+- persistência em `support_ticket_feedback`;
+- fechamento idempotente com retry pelo worker;
+- grupo renomeado para `KODA • Suporte XX • Encerrado`;
+- grupo restrito a administradores;
+- cliente removido ao final.
+
+Validação real concluída no WhatsApp.
+
+## `group_join` e boas-vindas
+
+**Status:** ✅ Corrigido e validado em produção
+
+A chamada `notification.getChat()` foi removida do caminho crítico porque acabava em `Client.getChatById()` e falhava no WhatsApp Web com erro Puppeteer `r: r`.
+
+O fluxo passou a resolver o nome do grupo pelo Store interno e preserva:
+
+- exclusão de grupos comerciais do welcome genérico;
+- exclusão de grupos `KODA • Suporte XX`;
+- boas-vindas normais para grupos aprovados;
+- opção `welcome_new_members_enabled` do `/config`.
+
+Boas-vindas validadas novamente em produção após inclusão real de membro.
+
+## Deduplicação de mensagens privadas
+
+**Status:** ✅ Persistência implementada e smoke test final validado em produção em 22/10/2026
+
+A proteção evoluiu além do cache em memória. A KODA agora utiliza SQLite para impedir replays mesmo quando o WhatsApp reapresenta a mesma ação com IDs diferentes.
+
+Implementado:
+
+- tabela `processed_messages`;
+- chave por `message_id` e `fingerprint`;
+- fingerprint semântico com remetente, autor, tipo, corpo e timestamp;
+- limpeza periódica por TTL;
+- processamento fail-closed em erro de persistência;
+- correção do fingerprint de grupos para evitar colisões genéricas.
+
+Objetivo:
+
+- impedir que uma única resposta privada avance por vários estados do menu;
+- evitar abertura de fluxo comercial/suporte por replay;
+- preservar a deduplicação após restart do processo.
+
+Validação final em produção — 22/10/2026:
+
+- registro de idioma do usuário de teste removido de `user_settings` para simular primeiro contato real;
+- uma única mensagem privada iniciou o bootstrap de idioma;
+- seletor de idioma apareceu uma única vez;
+- resposta `2` foi consumida pelo estado correto;
+- confirmação de Português (Brasil) apareceu uma única vez;
+- menu principal apareceu uma única vez;
+- nenhuma duplicação foi observada.
+
+Conclusão:
+
+- o smoke test obrigatório foi concluído com sucesso;
+- a correção de deduplicação privada permanece homologada;
+- manter apenas monitoramento de regressão em uso real.
+
+
+# Prioridade imediata — Community Layouts / Content Creators
+
+## V1 — primeira versão estável
+
+**Status:** ✅ Implementada e validada em produção
+
+**Fechamento funcional:** 30/10/2026
+
+Objetivo:
+
+Criar um canal controlado para criadores de conteúdo enviarem layouts de Clash of Clans à KODA, persistir esse acervo e distribuí-lo automaticamente aos grupos aprovados, respeitando preferências de cada grupo.
+
+### Submissão de layouts
+
+Implementado:
+
+- grupo dedicado de criadores configurado por `KODA_CREATOR_LAYOUTS_GROUP_ID`;
+- cadastro persistente de criadores em `content_creators`;
+- criadores não precisam possuir conta Clash vinculada ao perfil;
+- submissão por imagem com legenda na mesma mensagem;
+- campos suportados: TH/CV, Categoria/Category, Link/Layout, Crédito/Credit e Observação/Comment/Notes;
+- categorias suportadas na V1: War, CWL, Ranked, Farm e Hybrid;
+- validação do link oficial `link.clashofclans.com` com ação `OpenLayout`;
+- imagem persistida em `data/community-layouts/`;
+- registro persistente em `defense_layouts`;
+- geração de código público único no formato `LYT-XXXXXX`;
+- suporte a crédito específico por layout com fallback para o link padrão do criador;
+- observações opcionais preservadas na publicação.
+
+### Distribuição automática
+
+Implementado:
+
+- publicação automática com imagem e legenda completa;
+- exclusão do grupo de criadores da distribuição;
+- respeito ao toggle geral `community_layouts_enabled`;
+- distribuição apenas para grupos aprovados e elegíveis;
+- localização PT-BR / English conforme idioma do grupo;
+- identificação visual do TH, categoria, criador, conteúdo do criador, observação, link de cópia, ID do layout e data de publicação.
+
+### Filtro por criador no `/config` / `/settings`
+
+Implementado:
+
+- modo `all`: recebe automaticamente layouts de todos os criadores ativos, inclusive novos criadores futuros;
+- modo `selected`: recebe automaticamente apenas os criadores selecionados;
+- persistência em `group_layout_creator_settings` e `group_layout_creator_preferences`;
+- ausência de configuração específica preserva compatibilidade retroativa com modo `all`;
+- criadores inativos não são apresentados no seletor;
+- filtro afeta somente a distribuição automática;
+- consulta manual por `/layout` permanece independente do filtro automático.
+
+Validação real concluída:
+
+- dois criadores ativos disponíveis no painel;
+- seleção individual de criador salva corretamente pelo `/config`;
+- confirmação textual do criador selecionado exibida no grupo;
+- distribuição automática respeitando a preferência configurada validada em produção.
+
+### Consulta manual `/layout`
+
+Implementado na V1:
+
+- fluxo interativo por Town Hall e categoria;
+- consulta direta por argumentos, por exemplo `/layout TH18 Ranked`;
+- retorno de um layout ativo compatível;
+- seleção atual aleatória entre layouts ativos compatíveis via `ORDER BY RANDOM()`;
+- layouts antigos continuam elegíveis sem expiração automática enquanto permanecerem ativos e o criador estiver ativo;
+- código `LYT-XXXXXX` preservado como identificador único do layout.
+
+### Compatibilidade de mídia com WhatsApp Web
+
+Durante a homologação real foi identificado um problema upstream no `whatsapp-web.js` 1.34.7:
+
+- mensagens de imagem podiam chegar sem `message.id._serialized`;
+- o identificador completo permanecia disponível em `$1`;
+- o downloader interno recebia `application/octet-stream` para mídia do tipo `image`;
+- `downloadAndMaybeDecrypt()` precisava receber explicitamente `mimetype`.
+
+Hardening implementado:
+
+- resolução defensiva de `sourceMessageId` com prioridade para `_serialized`, `$1`, `id.id` e fingerprint;
+- fallback específico de download para submissões de layouts;
+- lookup do `Msg` interno do WhatsApp Web;
+- passagem explícita de `mimetype` ao downloader;
+- detecção defensiva de MIME por assinatura Base64;
+- manutenção do fluxo sem alteração direta de `node_modules`.
+
+Validação real:
+
+- submissões dos criadores `KODA TEST` e `Angels-Brazil` processadas com imagem;
+- imagens persistidas;
+- layouts criados com IDs próprios;
+- distribuição automática concluída em grupos reais;
+- `/layout` recuperando layout persistido com imagem.
+
+### Limitações conhecidas da V1
+
+- a reação visual `✅` no grupo de criadores ainda não aparece em mensagens sem `_serialized`; o layout é salvo e distribuído normalmente, portanto o problema é apenas de confirmação visual;
+- duplicidade real por conteúdo ainda não é bloqueada: a proteção atual garante idempotência da mesma mensagem pelo `source_message_id`, mas um novo envio do mesmo `OpenLayout` pode gerar outro registro;
+- `/layout` ainda entrega um único resultado por consulta e não possui catálogo paginado;
+- o código `LYT-XXXXXX` já identifica unicamente o registro, mas a consulta direta `/layout LYT-XXXXXX` ainda não foi exposta ao usuário.
+
+### Refinamentos ainda válidos — consultas e deduplicação
+
+Prioridades aprovadas:
+
+1. corrigir a reação `✅` usando o identificador compatível com mensagens sem `_serialized`;
+2. deduplicar layouts pelo identificador real de `OpenLayout`, independentemente de `/pt`, `/en` ou outro locale da URL;
+3. impedir redistribuição de um layout já cadastrado e informar o `LYT-XXXXXX` existente ao criador;
+4. criar catálogo paginado por TH/categoria sem carregar todo o banco em memória;
+5. permitir navegação entre resultados anteriores e próximos;
+6. permitir consulta direta por `/layout LYT-XXXXXX`;
+7. preservar todo o histórico ativo, inclusive layouts antigos, sem limite temporal arbitrário;
+8. definir estratégia futura de expiração/inativação apenas se houver necessidade operacional real.
+
 
 ---
 
-# Player Intelligence — próximas evoluções
+# Prioridade imediata — Expansão do Acervo de Layouts
 
-✅ Histórico de guerras por jogador
+**Status:** 🟡 Próxima sprint preparada — 05/11/2026
 
-✅ Histórico de desempenho na CWL
+Objetivo:
 
-✅ Estatísticas ofensivas individuais
+Aumentar o acervo do Community Layouts usando a base já homologada do Content Collector.
 
-🟨 Estatísticas defensivas individuais
+## Base disponível
 
-🟨 Evolução histórica do jogador
+- Collector Core multifuente;
+- Content Review desktop/mobile;
+- quatro fontes Facebook;
+- bridge Windows → VPS;
+- coleta a cada 10 minutos;
+- Task Scheduler;
+- deduplicação por publicação e `OpenLayout`;
+- imagem principal segura;
+- aprovação para Community Layouts.
 
-⬜ Índice de consistência
+## Inteligência de metadados
 
-✅ Histórico de Raid Weekend
+```text
+LL
+→ Categoria continua Ranqueada
+→ Observações: Liga sugerida: Legend League (LL)
+```
 
-✅ Jogos do Clã
+```text
+31-33
+→ Categoria continua Ranqueada
+→ Observações: Liga sugerida: 31-33
+```
+
+```text
+cc: 2ig 2w
+→ Observações: Castelo do Clã sugerido: 2 Ice Golem + 2 Witch
+```
+
+A liga e o CC são metadados; não criam novas categorias.
+
+## Expansão
+
+Prioridades:
+
+1. parser de `Observações`;
+2. testes com siglas reais;
+3. novas fontes Facebook;
+4. onboarding/homologação de fontes;
+5. prospecção assistida de criadores;
+6. WhatsApp Source Adapter em grupos autorizados;
+7. métricas por fonte;
+8. evolução da fila de distribuição.
+
+## Arquitetura futura
+
+```text
+Facebook ───────────────┐
+WhatsApp autorizado ────┼─→ Collector Core
+Outras fontes futuras ──┘
+                         ↓
+                    Deduplicação
+                         ↓
+                    Content Review
+                         ↓
+                 Community Layouts
+```
+
+O Collector nunca distribui diretamente.
+
+## Preferências futuras por grupo
+
+- THs;
+- categorias;
+- criadores selecionados/bloqueados;
+- quantidade diária;
+- horários;
+- histórico;
+- prevenção de repetição por grupo/layout.
+
+## Métricas
+
+- candidatos por fonte;
+- únicos;
+- duplicados;
+- aprovados;
+- rejeitados;
+- editados;
+- acerto de TH/categoria/Observações;
+- erros de fonte;
+- layouts aprovados por semana.
+
+## Evolução da distribuição — worker por ciclos
+
+**Status:** 🟡 Implementado / produção assistida — 06/11/2026
+
+Configurável pelo `/config`:
+
+- recebimento automático;
+- criadores;
+- THs/CVs;
+- 5, 10 ou todos por ciclo;
+- periodicidade relativa de 12h ou 24h.
+
+Implementado:
+
+- worker iniciado junto ao `ready`;
+- filtros de criador e TH/CV;
+- histórico persistente por grupo/layout;
+- prevenção de repetição;
+- baseline do catálogo existente;
+- espaçamento entre mensagens e grupos;
+- remoção do disparo imediato após aprovação.
+
+Validado:
+- TH17/TH18 bloqueando TH14;
+- grupo em modo todos recebendo TH14;
+- persistência dos filtros;
+- feedback do `/config`.
+
+Pendente:
+- ciclos naturais de 12h/24h;
+- lotes naturais de 5/10;
+- monitoramento de responsividade.
+
 
 ---
 
-# ✅ v0.9.1 — Player History & Raid Archive
-
-## Objetivo
-
-Transformar os dados históricos já persistidos pelo Command Center em inteligência individual útil para cada jogador e iniciar a preservação permanente dos Raid Weekends.
-
-### Player Intelligence — Guerras
-
-✅ Histórico individual de guerras por jogador
-
-✅ Participações em guerras
-
-✅ Ataques realizados
-
-✅ Estrelas conquistadas
-
-✅ Média de estrelas
-
-✅ Destruição média
-
-✅ Distribuição de ataques por 0★, 1★, 2★ e 3★
-
-✅ Quantidade de triples
-
-✅ Taxa de triples
-
-✅ Guerras recentes no perfil
-
-✅ Atualização das métricas durante guerras em andamento
-
-✅ Reconciliação automática de guerras encerradas através do War Log
-
-✅ War Monitor automático em produção
-
-### Player Intelligence — CWL
-
-✅ Histórico individual de CWL por jogador
-
-✅ Temporadas participadas
-
-✅ Guerras disputadas
-
-✅ Ataques realizados
-
-✅ Estrelas conquistadas
-
-✅ Média de estrelas
-
-✅ Destruição média
-
-✅ Distribuição por 0★, 1★, 2★ e 3★
-
-✅ Triple rate
-
-✅ Rodadas recentes
-
-✅ Identificação correta do adversário independentemente do lado do payload
-
-✅ Painel CWL integrado ao perfil individual
-
-### Trophy League
-
-✅ Battle Log real de ataques
-
-✅ Battle Log real de defesas
-
-✅ Separação explícita entre ataque e defesa
-
-✅ Estrelas reais
-
-✅ Destruição real
-
-✅ Troféus reais por batalha
-
-✅ Destaque visual para ataques máximos
-
-✅ Destaque visual para defesas perfeitas
-
-✅ Linguagem visual distinta entre ataques e defesas
-
-### Raid Weekend
-
-✅ Gateway privado para Capital Raid Seasons
-
-✅ Consulta multi-clã de Raid Weekend
-
-✅ Schema persistente em SQLite
-
-✅ Tabela de Raid Weekends
-
-✅ Tabela de participantes
-
-✅ Repository dedicado
-
-✅ Archive Service dedicado
-
-✅ Raid Collector multi-clã
-
-✅ Persistência de Capital Gold saqueado
-
-✅ Persistência de ataques realizados
-
-✅ Persistência de limite de ataques
-
-✅ Persistência de ataques bônus
-
-✅ Recuperação dos três Raid Weekends mais recentes
-
-✅ Persistência validada para K.O.D. e K.O.D.rec
-
-### Clan Capital
-
-✅ Player type preparado para clanCapitalContributions
-
-🟨 Criar snapshots de contribuições acumuladas
-
-🟨 Calcular contribuição realizada no período
-
-⬜ Ranking semanal de Capital Contributions
-
-⬜ Histórico individual de contribuições
-
-### Próximas entregas
-
-🟨 Automatizar o Raid Collector em produção
-
-✅ Integrar Raid Weekend ao perfil individual
-
-✅ Ranking geral de Raid Weekend
-
-✅ Histórico de Raid Weekends por jogador
-
-✅ Média de Capital Gold por ataque
-
-✅ Jogos do Clã
-
-✅ Player Intelligence de Jogos do Clã
+# Prioridade P0 — TH19: descoberta, catálogo e distribuição (16/11/2026)
+
+**Status histórico (16/11/2026):** banco migrado, funcionalidades de ponta a ponta ainda pendentes naquela data. Em 12/12, aceite integral ainda não demonstrado nesta revisão. Ver histórico em `SPRINT-BRIEF-FACEBOOK-20261123.md` e `RELEASES.md`.
+
+- **Concluído:** parser e consulta reconhecem TH19; Content Review aceita edição para nível 19; três tabelas SQLite migradas com backup; `/health` HTTP 200; coletor Windows preservado a cada 45 minutos.
+- **P0 pendente:** descobrir post real da Damocles Gaming com TH19 e OpenLayout; fazer chegar ao Review; aprovar e consultar por `/layout #TH19`; incluir CV19 na interface `/config`, salvar e verificar filtros por grupo.
+- **P1 separado:** corrigir pareamento entre imagens e links OpenLayout em posts com múltiplos layouts e em posts com várias imagens do mesmo layout.
+- **Não regressão:** cinco fontes ativas, ingestão autorizada Windows → VPS, deduplicação, ciclo de 45 minutos, controles de distribuição e acervo TH1–TH18.
+- **Atenção:** o limite de 45 minutos substitui a descrição histórica de 10 minutos, que se refere à configuração anterior.
 
 ---
 
-# ✅ v0.9.2 — Event Intelligence & Raid Weekend
+# Atualização de prioridades — 12/12/2026
 
-## Objetivo
+- **Agora:** Jogos do Clã, diretamente na `main`, após análise dos precedentes e aprovação do escopo.
+- **Facebook Collector:** preservar o código consolidado e a operação autorizada existente; homologação 2×1, 5×5 completa, Clan Capital e cadência real continuam condicionadas às evidências do brief arquivado. Não reabrir uma sprint indefinida de scraping.
+- **Comercial (direção acordada, não implementada):** após Jogos do Clã e atualização do site, revisar a retirada da oferta de upgrade de muros e bot de doações da KODA, preservando infraestrutura comercial genérica aproveitável. Serviço de doações separado da KODA; monetização de recursos próprios, como notificações premium, exige sprint e avaliação de conformidade próprias. Não remover fluxos nesta sprint.
+- **Infraestrutura:** manutenção corretiva encerrada, disco Linux de 59% para 40%, 29 GiB disponíveis na última medição. Backlog não bloqueante: monitoramento do disco e CacheStorage, eficácia dos limites de cache, tratamento de `notFound` na Raid. Sem upgrade de VPS justificado pelas medições atuais.
 
-Criar a primeira visão global de eventos do clã e transformar os dados persistidos de Raid Weekend em inteligência visual e histórica.
-
-### Event Intelligence
-
-✅ Nova página global de Eventos
-
-✅ Eventos integrado à navbar principal
-
-✅ Navegação contextual entre K.O.D. e K.O.D.rec
-
-✅ Estrutura preparada para múltiplos eventos
-
-✅ Placeholder preparado para Jogos do Clã
-
-### Raid Weekend
-
-✅ Visão global do Raid Weekend mais recente
-
-✅ Capital Gold total
-
-✅ Total de ataques
-
-✅ Raids concluídos
-
-✅ Distritos inimigos destruídos
-
-✅ Quantidade de participantes
-
-✅ Loot médio por ataque
-
-✅ Média de ataques por participante
-
-✅ Taxa de utilização dos ataques
-
-✅ Ranking resumido Top 10
-
-✅ Ranking completo dos participantes
-
-✅ Capital Gold por jogador
-
-✅ Ataques utilizados por jogador
-
-✅ Ataque bônus identificado
-
-✅ Loot médio individual por ataque
-
-✅ Destaque visual do Top 3
-
-### Histórico
-
-✅ Histórico persistido de Raid Weekends
-
-✅ Comparação entre eventos consecutivos
-
-✅ Variação percentual de Capital Gold
-
-✅ Comparação de ataques
-
-✅ Comparação de raids concluídos
-
-✅ Comparação de loot por ataque
-
-### Arquitetura
-
-✅ Raid History Service
-
-✅ Leitura do histórico diretamente do SQLite
-
-✅ Endpoint interno de validação
-
-✅ Independência da Clash API para visualização histórica
-
-### Próximas entregas
-
-⬜ Tornar jogadores do ranking clicáveis
-
-✅ Integrar Raid Weekend ao perfil individual
-
-✅ Histórico individual de Raid Weekend
-
-⬜ Capital Contributions por período
-
-✅ Jogos do Clã
-
-✅ Event Intelligence de Jogos do Clã
 
 ---
 
-# ✅ v0.9.3 — Clan Games Intelligence
+# Atualização de prioridades — 13/12/2026
 
-## Objetivo
+Esta ordem substitui as prioridades operacionais anteriores, sem apagar o histórico das fases e releases.
 
-Expandir o Event Intelligence para os Jogos do Clã, criando uma estrutura persistente capaz de preservar eventos e participantes, acompanhar a evolução individual e estabelecer a fundação para coleta e finalização automáticas nas próximas edições.
+1. **Sprint 1 — Desvinculação comercial:** preservar e extrair doações e upgrade de muros, com código, dados necessários, dependências e runbook próprios; retirar novas contratações da KODA e assegurar continuidade de obrigações existentes. Novo número e implantação do segundo bot não bloqueiam a sprint.
+2. **Sprint 2 — Inteligência administrativa:** `/grupos` distingue aprovação, presença, operação e utilização; preservar histórico, evidenciar estado desconhecido, preparar visibilidade Free/Premium e métricas de jogadores e clãs.
+3. **Sprint 3 — Infraestrutura de monetização:** definir planos, preços, permissões, assinaturas, vencimentos e pagamentos; opção 2 do menu privado dedicada a planos quando implementada. Não anunciar recursos indisponíveis.
+4. **Sprint 4 — Jogador Premium:** lembretes privados de inscrição e ataques da Ranqueada, Agenda Inteligente de múltiplas contas; histórico de evolução e relatórios HD em etapa subsequente. Preservar vinculação de contas e consultas existentes gratuitas como direção acordada.
+5. **Sprint 5 — Clã Premium:** remoção ou personalização de marca d'água, personalização de informações e notificações; inteligência de desempenho e escalações em evolução posterior. Matriz final e preços ainda não definidos.
+6. **Sprint 6 — Lançamento comercial:** homologação, divulgação e acompanhamento de assinaturas e indicadores.
 
-### Entregas concluídas
-
-✅ Integração dos Jogos do Clã ao Event Intelligence
-
-✅ Estrutura persistente dos Jogos do Clã em SQLite
-
-✅ Eventos independentes por clã e temporada
-
-✅ Persistência individual dos participantes
-
-✅ Preservação dos participantes mesmo após saída do clã
-
-✅ Ranking individual dos Jogos do Clã
-
-✅ Pontuação individual persistida
-
-✅ Posição final persistida quando disponível
-
-✅ Integração da conquista Games Champion da Player API
-
-✅ Snapshots individuais da conquista Games Champion
-
-✅ Estrutura de baseline por jogador
-
-✅ Coletor dos Jogos do Clã
-
-✅ Processamento dos participantes persistidos do evento
-
-✅ Atualização dos snapshots individuais
-
-✅ Atualização da pontuação consolidada do evento
-
-✅ Suporte multi-clã para K.O.D. e K.O.D.rec
-
-✅ Lifecycle dedicado aos Jogos do Clã
-
-✅ Separação entre coleta e finalização
-
-✅ Registro de observações para finalização
-
-✅ Verificação de estabilidade antes do encerramento definitivo
-
-✅ Intervalo mínimo entre observações de finalização
-
-✅ Proteção contra finalização prematura
-
-✅ Preservação do primeiro histórico de Agosto/2026
-
-✅ Reconciliação dos resultados finais disponíveis de Agosto/2026
-
-### Raid Weekend — refinamentos responsivos
-
-✅ Ranking completo otimizado para dispositivos móveis
-
-✅ Redução da largura e dos espaços internos no mobile
-
-✅ Maior densidade de informações em telas estreitas
-
-✅ Organização compacta de posição, jogador, ataques e Capital Gold
-
-✅ Melhor aproveitamento de telas próximas de 375px
-
-### Fundação para as próximas edições dos Jogos do Clã
-
-✅ Fundação para snapshot pré-evento
-
-✅ Fundação para cálculo de evolução através da conquista Games Champion
-
-✅ Fundação para acompanhamento automático durante o evento
-
-✅ Fundação para finalização baseada em observações estáveis
-
-### Próximas evoluções — Jogos do Clã
-
-🟨 Automatizar a preparação de cada nova edição antes do início dos Jogos do Clã — rotina instalada, primeira edição em validação.
-
-🟨 Capturar automaticamente o baseline antes do início de cada evento — rotina instalada, primeira edição em validação.
-
-✅ Configurar calendário mensal do site para os Jogos do Clã
-
-⬜ Tratar de forma automática jogadores que entrarem no clã após o snapshot inicial
-
-🟨 Automatizar completamente o fechamento e arquivamento das próximas edições — rotina instalada, primeira edição em validação.
-
-✅ Integrar o histórico dos Jogos do Clã ao Player Intelligence
-
-✅ Criar histórico individual de participações nos Jogos do Clã
-
-✅ Criar estatísticas históricas de pontuação por jogador
-
-⬜ Criar comparativos entre temporadas dos Jogos do Clã
-
-⬜ Criar indicadores de participação e consistência
-
-✅ Resumos históricos das quatro modalidades reunidos no perfil
-
-### Próximas evoluções — Capital do Clã
-
-⬜ Capturar snapshots periódicos de clanCapitalContributions
-
-⬜ Calcular a contribuição individual de Capital Gold por período
-
-⬜ Criar histórico semanal de contribuições da Capital do Clã
-
-⬜ Integrar as contribuições da Capital ao Player Intelligence
+O bot comercial independente terá outro número, sessão, banco, configuração, processo e repositório. Sua ativação é um projeto posterior, não uma dependência para a evolução da KODA. Preservar os componentes genéricos de pagamento que forem úteis, sem acoplar a futura assinatura KODA aos pedidos de muros/doações. A homologação natural dos Jogos do Clã permanece pendente, sem reabrir seu escopo nesta sprint.
 
 ---
 
-# 🚧 v0.9.4 — Player Event History & Raid Reliability
+# Atualização comercial e prioridades — 13/12/2026
 
-## Objetivo
+Este adendo substitui a ordem de prioridades de 13/12 anterior e suas definições comerciais provisórias, sem alterar o histórico de funcionalidades entregues. Sprint 1 concluída no escopo simplificado, v0.21.0 `fa87d13`; código e dados legados preservados, segundo bot adiado.
 
-Expandir o Player Intelligence através da integração dos eventos históricos ao perfil individual e fortalecer a coleta de Raid Weekend para preservar continuamente a participação e o desempenho dos jogadores.
+## Modelo de produto acordado
 
-### Player Intelligence — Jogos do Clã
+| Produto | Mensalidade BRL | Benefício / limite |
+|---|---:|---|
+| Jogador Free | 0 | Autovinculação verificada e consultas manuais existentes |
+| Jogador Premium | 7,90 | Benefícios privados da identidade verificada, múltiplas contas, limite a definir |
+| Clã Free | 0 | Um grupo autorizado por TAG |
+| Clã Premium | 12,90 | Dois grupos autorizados por TAG |
+| Grupo adicional | 4,90 (proposta) | A partir do terceiro grupo autorizado do mesmo clã Premium |
 
-✅ Histórico individual de Jogos do Clã
+Assinatura de clã pertence à TAG normalizada; benefício de grupo exige autorização do par TAG + ID WhatsApp e vigência. Grupos podem ser mistos: nenhum benefício se propaga para outro clã ou jogador. Assinatura individual independente. Limites por clã, não por comunidade. Não confundir vínculo de perfil, vínculo administrativo e tracking. Autovinculação permanece gratuita. Novos limites e retirada de benefícios hoje gratuitos só após lançamento, comunicação e política de transição aprovada; preservar vínculos existentes.
 
-✅ Participações registradas por temporada
+### Matriz de funcionalidades
 
-✅ Pontuação histórica individual
+- Free: consultas existentes (Arsenal, Ranqueada, clã, Guerra, CWL, Raid, Clan Games), notificações gerais sem menção individual, autovinculação e verificação.
+- Jogador Premium: lembretes privados de inscrição/ataques Ranqueada e agenda inteligente de múltiplas contas. Evolução pessoal e relatórios HD em etapas posteriores.
+- Clã Premium: menções reais individuais em eventos, associação administrativa individual e em lote no /config (recursos existentes a restringir somente no lançamento), remoção/personalização da marca d’água, personalização de cards e notificações. Relatórios avançados e escalação CWL posteriormente. Vínculos administrativos não comprovam propriedade; remoção e correção de dados devem continuar acessíveis mesmo após downgrade. Definir tratamento do /membros, de menções manuais e de consultas fora do grupo antes de aplicar restrições.
 
-✅ Pontuação total acumulada
+### KODA Creators
 
-✅ Média de pontos por participação
+Código opcional na contratação de Jogador ou Clã Premium, sem acréscimo ao cliente. Comissão recorrente padrão de 15% sobre pagamentos efetivamente confirmados; percentual individual negociável, configurável e com histórico de vigência. Alterações prospectivas, sem recalcular pagamentos antigos; registrar taxa aplicada por transação. Propostas a validar: base bruta ou líquida de tarifas/impostos, arredondamento em centavos, atribuição em renovações e adicionais, regras de troca de código e autoindicação, repasse mensal e mínimo de R$ 50,00. Estornos/reembolsos ajustam o saldo, sem duplicidade. Painel de criador sem dados pessoais de assinantes; relatório de conversões, receita, comissão e repasses. Não prometer categorias ou aumentos automáticos.
 
-✅ Melhor pontuação registrada
+## Ordem de desenvolvimento
 
-✅ Melhor posição registrada
+1. Sprint 1 — concluída: desvinculação comercial e preservação do Mercado Pago.
+2. Sprint 2 — /grupos: inventário, presença, operação, utilização, clãs únicos, vínculos e classificação comercial preparada, sem bloqueios ou cobranças.
+3. Sprint 3 — infraestrutura: catálogo, identidade pagadora, assinaturas, vigência, direitos por par clã/grupo, limites, pagamentos Mercado Pago, idempotência, atribuição de código de criador. Não pressupor que PIX atual seja cobrança recorrente automática.
+4. Sprint 4 — Jogador Premium.
+5. Sprint 5 — Clã Premium e gates de menções, vínculos administrativos e personalização; transição dos vínculos atuais somente quando aprovada.
+6. Sprint 6 — KODA Creators: cadastro, comissões, auditoria, repasses e relatórios; comandos /criadores e /financeiro são propostas.
+7. Sprint 7 — lançamento: homologação integral, tarifas, custos e regras comerciais definitivas, comunicação, transição e ativação de cobranças.
+8. Sprint 8 — expansão internacional: PayPal/USD, moeda, câmbio e conciliação a definir.
 
-✅ Participações recentes no perfil
-
-### Player Intelligence — Raid Weekend
-
-✅ Histórico individual de Raid Weekend
-
-✅ Integração do Raid Archive ao perfil do jogador
-
-✅ Quantidade de participações
-
-✅ Capital Gold acumulado
-
-✅ Ataques utilizados
-
-✅ Ataques disponíveis
-
-✅ Ataques não utilizados
-
-✅ Taxa histórica de utilização dos ataques
-
-✅ Média de Capital Gold por Raid
-
-✅ Média de Capital Gold por ataque
-
-✅ Melhor saque individual
-
-✅ Histórico dos Raid Weekends recentes
-
-### Interface histórica
-
-✅ Guerra integrada ao Player Intelligence
-
-✅ CWL integrada ao Player Intelligence
-
-✅ Jogos do Clã integrado ao Player Intelligence
-
-✅ Raid Weekend integrado ao Player Intelligence
-
-✅ Nova organização responsiva dos painéis históricos
-
-✅ Guerra e CWL com altura visual consistente
-
-✅ Jogos do Clã e Raid Weekend organizados em coluna dedicada
-
-### Confiabilidade do Raid Archive
-
-✅ Persistência por Raid Weekend e jogador
-
-✅ UPSERT sem remoção de participantes anteriores
-
-✅ Preservação de jogadores mesmo após saída do clã
-
-✅ Proteção contra regressão de ataques através de MAX
-
-✅ Proteção contra regressão do Capital Gold através de MAX
-
-✅ Recuperação dos três Raid Weekends mais recentes
-
-✅ Runner independente do Next.js
-
-✅ Comando npm run raid:collect
-
-✅ Coleta manual validada para K.O.D.
-
-✅ Coleta manual validada para K.O.D.rec
-
-### Automação de produção
-
-✅ Executar Raid Collector automaticamente a cada 10 minutos
-
-✅ Validar primeira execução automática em produção
-
-⬜ Validar coleta de jogadores que entrem, ataquem e deixem o clã durante o evento
-
-⬜ Registrar monitoramento da última execução do collector
-
-⬜ Criar backup automático periódico do SQLite
-
-### Próximas evoluções
-
-⬜ Capital Contributions por período
-
-⬜ Histórico semanal de contribuições da Capital do Clã
-
-⬜ Índice de consistência do jogador
-
-⬜ Comparação histórica entre Raid Weekends
-
-⬜ Comparação histórica entre temporadas dos Jogos do Clã
-
-⬜ Indicadores consolidados de participação nos eventos
+O site continua projeto separado. Nenhuma mudança de versão pública, schema ou runtime é autorizada apenas por este planejamento.
 
 ---
 
-# ✅ v0.9.5 — War Archive Reliability & Event History UX
+# Atualização de prioridades — 15/12/2026 (BRT)
 
-## Objetivo
+Este adendo prevalece sobre a numeração de 13/12; preserva a ordem comercial acordada posteriormente na Sprint 2. A partir de hoje, numerar as sprints pela ordem de execução, sem alterar as decisões de produto anteriores.
 
-Fortalecer a integridade do histórico de guerras e melhorar a experiência de consulta dos eventos individuais, garantindo que o crescimento contínuo dos registros não comprometa a confiabilidade dos dados nem a organização do perfil do jogador.
+| Sprint atual | Correspondência anterior | Objetivo / estado |
+|---|---|---|
+| 1 | 1 | Desvinculação comercial — concluída |
+| 2 | 2 | Inteligência administrativa, canal oficial e comunicados — encerrada com ressalva |
+| 3 | 5 | Clan Premium: catálogo de benefícios, sinalização e infraestrutura de gates, sem ativação |
+| 4 | 4 | Player Premium |
+| 5 | 6 | KODA Creators |
+| 6 | 3 | Assinaturas, pagamentos, direitos persistentes, vigência e comissões por pagamento |
+| 7 | 7 | Homologação, política de transição, lançamento e ativação explícita |
+| 8 | 8 | Internacionalização / PayPal USD |
 
-### War Archive Reliability
+## Sprint 3 — Clan Premium: preparação
 
-✅ Investigação de guerra duplicada em produção
+- Definir e documentar matriz Free/Premium e mapear cada superfície real: /config, comandos, handlers, workers e renderizadores. Identificar recursos elegíveis com selo Premium; cadeado e restrição efetiva ficam prontos para o lançamento, sem interromper benefícios existentes.
+- Benefícios já acordados: menções individuais em eventos, associações administrativas (individual/lote), remoção/personalização da marca-d'água, personalização de cards e notificações. Recrutamento, relatórios avançados e escalação CWL permanecem evolução futura, sem prometer disponibilidade.
+- Benefício de Clã Premium pertence à TAG normalizada e ao grupo autorizado, não ao admin nem à comunidade. Clã Free: um grupo; Clan Premium: dois grupos por TAG (R$ 12,90/mês); adicional R$ 4,90 proposto. Player Premium R$ 7,90/mês permanece independente. Limites somente simulados até ativação aprovada.
+- Manter todas as consultas manuais atuais, autovinculação, notificações gerais e remoção/correção de dados acessíveis. Não restringir /membros ou menções manuais sem decisão específica; preservar autorização original.
+- Não implementar checkout, cobrar, ativar flags de enforcement, remover vínculos ou anunciar disponibilidade comercial. Canal de layouts continua gratuito e independente: configuração atual 5 por 24 h. Collector 2.0 incremental.
+- /grupos permanece inconsistente (INC-027). Não utilizar sua contagem como verdade de presença, base de cobrança, concessão de direitos ou número de clientes. Retomar após entregas prioritárias. Comunicados são evidência complementar de entrega por destinatário, não inventário de presença.
+- Próxima ação: inspeção do código e matriz de adoção por recurso; aprovação antes de implementação conforme SPRINT-BRIEF ativo. Nenhum deploy do Dashboard nesta etapa; se necessário, abrir escopo separado.
 
-✅ Identificação da causa relacionada à alteração dos horários retornados pela Clash API
+## Decisão adicional da Sprint 3 — Menções em eventos
 
-✅ Reconciliação de identidade entre snapshots de preparation, inWar e warEnded
-
-✅ Busca por guerras compatíveis antes da criação de um novo warKey
-
-✅ Validação pelo clã monitorado
-
-✅ Validação pelo adversário
-
-✅ Validação pelo tamanho da guerra
-
-✅ Validação por proximidade temporal
-
-✅ Preservação do warKey existente quando a guerra já é conhecida
-
-✅ Proteção contra duplicidades provocadas por mudanças de timestamp
-
-✅ Snapshots em preparation removidos do histórico individual do jogador
-
-✅ Preservação de guerras encerradas mesmo quando o jogador não utilizou ataques
-
-✅ Auditoria do registro duplicado em produção
-
-✅ Backup consistente do SQLite antes da correção
-
-✅ Remoção segura do snapshot histórico fantasma
-
-✅ Preservação integral da guerra definitiva
-
-✅ Validação dos ataques e estrelas após a limpeza
-
-### Event History UX
-
-✅ Jogos do Clã adaptado para ocupar corretamente a largura disponível
-
-✅ Melhorias responsivas no histórico individual dos Jogos do Clã
-
-✅ Padronização dos badges de participação
-
-✅ Alinhamento vertical dos indicadores históricos
-
-✅ Correção da linha de base dos valores no desktop
-
-✅ Refinamento do cabeçalho do Raid Weekend
-
-✅ Badge de participação do Raid Weekend reorganizado no desktop
-
-✅ Jogos do Clã e Raid Weekend com linguagem visual consistente
-
-✅ Histórico recente limitado para impedir crescimento vertical ilimitado
-
-✅ Dados históricos completos preservados no SQLite
-
-### Estratégia de crescimento histórico
-
-✅ Separação entre armazenamento completo e visualização resumida
-
-✅ Perfil preparado para apresentar somente registros recentes
-
-✅ Fundação visual para crescimento de múltiplas temporadas dos Jogos do Clã
-
-✅ Fundação visual para crescimento contínuo dos Raid Weekends
-
-### Próxima evolução — Histórico Completo
-
-⬜ Criar área dedicada ao histórico completo do jogador
-
-⬜ Histórico completo de guerras
-
-⬜ Histórico completo de CWL
-
-⬜ Histórico completo dos Jogos do Clã
-
-⬜ Histórico completo de Raid Weekend
-
-⬜ Paginação dos registros históricos
-
-⬜ Filtros por ano
-
-⬜ Filtros por período
-
-⬜ Navegação entre modalidades históricas
-
-⬜ Indicadores de evolução temporal
-
-⬜ Comparações entre períodos
-
-⬜ Preparar gráficos históricos de desempenho
+Todas as menções reais de todos os eventos serão Clan Premium após lançamento. Criar chave geral persistente “Menções em eventos” no /config de grupo, com selo Premium e cadeado aberto durante preparação; após ativação, cadeado fechado para Free e aberto para Premium autorizado. Chave geral não substitui configurações específicas dos eventos, que permanecem preservadas. Desligar a chave ou negar direito elimina somente o ping, não o aviso ou os nomes em texto. Migração preserva comportamento atual; nenhuma cobrança, novo ping ou bloqueio comercial nesta sprint. Detalhes e aceite no brief ativo.
 
 ---
 
-# ✅ v0.9.6 — KODA Verification Gateway
+# Atualização de prioridades — 16/12/2026 (BRT)
 
-## Objetivo
+Este adendo mantém a ordem revisada em 15/12 e registra a entrega da Sprint 3 e o escopo da próxima sprint. Não altera o histórico anterior nem autoriza contratação, enforcement ou deploy por si só.
 
-Criar a primeira integração oficial entre o Kings of Doom Command Center e o KODA, utilizando o portal como camada web segura para fluxos iniciados pelo WhatsApp que exigem confirmação de identidade fora da conversa.
+## Situação das entregas
 
-### Entregas concluídas
+| Sprint | Prioridade | Estado em 16/12 |
+|---|---|---|
+| 1 | Desvinculação comercial | Concluída no escopo revisado |
+| 2 | Inteligência administrativa, canal oficial, comunicados | Encerrada com ressalvas registradas |
+| 3 | Clan Premium — preparação | v0.23.0 / RC6-r4 implantado (b5a41d5); implementação entregue; homologação natural em acompanhamento |
+| 4 | Player Premium | Brief preparado: 4A Agenda Inteligente, depois 4B Ranqueadas |
+| 5 | KODA Creators | Planejada |
+| 6 | Assinaturas, pagamentos, direitos persistentes e comissões | Planejada |
+| 7 | Homologação, transição e lançamento | Planejada; exige aprovação explícita |
+| 8 | Internacionalização / PayPal USD | Planejada |
 
-✅ Rota localizada para verificação de contas Clash
+### Sprint 3 — entrega e pendências não bloqueantes ao planejamento
 
-✅ Página dedicada em `/[locale]/koda/verify/[token]`
+- Catálogo e gates de Clan Premium em preparação, sinalização Premium e preferências de eventos, associação administrativa e personalizada dos cards.
+- 20 opções de paleta (incluindo Original), RGB/HEX, profundidade e motor adaptativo nas nove famílias de cards; assinatura de clã personalizada/oculta, badges do arsenal no canto inferior esquerdo e resumo de alterações do /config.
+- Guerra e CWL: lembretes Premium de defesa 6/3/1 h, chaves independentes, /doado (/donated) com confirmação e suspensão específica da batalha em todos os destinos elegíveis. RC6-r1 determina execução apenas em grupo autorizado, mesmo sem acompanhamento do clã no grupo de origem.
+- RC6 em `e7b28cb`, TypeScript e 1.180 assertions das cinco suítes no Windows; suíte RC6 repetida na VPS. RC6-r1 `f825f4e` restringiu /doado a grupos e publicou v0.23.0; RC6-r2 `6e32287` corrigiu validação de TAG e antecipação do /doado; RC6-r3 `e550522` integrou @all nativo; RC6-r4 `b5a41d5` corrigiu repetição de envio ambíguo (209 assertions de defesa, TypeScript OK no Windows/VPS). /vincular, /rankdefesas, menção coletiva nativa e confirmação entre grupos observados/aceitos. Detalhes em RELEASES.md e brief arquivado.
+- Monitorar os marcos naturais de guerra no rec (3/1 h após correção; última imagem das 16h43 sem novo aviso após 16h29), confirmação /doado quando doações reais concluídas, independência dos ataques e CWL em temporada real; manter revisão visual das paletas. Bloqueio privado de /doado coberto nos testes RC6-r1; confirmação entre grupos validada em produção. Corrigir regressões críticas antes de expandir notificações privadas. Não apagar ledgers ou forçar eventos.
+- Nenhum plano ativo, pagamento ou enforcement foi habilitado pela Sprint 3.
 
-✅ Interface independente da Navbar e Footer do Command Center
+## Sprint 4 — Player Premium (próxima sprint)
 
-✅ Criação do `LocaleShell` para rotas especiais
+**Objetivo:** tornar a rotina do jogador mais organizada, acompanhando uma ou várias contas Clash vinculadas ao mesmo perfil WhatsApp. A entrega é separada em duas etapas: primeiro a agenda pessoal, depois as ranqueadas. Preparação e homologação assistida antes do lançamento.
 
-✅ Identificação visual da conta sendo verificada
+**Produto acordado (revisão de 16/12/2026):** Player Premium — R$ 7,90/mês para 5 contas verificadas monitoradas, R$ 1,90/mês por conta adicional. Direito pertence à identidade WhatsApp do assinante, independente do Clan Premium (R$ 12,90/mês planejado) e do grupo onde solicita o painel. Vinculação de contas permanece gratuita, sem novo limite comercial. A ordem persistente das contas verificadas determina quais estão contempladas, com cadeado discreto nas excedentes; reordenar/retirar/reinserir no monitoramento sem apagar o vínculo. A mesma capacidade vale para agenda e ranqueadas; excedentes não geram consultas Premium. Nenhuma cobrança ou assinatura real na Sprint 4. Sprint 6 fica responsável por faturamento, vigência, adicionais, pró-rata e renovação.
 
-✅ Exibição do nome do jogador
+**Isenção institucional aprovada:** jogadores da K.O.D., K.O.D.rec e Insurreição terão Player Premium integral, gratuito e sem limite comercial de contas. Proposta operacional sujeita a confirmação das TAGs oficiais e regra de filiação: pelo menos uma conta própria verificada com filiação atual comprovada a um dos três clãs concede direito à identidade do jogador e abrange suas demais contas verificadas. Não usar nome do clã, simples cadastro de clã, associação administrativa ou presença no WhatsApp como prova. Isenção distinta de plano pago; sem bypass de opt-in, verificação, limites técnicos, cache ou dedup. Falha de API não comprova ingresso/saída; revalidar com fonte confiável, não cobrar automaticamente; na saída confirmada, preservar vínculos/config e aplicar apenas direito pago vigente, ou Free após enforcement. TTL/tolerância a aprovar.
 
-✅ Exibição da tag do jogador
+**Painel individual aprovado:** /jogador em PT-BR e /player em EN em grupo KODA aprovado, sem requisito de administrador; link privado temporário de 10 min no padrão /config | /settings. Painel web PT/EN separado de configurações do grupo, sessão por usuário, selo PREMIUM e cadeados; capacidade, ordem, seleção, agenda e preferências futuras de ranqueada. Não abrir comandos de usuário no privado, não alterar menu numérico existente.
 
-✅ Campo protegido para Clash API Token
+**Free:** preservar consultas existentes (inclusive /arsenal, /rank, /rankataques e /rankdefesas), perfil e autovinculação de múltiplas contas/clãs, avisos gerais já existentes em grupos e demais direitos estabelecidos. A exclusividade planejada é a agenda ativa e os lembretes pessoais automatizados, não retirar consultas manuais. Não cobrar nem ativar bloqueios comerciais durante a preparação.
 
-✅ Estado de carregamento da sessão
+### Etapa 4A — Agenda Inteligente do Jogador (prioridade 1)
 
-✅ Estado de sessão inválida
+Entregar uma agenda personalizada diretamente no privado da KODA, útil tanto para uma conta quanto para múltiplas contas, com visão resumida dos compromissos e pendências reais. Separar dados confirmados dos indisponíveis; não presumir participação ou pendência apenas porque um clã está vinculado.
 
-✅ Estado de sessão expirada
+| Evento | Informação a consolidar, quando disponível |
+|---|---|
+| Guerra normal | Conta/clã, participação, ataques usados/restantes e prazo de batalha |
+| CWL | Conta/clã, rodada ativa, participação, ataque realizado/pendente e prazo real |
+| Raid Weekend | Participação, ataques usados/restantes conforme dados confiáveis e prazo da Raid |
+| Jogos do Clã | Pontuação conhecida, meta de evento configurada/confirmada se disponível e prazo |
+| Ranqueadas | Espaço para integrar status e pendências somente após a etapa 4B |
 
-✅ Estado de conta verificada
+**Fluxo aprovado e detalhes operacionais a validar antes de codificar**
 
-✅ Sessões temporárias iniciadas pelo KODA
+1. /jogador ou /player no grupo aprovado abre sessão web pessoal, link somente no privado; painel no padrão /config e categoria JOGADOR/PLAYER com selo PREMIUM. Identidade, expiração, autorização de rota e formulário validadas no backend; aviso no grupo não revela dados pessoais.
+2. Jogador visualiza contas e ordena/seleciona as verificadas vinculadas que sua capacidade contempla. Base 5, +1 por adicional, ilimitado para isentos. Cadeado nas excedentes, sem excluir vínculos; pode mudar ordem e ativar/desativar. Filtrar contas excedentes antes de consultas de Agenda e Ranqueadas; revalidar antes de envio, sem repetir notificações por mudança de ordem.
+3. Consolidar uma mensagem privada legível, com visão geral por evento e agrupamento por conta quando necessário; destacar prazos e pendências, evitar spam de uma mensagem para cada conta. Ordenar por urgência e mostrar horário local/fuso explicitamente.
+4. Propor resumo diário em horário escolhido pelo usuário (cadência, horário padrão, fuso e lembretes extras a aprovar). Separar consulta manual de agendamento. Não enviar mensagens automáticas antes de consentimento/ativação explícita; desativação interrompe futuras notificações. Nova automação default OFF, mesmo em preparação; piloto restrito aos perfis escolhidos pelo responsável.
+5. Diferenciar sem pendências, não participante, evento encerrado, API indisponível e desconhecido. Não inventar meta, contagem de ataques, pontos ou prazo; marcar dados desatualizados e evitar avisos incorretos.
 
-✅ Links individuais de verificação
+**Implementação técnica a planejar**
 
-✅ Validade limitada das sessões
+- Auditar serviços existentes de identidade (`src/users/`), Clash API, trackers de guerra/CWL, Raid, Clan Games, localidade e ciclo de envio; reaproveitar fontes, cache e scheduler onde couber. Confirmar campos disponíveis por evento antes de fechar o formato.
+- Política Player Premium independente da de clã: direito por usuário canônico, preparação vs enforcement futuro, gate no backend e worker, reaproveitando contratos de entitlement em vez de assinatura fictícia. Política de capacidade de 5 + adicionais e isenção institucional separadas; sessão pessoal isolada da de grupo, preferência de ordem/seleção, backend autoritativo. Usar resolução PN/LID segura e revalidação dos vínculos.
+- Preferências e agendamento persistentes no SQLite, alterações aditivas e compatíveis com dados existentes. Instantes em UTC, apresentação por fuso escolhido; considerar horário de verão e mudança de fuso. Fuso inicial America/Sao_Paulo é sugestão para PT-BR, não decisão final para todos.
+- Deduplicação persistente por identidade, janela agendada e evento/conta quando necessário; distinguir consulta sob demanda e envio automático, limitar frequência, reavaliar opt-in, vínculo, elegibilidade e atualidade antes de expedir. Serializar envios com política de retry explícita; não tratar falha ou timeout ambíguo como autorização a reenviar em massa. Conforme a lição RC6-r4, reservar a chave de envio atomicamente no SQLite antes do transporte; resultado incerto ou reserva pendente após reinício consome o marco, sem retry automático.
+- Não exigir que a conta ou o clã sejam acompanhados em grupo para receber agenda privada. Não divulgar dados do perfil a grupos ou outros usuários.
+- Tratar indisponibilidade e limites da Clash API com cache/coordenação de consultas, backoff e telemetria; não degradar workers dos grupos nem duplicar avisos do clã.
 
-✅ Integração com Português do Brasil
+**Critérios de aceite 4A:** TypeScript; testes de política e autorização, uma/múltiplas contas, dados parciais, idioma/fuso, opt-in e opt-out, revogação/desvinculação, agenda sem pendências, deduplicação, reinício, atraso e falha de API/WhatsApp com relógio controlado e SQLite temporário. Piloto de mensagem privada em perfis escolhidos pelo responsável, antes de habilitar para qualquer público. Aprovar o fluxo e a experiência visual/textual antes de avançar à etapa 4B.
 
-✅ Integração com Inglês
+### Etapa 4B — Ranqueadas (prioridade 2, após 4A)
 
-✅ Traduções através do `next-intl`
+**Objetivo:** auxiliar o jogador a não perder a inscrição de uma temporada ranqueada e a completar os ataques quando estiver participando. Dados e prazos precisam vir de fonte confiável; não prometer que o lembrete, por si só, impede rebaixamento.
 
-✅ Locale definido através da URL gerada pelo KODA
+1. Lembrete privado de inscrição quando a conta for elegível, houver janela de inscrição confirmada e ainda não estiver inscrita, visando evitar rebaixamento por inatividade. Interromper após inscrição confirmada ou encerramento da janela.
+2. Durante temporada ativa, lembretes de ataques restantes e prazo de conclusão por conta, somente com participação e pendência confirmadas; cessar ao completar os ataques ou encerrar a temporada.
+3. Integrar estado ranqueado à Agenda Inteligente sem duplicar notificações; distinguir resumo diário de lembrete acionável. Se a API não expuser evidência suficiente sobre inscrição, janela ou elegibilidade, apresentar indisponibilidade ou postergar o aviso específico; não inferir ausência de inscrição a partir de erro/ausência de dados.
+4. Propor preferências separadas para inscrição e ataques, horários/limites a validar com o responsável e possibilidade de desativação. Não substituir os horários de Guerra/CWL por uma regra presumida para ranqueadas.
+5. Reutilizar serviços e consultas atuais de ranked, clocks e identidade da 4A. Deduplicação por usuário, TAG da conta, temporada real, tipo de lembrete e janela; revalidação antes de enviar e sem replay indiscriminado de janelas passadas. A API pode variar por estado/temporada; validar contrato e amostra real antes de implementar notificações de inscrição.
+6. Manter dados privados, PT-BR/EN, Free sem mensagens Premium após lançamento e sem alteração dos cards/consultas manuais. Acompanhar desempenho e impacto das consultas.
 
-✅ Gateway server-side para consulta de sessões
+**Critérios de aceite 4B:** casos sem temporada, janela de inscrição aberta/fechada, inscrito/não inscrito quando confirmável, temporada ativa com ataques pendentes/completos, erro de API, mudança de temporada, múltiplas contas, opt-out, deduplicação e reinício. Teste simulado primeiro; homologação natural com conta real em temporada ativa/inscrição antes de declarar entrega completa. A agenda 4A deve estar validada antes de adicionar lembretes 4B.
 
-✅ Gateway server-side para confirmação da conta
+### Sequência executiva e limites da sprint
 
-✅ Comunicação autenticada com a API privada do KODA
+- Primeiro (4.0): receber ZIP do HEAD real, revisar fonte, Guidelines/Incidents, contratos de dados e preferências; validar TAGs oficiais e comprovação de filiação, layout textual PT/EN, UX de painel individual, sessão/HTTP, matriz de fonte/cobertura e aceite 4A. Brief ativo detalha 4A.1–4A.4 e 4B.1–4B.3; confirmar propostas antes de código.
+- Segundo: implementar 4A com testes e patch incremental; homologar no privado. Manter monitoramento da RC6 em paralelo.
+- Terceiro: validar dados reais de ranqueada, implementar 4B após aceite da agenda, testar e homologar.
+- Quarto: atualizar RELEASES.md e registrar decisões/pendências no brief. Não ativar anúncios automáticos nem cobranças apenas ao concluir os testes.
+- Não incluir checkout, assinaturas recorrentes, direito persistente comercial definitivo, KODA Creators, PayPal, treinador/estatísticas avançadas, card de agenda HD ou mudança do site neste escopo sem aprovação específica. A agenda proposta é mensagem organizada no privado.
+- Pendente de decisão: horário/cadência e fuso inicial, detalhes do painel e controles de seleção, novos vínculos, validade de comprovação de filiação, TAGs dos clãs, cobertura das fontes e horários de ranqueadas. O comando e o limite comercial estão definidos. Opt-in explícito com automação default OFF é requisito de segurança. Os demais pontos são propostas, não requisitos já implantados.
 
-✅ Segredo privado mantido exclusivamente no backend
+## Backlog preservado
 
-✅ Clash API Token não persistido pelo Command Center
+- **Isenção de Clan Premium para os cinco grupos oficiais da organização:** aprovada como direção de produto para ajuste futuro, distinta da isenção pessoal dos jogadores. Identificar os cinco IDs de grupo e pares TAG/grupo autorizados; não ampliar direitos a outros grupos/clãs por nome, comunidade ou presença. Revisar gates Clan Premium após a prioridade de Player Premium; não alterar comportamento atual neste desenvolvimento.
 
-✅ Arquitetura preparada para comunicação local entre site e bot na mesma VPS
-
-✅ Interface responsiva para dispositivos móveis
-
-### Validação de produção pendente
-
-✅ Rotas de apresentação e verificação da KODA publicadas
-
-🟨 Validar a configuração da URL e do segredo da API privada da KODA em produção
-
-🟨 Confirmar comunicação `Command Center → KODA` através de `127.0.0.1:3100`
-
-🟨 Validar abertura de um link real gerado pelo `/linkplayer`
-
-🟨 Validar consulta de uma sessão real do KODA
-
-🟨 Validar envio de Clash API Token através do portal
-
-🟨 Confirmar encerramento da sessão após verificação bem-sucedida
-
-🟨 Confirmar vínculo definitivo `WhatsApp User ↔ Clash Player`
-
-🟨 Validar experiência completa em dispositivo móvel
-
-### Próxima evolução — KODA Web Integration
-
-✅ Adicionar identidade visual oficial do KODA à página
-
-⬜ Refinar mensagens de erro retornadas pela API
-
-⬜ Criar experiência específica para conta já vinculada
-
-⬜ Criar experiência específica para sessão já utilizada
-
-✅ Criar página pública de informações do KODA
-
-⬜ Integrar status operacional do KODA ao Command Center
-
-⬜ Preparar futuras visualizações de contas vinculadas
-
-⬜ Preparar futuras visualizações de clãs vinculados
-
-⬜ Preparar futura integração com tracking e eventos do KODA
-
-⬜ Preparar páginas públicas de Releases e Roadmap do KODA
+- INC-027 (/grupos): contagem inconclusiva, não usar para cobrança ou autorização.
+- INC-028/029: reconciliação de layouts/comunicados incertos sem reenvio por suposição.
+- Homologação natural dos Jogos do Clã, Collector 2.0, evidências de canal e demais pendências históricas permanecem conforme registros anteriores. Site segue projeto separado.
 
 ---
 
-# 🟨 v0.9.7 — Player Arsenal Visual System & KODA Public Experience
+# Atualização de prioridades — 17/12/2026 (BRT)
 
-## Objetivo
+Decisão aprovada: concluir a homologação da Agenda Inteligente antes de iniciar a Sprint 5 — Segurança, Titularidade e Acompanhamento Compartilhado. Este adendo prevalece sobre as numerações e prioridades anteriores, inclusive as referências a sprints futuras no Sprint Brief, sem apagar o histórico. Não autoriza mudanças no runtime, banco, titularidades ou cobranças.
 
-Consolidar a linguagem visual do Arsenal do Jogador e transformar o KODA em uma superfície pública integrada ao Kings of Doom Command Center, preservando a experiência mobile-first e a separação arquitetural entre divulgação, navegação institucional e verificação segura de contas.
+## Sprint 4 — prioridade imediata: concluir a agenda pessoal
 
-### Entregas concluídas
+- Baseline de homologação: RC6, commit `ab6e8e6`; produção anterior em `b5a41d5`. TypeScript e suíte RC6 aprovados no Windows; painel e reordenação de jogadores no /perfil validados no WhatsApp real. A prévia com API real da RC4 foi validada em ambiente isolado. Ainda não declarar a entrega automática integralmente homologada.
+- Prosseguir somente com as contas próprias, verificadas, selecionadas e sem conflito de titularidade, no piloto autorizado. Lethis e Bella ficam temporariamente fora do acompanhamento: a consulta somente leitura encontrou duas identidades verificadas por TAG; isso não comprova que sejam pessoas distintas nem que exista uso indevido. Múltiplos vínculos podem ser legítimos. Esta exclusão decorre da política conservadora do RC6 e é temporária; não desvincular, transferir, mesclar ou rebaixar registros para contornar o conflito.
+- Validar agenda no privado, horários locais e frequência escolhidos, eventos ativos e pendências comprovadas, atualização após cumprimento, ausência de mensagem quando tudo estiver concluído, opt-out, limites compartilhados, deduplicação e comportamento após reinício/falha. Não ampliar o piloto automaticamente.
+- Preservar o escopo da etapa 4B (ranqueadas), reconhecimento e incentivo, sem ativar lembretes cujas regras ou fontes ainda não estejam validadas. Registrar pendências e revisar a sequência dessas entregas no fechamento da agenda. A próxima prioridade de desenvolvimento após o aceite da agenda é a segurança de titularidade; não iniciar seu código durante esta homologação.
+- Manter o preço oculto na prévia, os vínculos e consultas gratuitas, a isenção institucional planejada e a automação restrita ao piloto. Nenhuma cobrança ou enforcement comercial.
 
-✅ Padronização visual dos estados maximizados no Arsenal do Jogador
+## Sprint 5 — Segurança, Titularidade e Acompanhamento Compartilhado (próxima prioridade)
 
-✅ Definição do dourado `#FACC15` como cor oficial de destaque para unidades e equipamentos no nível máximo
+Objetivo: distinguir o titular administrativo de cada TAG, os vínculos verificados com diferentes identidades e os destinatários autorizados de acompanhamento. Preservar múltiplas vinculações legítimas (inclusive números da mesma pessoa e familiares), sem confundir associação/verificação com prova de propriedade exclusiva ou direito automático a dados privados. Manter recuperação simples e segura quando o número de WhatsApp mudar, for perdido, cancelado ou roubado. Segurança e gestão de vínculos gratuitas para Free e Premium; notificações privadas automatizadas dependem da cobertura válida da TAG. Concluir antes da ativação das assinaturas.
 
-✅ Remoção da indicação textual de MAX em favor de bordas, badges de nível e glow contextual
+### Escopo planejado
 
-✅ Preservação da identidade de raridade dos Equipamentos de Herói
+1. Auditar os vínculos múltiplos e a resolução confiável da identidade WhatsApp (PN/LID). Distinguir aliases da mesma identidade de números e perfis genuinamente distintos. Uma TAG pode constar como verificada em mais de um perfil, sem atribuir automaticamente titularidade administrativa a todos. Propor identidade interna persistente, independente do número, e migração não destrutiva; não eleger titular por antiguidade nem excluir vínculos automaticamente. Titular administrativo é um papel na KODA, não declaração de propriedade legal da conta no jogo.
+2. Transferência convencional: nova verificação da TAG pelo token do Clash mais autorização pelo número antigo, com confirmação explícita e sessão temporária de uso único. Revogar o papel administrativo anterior atomicamente após sucesso, sem apagar vínculos legítimos. Revisar autorizações de acompanhamento explicitamente na transferência.
+3. Recuperação de emergência: prova de controle da TAG pelo Clash e código de recuperação previamente emitido, de uso único, armazenado apenas de forma criptograficamente protegida. E-mail de recuperação opcional em etapa posterior, após definição do fluxo de verificação. Sem depender exclusivamente do telefone perdido.
+4. Recuperação excepcional: nova verificação do Clash, aviso ao titular anterior sem expor dados do novo contato, análise adicional e período de segurança a definir (referência inicial de 24–48 horas). Contestação exige revisão segura; mero decurso de prazo ou posse do token do Clash não transfere automaticamente o perfil ou assinatura.
+5. Separar transferência de uma TAG de migração de todo o perfil. A migração integral exige prova adicional e preservação controlada das preferências, ordem de contas/clãs e, futuramente, da assinatura; não transfere privilégios administrativos de grupos por presunção nem concede acesso a outras TAGs sem validação apropriada.
+6. Implementar limites de tentativas, expiração e revogação de sessões, notificações de segurança, auditoria sem segredos, proteção transacional contra concorrência e impedimento de consultas e envios redundantes por TAG/destinatário/janela. Entregas intencionais a destinatários distintos e autorizados não são duplicidades. Não armazenar tokens do Clash, pedir senha do Supercell ID ou códigos SMS. Somente disputa real de titularidade ou autorização inválida exige contenção proporcional e revisão; múltiplos vínculos legítimos não são motivo de bloqueio. Não suspender automaticamente contas sem conflito do mesmo perfil.
+7. Homologar com os dois números pessoais e contas do responsável, incluindo Lethis e Bella após confirmar as identidades; simular perda de acesso, contestação, código inválido/reutilizado, migração interrompida, concorrência, reinício, revogação, ordem e preferências preservadas, e ausência de acesso indevido ou duplicidade por destinatário. Testar também dois números do mesmo titular, acompanhamento por terceiro autorizado, aceite/recusa de convite, revogação, TAG sem cobertura, fim do plano, limites e compartilhamento da consulta. Testes em SQLite temporário antes da homologação controlada. Nenhuma migração em massa sem plano, backup e aceite.
 
-✅ Fundo azul para equipamentos comuns
+### Acompanhamento compartilhado — decisão de produto aprovada
 
-✅ Fundo roxo/fúcsia para equipamentos épicos
+- Manter assinatura vinculada à identidade pagadora e capacidade comercial de cinco TAGs por R$ 7,90/mês e R$ 1,90 por TAG adicional; isenção institucional planejada preservada. Uma TAG coberta consome uma única vaga no plano que a cobre, independentemente da quantidade de destinatários autorizados. Não cobrar uma nova assinatura apenas para receber o acompanhamento delegado. Definir regras de colisão quando a mesma TAG constar em mais de um plano, sem duplicar automaticamente cobranças ou direitos.
+- Separar três conceitos: vínculo/verificação da TAG (controle demonstrado naquele momento, não propriedade exclusiva), titular administrativo da TAG na KODA (gerencia autorizações e transferência) e acompanhante autorizado (recebe apenas as notificações daquela TAG). Não exigir Premium próprio do acompanhante nem liberar benefícios para suas outras contas por delegação.
+- No /jogador | /player, permitir que o titular convide outro número e que o destinatário aceite expressamente no seu próprio WhatsApp/painel seguro. Revogar acesso a qualquer momento, sem remover vínculo gratuito legítimo. Convites temporários, vinculados à TAG e ao destinatário, sem divulgar telefones, tokens ou dados de outras contas. Acompanhamento não concede acesso ao jogo, à assinatura, às permissões administrativas de grupo ou ao perfil integral do titular.
+- Respeitar o fuso, opt-in, cadência, frequência e limite diário de cada destinatário. Consolidar pendências por destinatário, revalidar cobertura e autorização antes de cada envio, cessar imediatamente futuros envios após revogação ou perda de cobertura e compartilhar consultas/cache por TAG quando os dados permitirem. Usar ledger persistente por identidade destinatária e janela/evento, sem reprocessar entrega ambígua; planejar teste de concorrência e reinício.
+- Limite de destinatários: proposta inicial de até dois adicionais por TAG, além do titular, ainda não aprovada. Definir proteção contra abuso e custo operacional na Sprint 5. Alterar o limite sem remover vínculos gratuitos. Não ativar acompanhamento com base apenas na existência de vínculo verificado, sem consentimento e cobertura.
+- Exemplo de aceite: dois números da mesma pessoa ou um familiar/acompanhante autorizado recebem a agenda referente à mesma TAG; cada um mantém configurações próprias. Uma única vaga e consulta compartilhada quando possível; nenhum acesso às demais contas. A titularidade original da TAG permanece inalterada. Vínculos antigos de múltiplas pessoas são preservados e regularizados sem concessão automática de acesso Premium.
 
-✅ Estrutura visual neutra para cards e estados não maximizados
+**Sequência preliminar:** RC1 auditoria, identidade, papéis e cobertura; RC2 delegação, transferência e recuperação; RC3 migração de perfil, integração segura da agenda e dos lembretes, testes e homologação. Decisões técnicas finais, meios de recuperação e operação excepcional serão aprovados no Sprint Brief específico ao abrir a Sprint 5. E-mail de recuperação pode ser entregue posteriormente. Nenhuma assinatura real será criada para testar a migração.
 
-✅ Glow de hover e destaque do badge de nível em itens maximizados
+## Ordem de execução vigente
 
-✅ Ajustes individuais de escala e posicionamento através do catálogo central de assets
+| Sprint | Prioridade |
+|---|---|
+| 1–3 | Entregas anteriores preservadas; pendências registradas |
+| 4 | Player Premium — concluir Agenda Inteligente; ranqueadas e reconhecimento preservados no plano |
+| 5 | Segurança, Titularidade e Acompanhamento Compartilhado — pré-requisito do lançamento pago |
+| 6 | KODA Creators |
+| 7 | Assinaturas, pagamentos, direitos persistentes e comissões por pagamento |
+| 8 | Homologação integral, política de transição e lançamento comercial explícito |
+| 9 | Internacionalização / PayPal USD |
 
-✅ Correções de enquadramento em Equipamentos, Tropas e Pets
-
-✅ Revisão dos nomes em Português do Brasil dos Equipamentos de Herói
-
-✅ Revisão dos nomes em Português do Brasil dos Pets
-
-✅ Primeira landing page pública do KODA em `/[locale]/koda`
-
-✅ Desenvolvimento mobile-first da página pública do KODA
-
-✅ Integração do KODA à Navbar principal e ao menu mobile
-
-✅ Integração da landing ao Footer institucional do Command Center
-
-✅ Refinamento do `LocaleShell` para manter somente `/[locale]/koda/verify/[token]` fora da navegação institucional
-
-✅ Separação explícita entre landing pública e fluxo seguro de verificação
-
-✅ Criação da identidade visual oficial do KODA
-
-✅ Criação do logotipo oficial do KODA
-
-✅ Criação de versão transparente do logotipo para utilização no site
-
-✅ Integração do logotipo oficial ao Hero da landing
-
-✅ Criação de imagem oficial para o perfil do KODA no WhatsApp
-
-✅ Consolidação da identidade visual dark navy, slate e dourado entre Command Center e KODA
-
-✅ Revisão dos nomes em Português do Brasil das Tropas
-
-✅ Revisão dos nomes em Português do Brasil dos Feitiços
-
-✅ Revisão dos nomes em Português do Brasil das Máquinas de Cerco
-
-✅ Localização dos assets corretos para unidades que utilizavam imagens ausentes ou inadequadas
-
-✅ Substituição dos assets identificados como incorretos
-
-✅ Ajustes finais de escala e posicionamento das categorias do Arsenal
-
-✅ Revisão visual final do Arsenal do Jogador em desktop e mobile
-
-### Próximas evoluções — KODA
-
-⬜ Refinar conteúdo e composição visual da landing pública
-
-✅ Exemplos reais de automações no WhatsApp publicados na landing da KODA
-
-⬜ Configurar CTA definitivo de contato pelo WhatsApp
-
-⬜ Criar card visual completo do estado da conta do jogador
-
-⬜ Criar acompanhamento individual da Liga de Troféus pelo KODA
-
-⬜ Expandir a experiência individual para Raid Weekend
-
-⬜ Expandir a experiência individual para Jogos do Clã
-
-⬜ Integrar histórico e indicadores individuais do Player Intelligence ao KODA
+**Próxima ação:** continuar o piloto real da agenda nas contas elegíveis pela política atual do RC6, sem alterar vínculos existentes; registrar o aceite antes de abrir a Sprint 5.
 
 ---
 
-# ✅ v0.9.8 — CWL Season Pass Reliability & Ceremony Experience
+# Atualização de prioridades — 17/12/2026 (BRT) — Sprint 4 / RC8
 
-## Objetivo
+Este registro complementa o adendo anterior e prevalece sobre a descrição de piloto individual como única modalidade. Mantém o histórico e as decisões de segurança, monetização e acompanhamento compartilhado; não constitui confirmação de deploy.
 
-Fortalecer o Passe de Temporada da CWL desde o encerramento da liga até a apresentação pública do vencedor, garantindo consistência histórica, criação automática do evento, recuperação segura após indisponibilidade da Clash API e uma experiência de cerimônia individual para cada visitante.
+## Entregas implementadas e verificadas
 
-### Entregas concluídas
+| Entrega | Situação em 17/12 |
+|---|---|
+| Painel pessoal /jogador / /player em grupo aprovado; link privado de uso limitado; ordem de contas e clãs e seleção de acompanhamento | Implementado; ordem do /perfil e acesso ao painel observados em produção piloto |
+| Agenda de Guerra, CWL, Raid Weekend e Jogos do Clã (quando há evidência suficiente) | Implementada; agenda de guerra e atualização após ataques recebidas no WhatsApp real do piloto; demais eventos em testes e observação |
+| Fuso IANA individual, até dois horários de agenda/dia, opt-in/opt-out, limites e intervalo mínimo | Implementado; proteção de intervalo observada no piloto |
+| Resultados individuais de ataques, participação e prazos por conta/evento; guerra e CWL simultâneas em clãs distintos | RC6-r1 implementada e testada; confirmação de múltiplos eventos em campo ainda pendente |
+| Ranqueada semanal | RC7-A/B/D implementadas; evidência real de Lethis e reconciliação do ataque, troféus e posição; prazo previsto, identificado como estimativa |
+| Lenda I | RC7-C/D: leitura real do histórico de Mihawk; cobertura somente observada, sem saldo restante confiável ou alerta independente |
+| Beta aberto Player Premium | RC8 implementada, TypeScript e 892 assertions de 11 suítes aprovados no Windows; aguardando commit, deploy e ativação controlada |
 
-✅ Correção da exibição de vencedor pertencente a temporada anterior
+## Decisões vigentes do beta
 
-✅ Associação determinística de cada evento através de `season + clanTag`
+- Disponibilizar gratuitamente para jogadores de grupos autorizados que aderirem pelo /jogador ou /player. Até cinco primeiras contas elegíveis por perfil; exigir seleção explícita de conta(s), agenda habilitada, fuso válido e salvamento. Ranqueada depende da preferência correspondente. Não ativar automaticamente os usuários nem reaproveitar consentimento de piloto.
+- Preservar a ordem personalizada, os vínculos existentes e todas as consultas gratuitas. Vínculos múltiplos/conflitantes seguem temporariamente fora da automação; não presumir fraude nem alterar titularidade. Nenhum preço exposto, cobrança, assinatura comercial, enforcement ou isenção institucional ativada.
+- Janela beta inicial proposta de sete dias, sujeita à decisão operacional (máximo técnico de 14 dias por janela). Coorte identificada pelo início UTC; alterar o início requer nova adesão. Separar chaves de acesso, agenda e ranqueada; desabilitar piloto individual durante beta.
+- Worker único, um perfil por tick serializado de 15 s, lotes de até 32 inscrições e até 24 chamadas lógicas por perfil/ciclo. Janela local de até 30 min para recuperação do horário; em sobrecarga, coleta inconclusiva ou indisponibilidade pode haver omissão. Nunca prometer entrega exata. Revalidar grupo, vínculo, elegibilidade, consentimento e limite imediatamente antes do envio.
+- Silêncio se não houver pendência comprovada; resultados concluídos podem acompanhar uma pendência, mas não disparam por si sós. Lenda I permanece contexto observado quando acompanhado de pendência confirmada. Ledgers persistentes impedem reenvio automático de tentativa incerta; ACK não prova leitura.
+- Acompanhamento por relatório agregado `src/scripts/report-player-beta.ts`, logs do worker, feedback dos usuários e teste específico de Lenda I com Mihawk. Comparar dados e virada diária com o jogo; validar CWL/raides/Jogos do Clã em eventos naturais e cobertura de fontes em clãs diferentes.
 
-✅ Preservação permanente dos sorteios e vencedores históricos
+## Próximas prioridades
 
-✅ Manutenção independente do histórico de K.O.D. e K.O.D.rec
+1. Publicar v0.24.0 (RC8) somente após commit, backup, validação VPS e configuração explícita do beta. Anúncio de release único por versão; campanha de imagem do Jogador Premium programada para 17/12 às 09h BRT após aceite e autorização pela CLI (grupos externos aprovados com presença recente e canal oficial).
+2. Homologação em produção: opt-in em novos perfis, horários locais de regiões distintas, limites e desempenho sob carga, evidência de entrega, eventos reais e correções encontradas no beta.
+3. Reconhecimento e incentivo personalizado — próximo incremento da Sprint 4; banco de frases aprovadas, reconhecimento baseado em eventos/dados verificáveis, opt-in, frequência e integração sem spam. Não anunciar como disponível hoje. Lembretes independentes de inscrição e ataques ranqueados aguardam homologação de calendário/evidência e regras de frequência; nunca inferir inscrição ausente de uma falha de API.
+4. Sprint 5 — Segurança, Titularidade e Acompanhamento Compartilhado, nos termos já aprovados no adendo anterior; antes de monetização real. Preservar recuperação de número e múltiplos destinatários autorizados, sem cobrança duplicada da TAG coberta.
+5. Estabilização paralela do coletor: diagnóstico v1 com logs locais e teste de 22 assertions aprovado no Windows; confirmar instrumentação em ciclos reais, retenção, resumo automático e causa de fontes omitidas (especialmente Gaming Dynasty NP). Não classificar `last_success_at` como evidência de conteúdo coletado. Collector 2.0 para notícias/novidades oficiais do jogo no canal permanece evolução planejada; não incluído na RC8.
 
-✅ Integração da criação do Passe ao encerramento definitivo da CWL
+**Ordem comercial preservada:** Sprint 6 KODA Creators; Sprint 7 assinaturas/pagamentos e direitos; Sprint 8 homologação integral/transição/lançamento; Sprint 9 internacionalização/PayPal USD.
 
-✅ Utilização do CWL Archive como fonte pós-temporada
-
-✅ Recuperação da season correta quando a Clash API não disponibiliza mais a CWL encerrada
-
-✅ Criação idempotente do evento do Passe
-
-✅ Proteção contra duplicação através de `UNIQUE (season, clan_tag)`
-
-✅ Congelamento da lista definitiva de jogadores elegíveis
-
-✅ Preservação da lista congelada após o sorteio
-
-✅ Cálculo do agendamento a partir do `endTime` real da temporada
-
-✅ Sorteio mantido para 12:00 do dia seguinte ao encerramento da CWL
-
-✅ Utilização do fuso `America/Sao_Paulo`
-
-✅ Validação de carregamento completo das guerras antes do encerramento definitivo
-
-✅ Proteção contra snapshots parciais da temporada
-
-✅ Exigência de todas as guerras carregadas em `warEnded`
-
-✅ Fallback seguro através do histórico persistido em SQLite
-
-✅ Cerimônia desacoplada do instante exato do sorteio
-
-✅ Cerimônia disponível para primeira visualização mesmo após o horário oficial
-
-✅ Controle individual da cerimônia por navegador, clã e temporada
-
-✅ Persistência da visualização utilizando `localStorage`
-
-✅ Início automático somente quando o usuário chega à seção do Passe
-
-✅ Utilização de `IntersectionObserver` para detectar visibilidade real da cerimônia
-
-✅ Prevenção de execução da animação fora da viewport
-
-✅ Proteção contra interrupção causada pelo polling periódico da API
-
-✅ Vencedor permanece exclusivamente definido e persistido pelo backend
-
-✅ Frontend permanece sem autoridade para refazer ou alterar o sorteio
-
-### Validações pendentes em produção
-
-⬜ Confirmar criação automática do evento após o encerramento completo da CWL
-
-⬜ Confirmar comportamento independente de K.O.D. e K.O.D.rec
-
-⬜ Confirmar que vencedores históricos permanecem intactos
-
-⬜ Confirmar cerimônia automática na primeira visualização de cada navegador
-
-⬜ Confirmar que a cerimônia não inicia antes de entrar na viewport
-
-⬜ Confirmar acesso posterior direto ao resultado oficial
-
-⬜ Registrar evidências do primeiro ciclo completo após a atualização
 
 ---
 
-# ✅ v0.9.9 — KODA Public Experience & Assistant Identity
+# Atualização de prioridades — 17/12/2026 (BRT) — continuidade após RC8-r2
 
-## Objetivo
+Este adendo prevalece sobre as prioridades anteriores conflitantes, sem apagar o histórico. RC8-r2 (1f7a9cf) implantado na homologação VPS; agenda ranqueada simplificada e meta dos Jogos do Clã configurada ou fallback de 10.000 pontos. A campanha de Jogador Premium teve canal confirmado e 59 grupos processados com status uncertain, sem ID persistido; entregas visualmente observadas, sem comprovação individual integral.
 
-Consolidar a adoção pública da marca KODA — Kings of Doom Assistant — criando uma identidade própria, uma landing mais madura e uma apresentação clara das funcionalidades que conectam WhatsApp e Command Center.
+## Ordem de execução
 
-### Entregas concluídas
+- Concluir a Sprint 4, preservando o beta e suas pendências de homologação e reconhecimento/incentivo; não abrir novas frentes simultâneas.
+- Próxima intervenção autorizada: Sprint 5 — identidade KODA, recuperação de acesso e números adicionais autorizados. Priorizar o caso Bella; depois homologar Lethis e Nemesis. Inspecionar vínculos antes de qualquer alteração; não remover registros nem transferir por TAG pública apenas.
+- Sprint 6 — KODA Creators; Sprint 7 — assinaturas, pagamentos, direitos e comissões; Sprint 8 — homologação, transição e lançamento; Sprint 9 — internacionalização / PayPal USD. Preservar escopos anteriores. Pendências da Sprint 4 permanecem registradas; a intervenção de identidade tem precedência sobre novos incrementos.
+- Sprint futura — Stability & Observability (numeração e janela a definir, sem interromper a intervenção atual). Antes do lançamento pago, avaliar riscos residuais que afetem cobrança, direitos e operação; /grupos não é fonte de faturamento.
 
-✅ Definição pública da marca KODA — Kings of Doom Assistant
+## Sprint 5 — delimitação de produto
 
-✅ Redesign completo da landing pública
+A segurança protege a identidade, permissões e assinatura da KODA, não arbitra propriedade, roubo ou acesso ao jogo. Preservar validações existentes da Clash API, sem criar novas exigências de propriedade do jogo para recuperação KODA. Separar identidade persistente, números autorizados e TAGs monitoradas; assinatura e vigência pertencem à identidade pagadora. Proposta: número principal autoriza número adicional mediante convite temporário e aceite; recuperação sem número antigo por código de recuperação previamente emitido ou atendimento administrativo com evidência independente de controle da identidade KODA. TAG pública, nome e simples alegação não bastam. Sem evidência suficiente, não transferir. Revogar número perdido e sessões, auditar alterações, limitar tentativas, preservar configurações, vínculos e direitos. Meios finais e limites sujeitos a aceite antes da implementação. Não solicitar senha ou código Supercell ID. Não promover compartilhamento de credenciais do jogo; números adicionais e delegação referem-se exclusivamente ao serviço KODA.
 
-✅ Integração da personagem visual oficial da KODA
+Manter R$ 7,90 por cinco TAGs e R$ 1,90 por adicional como modelo planejado; uma TAG coberta consome uma vaga por plano, não por número autorizado. Delegação restrita à TAG, sem acesso ao faturamento ou outras contas. Não criar cobranças reais nesta sprint. Migração transacional, backup, testes de concorrência, revogação e recuperação antes de homologação.
 
-✅ Hero redesenhado com animações, glow e movimento
+## Sprint futura — Stability & Observability
 
-✅ Integração de screenshots reais das automações no WhatsApp
+Priorizar diagnóstico de /grupos, comunicados e coletor Facebook, um módulo por vez. Aproveitar COLLECTOR-DIAGNOSTICS-V1 e logs existentes. Instrumentar etapas críticas com IDs de correlação, versões, estados, tempos, erros e evidências de origem; ativação seletiva, redação de segredos/PII, rotação e limites. Reproduzir, coletar evidências, investigar causa raiz, pesquisar documentação/código/issues, corrigir de forma direcionada e homologar em ambiente real. Testes simulados não comprovam estabilidade em produção. Não criar patches especulativos, não reenviar comunicados incertos. Investigar relação entre inventário e ACK sem presumir causa comum. Nenhuma implementação de diagnóstico autorizada nesta etapa.
 
-✅ Organização das funcionalidades atuais em uma narrativa mais clara
+## Política de documentação
 
-✅ Reforço da proposta de valor para líderes e jogadores
-
-✅ Comunicação explícita de que a KODA informa e organiza, sem automatizar jogabilidade
-
-✅ KODA como nome exibido na navegação principal
-
-✅ Migração da página pública para `/[locale]/koda`
-
-✅ Manutenção da experiência responsiva em desktop e mobile
-
-### Próximas evoluções — KODA
-
-⬜ Card visual completo do estado da conta do jogador
-
-⬜ Expansão do acompanhamento da Liga Ranqueada
-
-⬜ Levar os históricos individuais de Guerra e CWL à experiência da KODA
-
-⬜ Integração progressiva de Raid Weekend e Jogos do Clã
-
-⬜ Evolução das configurações administrativas via web
-
-⬜ Ampliação da inteligência operacional para líderes e co-líderes
-
----
-
-# ✅ v1.0.0 — KODA Competitive Command Center
-
-## Objetivo
-
-Transformar a página inicial do Kings of Doom Command Center em um centro real de inteligência competitiva, conectando os dados históricos de K.O.D. e K.O.D.rec à KODA para apoiar decisões de escalação, elegibilidade e recrutamento.
-
-### Home & Command Center
-
-✅ Nova Home oficial do Kings of Doom Command Center
-
-✅ Rotas contextuais para K.O.D. e K.O.D.rec
-
-✅ Navbar como fonte única do contexto do clã
-
-✅ Troca completa das informações da Home ao alternar o clã selecionado
-
-✅ Novo Hero oficial do Command Center
-
-✅ Integração visual entre KODA, King e identidade Kings of Doom
-
-✅ Conceito visual "Dados vencem guerras"
-
-✅ Card compacto de Guerra Agora
-
-✅ Card compacto de Informações do Clã
-
-✅ Experiência responsiva para desktop e dispositivos móveis
-
-✅ Identidade visual oficial compartilhada entre Hero e Navbar
-
-### KODA Competitive Intelligence
-
-✅ Pool competitivo unificado entre K.O.D. e K.O.D.rec
-
-✅ Independência entre clã cotidiano e formação competitiva da CWL
-
-✅ Identificação permanente dos jogadores através da playerTag
-
-✅ Janela móvel de análise competitiva de 30 dias
-
-✅ Consolidação de evidências históricas da CWL
-
-✅ Consolidação de evidências de guerras normais
-
-✅ Preservação da origem das evidências competitivas
-
-### Elegibilidade
-
-✅ Elegibilidade aplicada antes da classificação
-
-✅ Amostra mínima de 12 ataques competitivos válidos
-
-✅ Participação mínima de 90% dos ataques disponíveis
-
-✅ Média mínima de 2,60 estrelas
-
-✅ Média mínima de 90% de destruição
-
-✅ Taxa mínima de 80% de triplas
-
-✅ Estados eligible, provisional e ineligible
-
-✅ Separação entre insuficiência de evidências e desempenho abaixo dos critérios
-
-✅ Centro de Vila tratado como restrição de composição e não como pontuação
-
-### Classificação competitiva
-
-✅ Classificação exclusiva dos jogadores elegíveis
-
-✅ Taxa de triplas como primeiro critério competitivo
-
-✅ Média de estrelas como segundo critério
-
-✅ Média de destruição como terceiro critério
-
-✅ Confiabilidade como critério adicional
-
-✅ Volume de ataques como critério adicional
-
-✅ Critério determinístico de desempate
-
-### Formação competitiva
-
-✅ Formação automática sugerida pela KODA
-
-✅ Até 15 titulares para K.O.D.
-
-✅ Até 15 titulares para K.O.D.rec
-
-✅ Até 3 reservas para K.O.D.
-
-✅ Até 3 reservas para K.O.D.rec
-
-✅ Distribuição baseada na classificação competitiva global
-
-✅ Ausência de preenchimento artificial da escalação
-
-✅ Preservação de vagas quando não existem jogadores elegíveis suficientes
-
-✅ Identificação automática das vagas de titulares
-
-✅ Identificação automática das vagas de reservas
-
-✅ Identificação objetiva da necessidade de recrutamento
-
-✅ Decisão final preservada para líderes e colíderes
-
-### Arquitetura
-
-✅ Pipeline separado entre evidência, elegibilidade, classificação e alocação
-
-✅ Motor competitivo independente da camada visual
-
-✅ Integração com o arquivo histórico persistente
-
-✅ Home dinâmica utilizando os dados reais do ambiente de produção
-
-✅ Validação do motor competitivo em produção
-
----
-
-# ✅ v1.1.0 — Arsenal do jogador e Jogos do Clã
-
-✅ Aba de Equipes (Squads), coleções completas e indicação de itens bloqueados no Arsenal.
-
-✅ Nomes do Arsenal em português, inglês e espanhol.
-
-✅ Assets do CV19, do Feitiço Heroico, do Machado Nevado e do Portal Portátil em produção.
-
-✅ Rotina mensal dos Jogos do Clã instalada para K.O.D. e K.O.D.rec.
-
-🟨 Validar preparação, coleta e fechamento na primeira edição real, em dezembro de 2026.
-
-⬜ Integrar ao site o acompanhamento de entradas, saídas e transferências durante a edição.
-
----
-
-# 🟨 Prioridade 1 — Recrutamento pelo WhatsApp
-
-⬜ Adicionar o botão **Quero entrar no clã** à navbar do site, com um único contato de recrutamento.
-
-⬜ Abrir o WhatsApp do recrutamento com uma mensagem pronta para preencher nome no jogo, tag e nível do Centro de Vila.
-
-⬜ A liderança avalia a vila e as vagas disponíveis e indica o clã ao jogador.
-
----
-
-# 🟨 Prioridade 2 — CWL: elegibilidade, classificação geral e convocação excepcional
-
-Manter os critérios de elegibilidade vigentes: 12 ataques competitivos válidos, 90% de utilização dos ataques, média de 2,60 estrelas e 90% de destruição.
-
-1. Exibir o desempenho de todos os membros, inclusive quem tem amostra insuficiente ou ficou abaixo da meta, com os motivos por critério.
-2. Priorizar os elegíveis na escalação. Para vagas em aberto, apresentar uma ordem de convocação excepcional com justificativas e decisão final da liderança.
-3. Validar a ordem com as duas últimas CWLs antes de definir como equilibrar presença, desempenho e tamanho da amostra.
-
-## Objetivo
-
-Transformar a classificação interna utilizada pela KODA em uma experiência transparente e auditável, permitindo compreender não apenas quem foi selecionado, mas por que cada jogador ocupa determinada posição competitiva.
-
-### Próximas entregas
-
-⬜ Classificação competitiva global visível na Home
-
-⬜ Posição individual de cada jogador no ranking KODA
-
-⬜ Métricas competitivas exibidas junto à classificação
-
-⬜ Taxa de triplas
-
-⬜ Média de estrelas
-
-⬜ Média de destruição
-
-⬜ Confiabilidade
-
-⬜ Quantidade de ataques válidos
-
-⬜ Explicação dos critérios responsáveis pela posição do jogador
-
-⬜ Explicação de elegibilidade, estado provisório ou inelegibilidade
-
-⬜ Diferenciação visual entre classificação e escalação
-
-⬜ Justificativa da KODA para titulares
-
-⬜ Justificativa da KODA para reservas
-
-⬜ Identificação dos jogadores imediatamente abaixo da linha de corte
-
-⬜ Visualização da distância competitiva entre jogadores
-
-⬜ Auditoria da classificação com dados históricos
-
-⬜ Refinamento da composição por Centro de Vila sem transformar CV em pontuação
-
-⬜ Preparação da classificação para futuras recomendações estratégicas
-
----
-
-# v0.10.0 — Community
-
-## Objetivo
-
-Criar ferramentas para facilitar a administração de comunidades.
-
-### Planejamento
-
-⬜ Gestão de membros
-
-⬜ Histórico individual
-
-⬜ Sistema de recrutamento
-
-⬜ Perfil dos jogadores
-
-⬜ Organização por funções
-
-⬜ Ferramentas administrativas
-
----
-
-# v0.11.0 — Automation
-
----
-
-# Evolução da versão estável
-
-## Objetivo
-
-Consolidar a versão estável do Kings of Doom Command Center e acompanhar as melhorias transversais.
-
-### Entregas e melhorias
-
-✅ Home competitiva e Sala de Guerra
-
-🟨 Gestão de membros: listagem e perfis disponíveis, ferramentas administrativas planejadas
-
-🟨 Histórico: resumos disponíveis, consulta completa com filtros planejada
-
-⬜ Expandir analytics
-
-🟨 Internacionalização: Arsenal em três idiomas, demais fluxos em revisão
-
-⬜ Arquitetura modular
-
-⬜ Documentação técnica
-
-⬜ Código totalmente padronizado
-
-⬜ Performance otimizada
-
----
-
-# Futuro do Projeto
-
-As versões abaixo representam a visão de longo prazo.
-
-As prioridades poderão mudar conforme a evolução do projeto.
-
----
-
-# v2.0 — Player Intelligence
-
-### Objetivo
-
-Construir perfis inteligentes para cada jogador.
-
-Planejamento
-
-⬜ Histórico completo
-
-⬜ Consistência
-
-⬜ Evolução
-
-⬜ Indicadores individuais
-
-⬜ Recomendações
-
----
-
-# v2.1 — Artificial Intelligence
-
-### Objetivo
-
-Introduzir Inteligência Artificial para auxiliar líderes.
-
-Planejamento
-
-⬜ Recomendações automáticas
-
-⬜ Respostas inteligentes
-
-⬜ Análise de guerras
-
-⬜ Resumos
-
-⬜ Sugestões estratégicas
-
----
-
-# v2.2 — Predictions
-
-### Objetivo
-
-Antecipar acontecimentos antes das guerras.
-
-Planejamento
-
-⬜ Previsão de desempenho
-
-⬜ Probabilidade de vitória
-
-⬜ Tendências
-
-⬜ Riscos
-
-⬜ Indicadores preditivos
-
----
-
-# v2.3 — Integrations
-
-### Objetivo
-
-Expandir o Kings of Doom Command Center como plataforma integrada a serviços, automações e canais externos.
-
-Planejamento
-
-🟨 WhatsApp através do KODA
-
-⬜ Expansão da integração Command Center ↔ KODA
-
-⬜ Discord
-
-⬜ APIs externas
-
-⬜ Exportação de dados
-
-⬜ Compartilhamento
-
-⬜ Integrações com serviços de terceiros
-
----
-
-# v2.4 — Mobile Experience
-
-### Objetivo
-
-Disponibilizar o Kings of Doom em dispositivos móveis.
-
-Planejamento
-
-⬜ Aplicativo Android
-
-⬜ Aplicativo iOS
-
-⬜ Push Notifications
-
-⬜ Sincronização
-
----
-
-# 🌎 v3.0 — Complete Clan Management Platform
-
-## Objetivo
-
-Consolidar o Kings of Doom Command Center como uma plataforma completa para gerenciamento de comunidades competitivas.
-
-Planejamento
-
-⬜ Inteligência Artificial avançada
-
-⬜ Analytics completos
-
-⬜ Gestão de múltiplos clãs
-
-⬜ Gestão de alianças
-
-⬜ Plataforma de recrutamento
-
-⬜ Ferramentas administrativas
-
-⬜ Integrações completas
-
-⬜ Plataforma mobile
-
-⬜ API pública
-
-⬜ Marketplace de integrações
-
----
-
-# Critérios para uma Nova Versão
-
-Uma nova versão deverá ser publicada somente quando:
-
-- Todas as funcionalidades planejadas estiverem concluídas.- O build estiver estável.- Não existirem erros críticos conhecidos.- A documentação estiver atualizada.- As Release Notes estiverem publicadas.- O CHANGELOG estiver atualizado.
-
----
-
-# Filosofia de Evolução
-
-O Kings of Doom Command Center será desenvolvido de forma incremental.
-
-Cada versão deverá tornar o sistema:
-
-- Mais inteligente.- Mais útil.- Mais automatizado.- Mais confiável.- Mais fácil de manter.
-
-Não buscamos adicionar funcionalidades por quantidade.
-
-Buscamos entregar funcionalidades que realmente gerem valor para líderes e comunidades.
-
----
-
-# Regra de Ouro
-
-Antes de iniciar uma nova funcionalidade, pergunte:
-
-> Esta funcionalidade aproxima o projeto da visão definida em `VISION.md`?
-
-Se a resposta for "não", ela deve ser reavaliada.
-
----
-
-> **Toda grande plataforma começa com uma única versão. O importante é nunca parar de evoluir.**```
-
-````
+Priorizar ROADMAP.md (prioridades), SPRINT-BRIEF.md (escopo ativo), DEVELOPMENT-GUIDELINES.md (regras), INCIDENTS.md (evidências e causas), RELEASES.md (entregas) e documentos técnicos consolidados por módulo, como ANNOUNCEMENTS.md. Evitar novos arquivos por RC; consolidar gradualmente os existentes após verificar conteúdo, referências e histórico Git. Não apagar arquivos automaticamente. Registrar a metodologia de diagnóstico nas diretrizes quando a sprint correspondente for aberta.

@@ -23,8 +23,10 @@
  * ==========================================================
  */
 
+import { localizeLeague } from "@/i18n/game-terms";
 import Image from "next/image";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 
 import { clans } from "@/config/clans";
 import { releases } from "@/config/releases";
@@ -69,11 +71,11 @@ function getCurrentVersion(): string {
  * Renderiza o rodapé global do Command Center.
  */
 export async function Footer({ locale }: FooterProps) {
+  const t = await getTranslations({ locale, namespace: "Footer" });
   const clanResults = await Promise.allSettled(
     footerClans.map(async ({ tag }) => getClan(tag)),
   );
-  const gameLinkLabel =
-    locale === "en" ? "Open in game" : locale === "es" ? "Abrir en el juego" : "Abrir no jogo";
+  const gameLinkLabel = t("openGame");
   const gameLocale = locale === "pt-BR" ? "pt" : locale;
   const currentYear = new Date().getFullYear();
 
@@ -87,12 +89,11 @@ export async function Footer({ locale }: FooterProps) {
             <p className="font-black text-white">K.O.D. Command Center</p>
 
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">
-              Plataforma de inteligência para acompanhamento de clãs, jogadores
-              e guerras de Clash of Clans.
+              {t("description")}
             </p>
 
             <p className="mt-4 text-xs text-slate-600">
-              Dados obtidos por meio da API oficial do Clash of Clans.
+              {t("data")}
             </p>
           </div>
 
@@ -125,7 +126,7 @@ export async function Footer({ locale }: FooterProps) {
                       )}
                     </span>
                     {leagueName && (
-                      <span className="col-start-2 row-start-2 block min-w-0 text-[11px] text-slate-300 max-sm:text-sm max-sm:leading-tight">{leagueName}</span>
+                      <span className="col-start-2 row-start-2 block min-w-0 text-[11px] text-slate-300 max-sm:text-sm max-sm:leading-tight">{localizeLeague(leagueName, locale)}</span>
                     )}
                   </span>
                   {leagueAsset && (
@@ -145,23 +146,23 @@ export async function Footer({ locale }: FooterProps) {
             })}
           </div>
 
-          <div className="col-span-2 row-start-3 flex flex-col gap-3 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:items-end lg:col-start-3 lg:row-start-1 lg:self-end max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-3">
+          <div className="col-span-2 row-start-3 flex flex-col gap-3 sm:col-span-1 sm:col-start-2 sm:row-start-2 sm:items-end lg:col-start-3 lg:row-start-1 lg:self-end max-sm:flex-wrap max-sm:flex-row max-sm:items-center max-sm:justify-start max-sm:gap-3">
             <nav
-              aria-label="Links do rodapé"
+              aria-label={t("links")}
               className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold"
             >
               <Link
                 href={`/${locale}/releases`}
                 className="text-slate-400 transition hover:text-amber-300"
               >
-                Releases
+                {t("releases")}
               </Link>
 
               <a
                 href={`/${locale}/releases#roadmap`}
                 className="text-slate-400 transition hover:text-amber-300"
               >
-                Roadmap
+                {t("roadmap")}
               </a>
             </nav>
 

@@ -30,6 +30,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { CwlRankedPlayer } from "@/lib/intelligence/cwl/rank-cwl-players";
 
 type CwlPlayerContextCardProps = {
@@ -90,13 +91,13 @@ function ContextMetric({
   return (
     <div className="rounded-xl border border-white/10 bg-black/20 p-4">
       <p className="text-xs font-medium uppercase tracking-wider text-white/45">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-2 text-xl font-semibold text-white">{value}</p>
 
       {description ? (
-        <p className="mt-1 text-xs leading-5 text-white/45">{description}</p>
+        <p className="mt-1 text-xs leading-5 text-white/45"><UiText value={description} /></p>
       ) : null}
     </div>
   );
@@ -146,7 +147,7 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
               eligibility.status,
             )}`}
           >
-            {getStatusLabel(eligibility.status)}
+            <UiText value={getStatusLabel(eligibility.status)} />
           </div>
         </div>
       </div>
@@ -186,12 +187,11 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
         <section className="mt-6">
           <div className="mb-3">
             <h3 className="text-sm font-semibold text-white">
-              Resultado bruto
+              <UiText value="Resultado bruto" />
             </h3>
 
             <p className="mt-1 text-xs text-white/45">
-              Métricas de execução sem considerar ainda o contexto da escolha
-              dos alvos.
+              <UiText value="Métricas de execução sem considerar ainda o contexto da escolha dos alvos." />
             </p>
           </div>
 
@@ -222,12 +222,11 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
         <section className="mt-6">
           <div className="mb-3">
             <h3 className="text-sm font-semibold text-white">
-              Contexto dos ataques
+              <UiText value="Contexto dos ataques" />
             </h3>
 
             <p className="mt-1 text-xs leading-5 text-white/45">
-              A inteligência considera a dificuldade e as opções disponíveis no
-              momento da escolha do alvo.
+              <UiText value="A inteligência considera a dificuldade e as opções disponíveis no momento da escolha do alvo." />
             </p>
           </div>
 
@@ -265,18 +264,17 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
         <section className="mt-6 rounded-2xl border border-white/10 bg-black/20 p-4">
           <div>
             <h3 className="text-sm font-semibold text-white">
-              Desempenho contextual
+              <UiText value="Desempenho contextual" />
             </h3>
 
             <p className="mt-1 text-xs leading-5 text-white/45">
-              Ataques contra alvos competitivamente comparáveis são analisados
-              separadamente dos ataques inferiores considerados opcionais.
+              <UiText value="Ataques contra alvos competitivamente comparáveis são analisados separadamente dos ataques inferiores considerados opcionais." />
             </p>
           </div>
 
           <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
             <div>
-              <p className="text-xs text-white/45">Ataques comparáveis</p>
+              <p className="text-xs text-white/45"><UiText value="Ataques comparáveis" /></p>
 
               <p className="mt-1 text-lg font-semibold text-white">
                 {contextual.comparableAttacks}
@@ -284,7 +282,7 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
             </div>
 
             <div>
-              <p className="text-xs text-white/45">PT comparáveis</p>
+              <p className="text-xs text-white/45"><UiText value="PT comparáveis" /></p>
 
               <p className="mt-1 text-lg font-semibold text-white">
                 {formatPercentage(contextual.comparableTripleRate)}
@@ -292,7 +290,7 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
             </div>
 
             <div>
-              <p className="text-xs text-white/45">Estrelas adicionadas</p>
+              <p className="text-xs text-white/45"><UiText value="Estrelas adicionadas" /></p>
 
               <p className="mt-1 text-lg font-semibold text-white">
                 {contextual.starsAdded}
@@ -300,7 +298,7 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
             </div>
 
             <div>
-              <p className="text-xs text-white/45">Estrelas / ataque</p>
+              <p className="text-xs text-white/45"><UiText value="Estrelas / ataque" /></p>
 
               <p className="mt-1 text-lg font-semibold text-white">
                 {formatNumber(contextual.starsAddedPerAttack)}
@@ -316,11 +314,11 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
         <section className="mt-6">
           <div className="mb-3">
             <h3 className="text-sm font-semibold text-white">
-              Contribuição para o campo
+              <UiText value="Contribuição para o campo" />
             </h3>
 
             <p className="mt-1 text-xs text-white/45">
-              Medidas de impacto geradas pelos ataques registrados.
+              <UiText value="Medidas de impacto geradas pelos ataques registrados." />
             </p>
           </div>
 
@@ -355,17 +353,16 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
               <h3 className="text-sm font-semibold text-white">
-                Alvos já fechados
+                <UiText value="Alvos já fechados" />
               </h3>
 
               <p className="mt-1 text-xs leading-5 text-white/45">
-                A inteligência registra separadamente ataques feitos contra
-                alvos que já estavam fechados.
+                <UiText value="A inteligência registra separadamente ataques feitos contra alvos que já estavam fechados." />
               </p>
             </div>
 
             <div className="rounded-lg border border-white/10 px-3 py-2">
-              <span className="text-xs text-white/45">Ataques registrados</span>
+              <span className="text-xs text-white/45"><UiText value="Ataques registrados" /></span>
 
               <p className="mt-0.5 text-lg font-semibold text-white">
                 {performance.contribution.attacksOnAlreadyClosedTargets}
@@ -394,34 +391,29 @@ export function CwlPlayerContextCard({ player }: CwlPlayerContextCardProps) {
 
         <section className="mt-6 border-t border-white/10 pt-5">
           <h3 className="text-sm font-semibold text-white">
-            Como a avaliação funciona
+            <UiText value="Como a avaliação funciona" />
           </h3>
 
           <ul className="mt-3 space-y-2 text-xs leading-5 text-white/55">
-            <li>✓ A elegibilidade é avaliada antes da classificação.</li>
+            <li><UiText value="✓ A elegibilidade é avaliada antes da classificação." /></li>
 
             <li>
-              ✓ O resultado do ataque é analisado junto com o contexto
-              disponível antes da escolha.
+              <UiText value="✓ O resultado do ataque é analisado junto com o contexto disponível antes da escolha." />
             </li>
 
             <li>
-              ✓ Atacar uma vila inferior não é automaticamente considerado uma
-              decisão ruim.
+              <UiText value="✓ Atacar uma vila inferior não é automaticamente considerado uma decisão ruim." />
             </li>
 
             <li>
-              ✓ Ataques contra alvos inferiores opcionais permanecem registrados
-              e visíveis, mas são separados dos ataques competitivamente
-              comparáveis.
+              <UiText value="✓ Ataques contra alvos inferiores opcionais permanecem registrados e visíveis, mas são separados dos ataques competitivamente comparáveis." />
             </li>
 
             <li>
-              ✓ Ataques de limpeza e recuperação de falhas anteriores permanecem
-              identificados separadamente.
+              <UiText value="✓ Ataques de limpeza e recuperação de falhas anteriores permanecem identificados separadamente." />
             </li>
 
-            <li>✓ A liderança mantém a decisão final sobre a escalação.</li>
+            <li><UiText value="✓ A liderança mantém a decisão final sobre a escalação." /></li>
           </ul>
         </section>
       </div>

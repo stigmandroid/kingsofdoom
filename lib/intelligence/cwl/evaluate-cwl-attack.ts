@@ -16,15 +16,19 @@
  * - atacar abaixo não é automaticamente penalizado;
  * - a liberdade real de escolha precisa ser considerada;
  * - limpezas e fechamentos preservam seu contexto;
- * - este módulo não calcula a classificação final do jogador.
+ * - ataques contra vilas já fechadas continuam sendo
+ *   analisados normalmente;
+ * - recuperação de falhas anteriores é identificada
+ *   independentemente de existirem outras vilas abertas;
  * - utilizar posição de mapa como refinamento contextual;
- * - manter CV como indicador estrutural primário de dificuldade;
+ * - manter CV como indicador estrutural primário;
+ * - este módulo não calcula a classificação final do jogador.
  *
  * Autor:
  * stigmandroid
  *
  * Última atualização:
- * 21/09/2026
+ * 30/09/2026
  *
  * Versão:
  * 0.3.0
@@ -89,15 +93,22 @@ export type CwlAttackEvaluation = {
 
     previousAttempts: number;
 
-    previousFailedAttempts: number;
-
-    bestPreviousStars: number;
-
-    bestPreviousDestruction: number;
-
     closedByCurrentAttack: boolean;
 
     recoveredPreviousFailure: boolean;
+
+    /**
+     * Quantidade de ataques anteriores que não conseguiram
+     * fechar a vila com 3 estrelas.
+     */
+    previousFailedAttempts: number;
+
+    /**
+     * Melhor resultado registrado antes do ataque atual.
+     */
+    bestPreviousStars: number;
+
+    bestPreviousDestruction: number;
   };
 
   battlefield: {
@@ -169,54 +180,21 @@ function classifyClosure(context: CwlAttackContext): CwlAttackClosure {
 }
 
 /**
- * Conta quantas tentativas ocorreram antes do primeiro triple
- * registrado naquele alvo.
+ * Conta quantas tentativas anteriores não conseguiram
+ * fechar a vila com 3 estrelas.
  *
- * Isso representa quantas tentativas anteriores falharam em
- * produzir o primeiro fechamento da vila.
+ * Importante:
  *
- * Exemplo:
- *
- * 2⭐ → 2⭐ → 1⭐ → 3⭐
- *
- * previousAttempts = 3
- * previousFailedAttempts = 3
- *
- * Para um ataque posterior a uma vila já fechada:
- *
- * 2⭐ → 3⭐ → 3⭐
- *
- * previousAttempts = 2
- * previousFailedAttempts = 1
- *
- * O segundo ataque foi o primeiro fechamento; portanto,
- * apenas uma tentativa anterior falhou em fechar a vila.
+ * - 3 estrelas = vila fechada;
+ * - 0, 1 ou 2 estrelas = tentativa que não fechou a vila;
+ * - o cálculo é feito sobre o histórico da própria vila;
+ * - o estado geral do campo não interfere;
+ * - openTargets = 0 não elimina essa evidência.
  */
-function calculatePreviousFailedAttempts(context: CwlAttackContext): number {
-  const previousAttacks = context.targetBeforeAttack.previousAttacks;
-
-  if (previousAttacks.length === 0) {
-    return 0;
-  }
-
-  const firstTripleIndex = previousAttacks.findIndex(
-    (attack) => attack.stars === 3,
-  );
-
-  if (firstTripleIndex === -1) {
-    /**
-     * Nenhum triple ocorreu antes do ataque atual.
-     *
-     * Todas as tentativas anteriores falharam em fechar a vila.
-     */
-    return previousAttacks.length;
-  }
-
-  /**
-   * O índice do primeiro triple corresponde exatamente à
-   * quantidade de tentativas anteriores ao primeiro fechamento.
-   */
-  return firstTripleIndex;
+function countPreviousFailedAttempts(context: CwlAttackContext): number {
+  return context.targetBeforeAttack.previousAttacks.filter(
+    (attack) => attack.stars < 3,
+  ).length;
 }
 
 export function evaluateCwlAttack(
@@ -232,6 +210,8 @@ export function evaluateCwlAttack(
   const previousDestruction =
     context.targetBeforeAttack.bestPreviousResult?.destruction ?? 0;
 
+  const previousFailedAttempts = countPreviousFailedAttempts(context);
+
   const starsAdded = Math.max(0, context.result.stars - previousStars);
 
   const destructionImprovement =
@@ -239,13 +219,17 @@ export function evaluateCwlAttack(
       ? Math.max(0, context.result.destruction - previousDestruction)
       : 0;
 
-  const previousAttempts = context.targetBeforeAttack.previousAttempts;
-
-  const previousFailedAttempts = calculatePreviousFailedAttempts(context);
-
-  const bestPreviousStars = previousStars;
-
-  const bestPreviousDestruction = previousDestruction;
+  /**
+   * Recuperação de falha:
+   *
+   * O jogador atual conseguiu 3 estrelas
+   * em uma vila que possuía pelo menos
+   * uma tentativa anterior sem 3 estrelas.
+   *
+   * Isso independe de existirem outras
+   * vilas abertas no campo.
+   */
+  const recoveredPreviousFailure = isTriple && previousFailedAttempts > 0;
 
   return {
     attackerTag: context.attacker.tag,
@@ -256,15 +240,19 @@ export function evaluateCwlAttack(
 
     result: {
       stars: context.result.stars,
+
       destruction: context.result.destruction,
+
       isTriple,
     },
 
     impact: {
       previousStars,
+
       previousDestruction,
 
       starsAdded,
+
       destructionImprovement,
 
       closedByCurrentAttack: context.impact.closedByCurrentAttack,
@@ -295,18 +283,17 @@ export function evaluateCwlAttack(
     closure: {
       classification: closureClassification,
 
-      previousAttempts,
-
-      previousFailedAttempts,
-
-      bestPreviousStars,
-
-      bestPreviousDestruction,
+      previousAttempts: context.targetBeforeAttack.previousAttempts,
 
       closedByCurrentAttack: context.impact.closedByCurrentAttack,
 
-      recoveredPreviousFailure:
-        context.impact.closedByCurrentAttack && previousAttempts > 0,
+      recoveredPreviousFailure,
+
+      previousFailedAttempts,
+
+      bestPreviousStars: previousStars,
+
+      bestPreviousDestruction: previousDestruction,
     },
 
     battlefield: {

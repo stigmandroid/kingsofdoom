@@ -35,6 +35,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 
 import type { WarHistoryListItem } from "@/services/war-history.service";
@@ -56,29 +57,27 @@ export function WarHistory({ wars, locale, clanSlug }: WarHistoryProps) {
         <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.25em] text-sky-400">
-              Histórico
+              <UiText value="Histórico" />
             </p>
 
             <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-              Guerras recentes
+              <UiText value="Guerras recentes" />
             </h2>
           </div>
 
           <p className="max-w-xl text-sm leading-5 text-slate-500 sm:text-right sm:leading-6">
-            Consulte os últimos confrontos e abra a guerra completa somente
-            quando precisar.
+            <UiText value="Consulte os últimos confrontos e abra a guerra completa somente quando precisar." />
           </p>
         </div>
 
         {wars.length === 0 ? (
           <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/40 p-5 sm:mt-6">
             <p className="font-black text-white">
-              Nenhuma guerra arquivada ainda.
+              <UiText value="Nenhuma guerra arquivada ainda." />
             </p>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              O histórico será preenchido automaticamente conforme novas guerras
-              forem monitoradas.
+              <UiText value="O histórico será preenchido automaticamente conforme novas guerras forem monitoradas." />
             </p>
           </div>
         ) : (
@@ -140,13 +139,13 @@ function WarHistoryRow({
       <div className="px-4 py-4 pl-5 sm:hidden">
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs font-bold text-slate-500">
-            {formatWarDate(war)}
+            {formatWarDate(war, locale)}
           </p>
 
           <span
             className={`inline-flex whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${appearance.badge}`}
           >
-            {war.statusLabel}
+            <UiText value={war.statusLabel} />
           </span>
         </div>
 
@@ -179,8 +178,8 @@ function WarHistoryRow({
         <div className="mt-4 grid grid-cols-2 gap-2">
           <CompactMetric
             label="Destruição"
-            value={`${formatPercentage(war.clanDestruction)} × ${formatPercentage(
-              war.opponentDestruction,
+            value={`${formatPercentage(war.clanDestruction, locale)} × ${formatPercentage(
+              war.opponentDestruction, locale,
             )}`}
           />
 
@@ -194,13 +193,13 @@ function WarHistoryRow({
           href={detailsHref}
           className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-black uppercase tracking-wide text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
         >
-          Ver detalhes
+          <UiText value="Ver detalhes" />
         </Link>
       </div>
 
       <div className="hidden gap-4 px-5 py-4 pl-6 sm:grid sm:grid-cols-[92px_minmax(140px,1fr)_auto_minmax(140px,1fr)_140px_auto] sm:items-center">
         <div className="text-xs font-bold text-slate-500">
-          {formatWarDate(war)}
+          {formatWarDate(war, locale)}
         </div>
 
         <div className="min-w-0">
@@ -231,7 +230,7 @@ function WarHistoryRow({
           <span
             className={`inline-flex whitespace-nowrap rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-wider ${appearance.badge}`}
           >
-            {war.statusLabel}
+            <UiText value={war.statusLabel} />
           </span>
         </div>
 
@@ -240,7 +239,7 @@ function WarHistoryRow({
             href={detailsHref}
             className="inline-flex min-h-11 items-center rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-black uppercase tracking-wide text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
           >
-            Ver detalhes
+            <UiText value="Ver detalhes" />
           </Link>
         </div>
       </div>
@@ -252,7 +251,7 @@ function CompactMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2.5">
       <p className="truncate text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 truncate text-xs font-black text-slate-300">{value}</p>
@@ -303,7 +302,7 @@ function getResultAppearance(result: WarHistoryListItem["result"]): {
   }
 }
 
-function formatWarDate(war: WarHistoryListItem): string {
+function formatWarDate(war: WarHistoryListItem, locale: string): string {
   const value = war.startTime ?? war.preparationStartTime ?? war.createdAt;
 
   const parsed = parseClashDate(value);
@@ -312,7 +311,7 @@ function formatWarDate(war: WarHistoryListItem): string {
     return "—";
   }
 
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     month: "2-digit",
     year: "2-digit",
@@ -336,6 +335,6 @@ function parseClashDate(value: string): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function formatPercentage(value: number): string {
-  return `${value.toFixed(2)}%`;
+function formatPercentage(value: number, locale: string): string {
+  return `${value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 }

@@ -32,6 +32,8 @@
  * ==========================================================
  */
 
+import { UiText, UiCount } from "@/components/ui/UiText";
+import { gameTerm } from "@/i18n/game-terms";
 import { notFound } from "next/navigation";
 
 import {
@@ -69,7 +71,6 @@ type SupportedClanSlug = keyof typeof clanBySlug;
  * ==========================================================
  */
 
-const numberFormatter = new Intl.NumberFormat("pt-BR");
 
 /**
  * ==========================================================
@@ -86,6 +87,7 @@ export default async function EventsPage({
   }>;
 }) {
   const { locale, clan } = await params;
+  const numberFormatter = new Intl.NumberFormat(locale);
 
   if (!(clan in clanBySlug)) {
     notFound();
@@ -163,14 +165,13 @@ export default async function EventsPage({
 
         <section>
           <p className="text-xs font-black uppercase tracking-[0.22em] text-cyan-400">
-            Event Intelligence
+            <UiText value="Event Intelligence" />
           </p>
 
-          <h1 className="mt-2 text-3xl font-black sm:text-4xl">Eventos</h1>
+          <h1 className="mt-2 text-3xl font-black sm:text-4xl"><UiText value="Eventos" /></h1>
 
           <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400 sm:text-base">
-            Visão consolidada dos eventos do {clanData.name}, com histórico,
-            desempenho coletivo e participação dos jogadores.
+            <UiText value="Visão consolidada dos eventos do" /> {clanData.name}<UiText value=", com histórico, desempenho coletivo e participação dos jogadores." />
           </p>
         </section>
 
@@ -185,29 +186,28 @@ export default async function EventsPage({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-violet-400">
-                  Raid Weekend
+                  {gameTerm("raidWeekend", locale)}
                 </p>
 
                 <h2 className="mt-2 text-2xl font-black">
-                  Raide de Fim de Semana
+                  <UiText value="Raide de Fim de Semana" />
                 </h2>
 
                 {latest ? (
                   <p className="mt-2 text-sm font-bold text-slate-300">
-                    {formatRaidPeriod(latest.startTime, latest.endTime)}
+                    {formatRaidPeriod(latest.startTime, latest.endTime, locale)}
                   </p>
                 ) : null}
 
                 <p className="mt-2 text-sm text-slate-400">
-                  Desempenho coletivo do clã e participação individual dos
-                  jogadores.
+                  <UiText value="Desempenho coletivo do clã e participação individual dos jogadores." />
                 </p>
               </div>
 
               {latest ? (
                 <div className="shrink-0 rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1.5">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-300">
-                    {latest.state === "ongoing" ? "Em andamento" : "Concluído"}
+                    <UiText value={latest.state === "ongoing" ? "Em andamento" : "Concluído"} />
                   </span>
                 </div>
               ) : null}
@@ -216,7 +216,7 @@ export default async function EventsPage({
             {!latest ? (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 p-5">
                 <p className="text-sm text-slate-400">
-                  Nenhum Raid Weekend foi arquivado para este clã.
+                  <UiText value="Nenhum Raid Weekend foi arquivado para este clã." />
                 </p>
               </div>
             ) : (
@@ -274,13 +274,13 @@ export default async function EventsPage({
 
                   <RaidMetric
                     label="Ataques por jogador"
-                    value={averageAttacksPerMember.toFixed(2)}
+                    value={averageAttacksPerMember.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     secondary
                   />
 
                   <RaidMetric
                     label="Uso dos ataques"
-                    value={`${attackUsageRate.toFixed(1)}%`}
+                    value={`${attackUsageRate.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`}
                     secondary
                   />
                 </div>
@@ -295,24 +295,23 @@ export default async function EventsPage({
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                        Ranking do clã
+                        <UiText value="Ranking do clã" />
                       </p>
 
                       <h3 className="mt-1 text-lg font-black">
-                        Top participantes
+                        <UiText value="Top participantes" />
                       </h3>
                     </div>
 
                     <p className="text-xs font-bold text-slate-500">
-                      {latest.membersCount} jogadores
+                      <UiCount count={latest.membersCount} one="jogador" many="jogadores" />
                     </p>
                   </div>
 
                   {rankingPreview.length === 0 ? (
                     <div className="mt-4 rounded-xl border border-dashed border-slate-800 bg-slate-950/35 p-4">
                       <p className="text-sm text-slate-500">
-                        Os dados individuais deste Raid Weekend não foram
-                        preservados.
+                        <UiText value="Os dados individuais deste Raid Weekend não foram preservados." />
                       </p>
                     </div>
                   ) : (
@@ -321,11 +320,11 @@ export default async function EventsPage({
                         <div className="grid grid-cols-[26px_minmax(0,1fr)_52px_68px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[36px_minmax(0,1fr)_70px_82px] sm:px-3 sm:text-[9px]">
                           <span>#</span>
 
-                          <span>Jogador</span>
+                          <span><UiText value="Jogador" /></span>
 
-                          <span className="text-center">Ataques</span>
+                          <span className="text-center"><UiText value="Ataques" /></span>
 
-                          <span className="text-left sm:text-right">Saque</span>
+                          <span className="text-left sm:text-right"><UiText value="Saque" /></span>
                         </div>
 
                         <div className="divide-y divide-slate-800">
@@ -380,7 +379,7 @@ export default async function EventsPage({
                             href={`/${locale}/events/${clan}/raid-weekend`}
                             className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
                           >
-                            Ver ranking completo
+                            <UiText value="Ver ranking completo" />
                           </Link>
                         </div>
                       ) : null}
@@ -396,7 +395,7 @@ export default async function EventsPage({
 
                 <div className="mt-7 border-t border-slate-800 pt-5">
                   <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                    Histórico recente
+                    <UiText value="Histórico recente" />
                   </p>
 
                   <div className="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -412,6 +411,7 @@ export default async function EventsPage({
                                 {formatRaidPeriod(
                                   weekend.startTime,
                                   weekend.endTime,
+                                  locale,
                                 )}
                               </p>
 
@@ -422,7 +422,7 @@ export default async function EventsPage({
                               </p>
 
                               <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-                                Capital Gold
+                                <UiText value="Capital Gold" />
                               </p>
                             </div>
 
@@ -442,7 +442,7 @@ export default async function EventsPage({
                                   : lootChange < 0
                                     ? "▼ "
                                     : ""}
-                                {Math.abs(lootChange).toFixed(1)}%
+                                {Math.abs(lootChange).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                               </div>
                             ) : null}
                           </div>
@@ -490,29 +490,28 @@ export default async function EventsPage({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
-                  Jogos do Clã
+                  <UiText value="Jogos do Clã" />
                 </p>
 
-                <h2 className="mt-2 text-2xl font-black">Clan Games</h2>
+                <h2 className="mt-2 text-2xl font-black">{gameTerm("clanGames", locale)}</h2>
 
                 {latestClanGames ? (
                   <p className="mt-2 text-sm font-bold text-slate-300">
-                    {formatClanGamesSeason(latestClanGames.season)}
+                    {formatClanGamesSeason(latestClanGames.season, locale)}
                   </p>
                 ) : null}
 
                 <p className="mt-2 text-sm text-slate-400">
-                  Desempenho coletivo e participação dos jogadores nos Jogos do
-                  Clã.
+                  <UiText value="Desempenho coletivo e participação dos jogadores nos Jogos do Clã." />
                 </p>
               </div>
 
               {latestClanGames ? (
                 <div className="shrink-0 rounded-full border border-slate-700 bg-slate-950/70 px-3 py-1.5">
                   <span className="text-[10px] font-black uppercase tracking-wider text-slate-300">
-                    {latestClanGames.state === "completed"
+                    <UiText value={latestClanGames.state === "completed"
                       ? "Concluído"
-                      : "Em andamento"}
+                      : "Em andamento"} />
                   </span>
                 </div>
               ) : null}
@@ -521,7 +520,7 @@ export default async function EventsPage({
             {!latestClanGames ? (
               <div className="mt-6 rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 p-5">
                 <p className="text-sm text-slate-400">
-                  Nenhuma edição dos Jogos do Clã foi arquivada para este clã.
+                  <UiText value="Nenhuma edição dos Jogos do Clã foi arquivada para este clã." />
                 </p>
               </div>
             ) : (
@@ -570,24 +569,23 @@ export default async function EventsPage({
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                        Ranking do clã
+                        <UiText value="Ranking do clã" />
                       </p>
 
                       <h3 className="mt-1 text-lg font-black">
-                        Top participantes
+                        <UiText value="Top participantes" />
                       </h3>
                     </div>
 
                     <p className="text-xs font-bold text-slate-500">
-                      {latestClanGames.positiveParticipantsCount} jogadores
+                      <UiCount count={latestClanGames.positiveParticipantsCount} one="jogador" many="jogadores" />
                     </p>
                   </div>
 
                   {clanGamesRanking.length === 0 ? (
                     <div className="mt-4 rounded-xl border border-dashed border-slate-800 bg-slate-950/35 p-4">
                       <p className="text-sm text-slate-500">
-                        Nenhuma pontuação individual foi registrada nesta
-                        edição.
+                        <UiText value="Nenhuma pontuação individual foi registrada nesta edição." />
                       </p>
                     </div>
                   ) : (
@@ -596,9 +594,9 @@ export default async function EventsPage({
                         <div className="grid grid-cols-[26px_minmax(0,1fr)_76px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[36px_minmax(0,1fr)_100px] sm:px-3 sm:text-[9px]">
                           <span>#</span>
 
-                          <span>Jogador</span>
+                          <span><UiText value="Jogador" /></span>
 
-                          <span className="text-right">Pontos</span>
+                          <span className="text-right"><UiText value="Pontos" /></span>
                         </div>
 
                         <div className="divide-y divide-slate-800">
@@ -646,7 +644,7 @@ export default async function EventsPage({
                             href={`/${locale}/events/${clan}/clan-games`}
                             className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
                           >
-                            Ver ranking completo
+                            <UiText value="Ver ranking completo" />
                           </Link>
                         </div>
                       ) : null}
@@ -687,7 +685,7 @@ function RaidMetric({
       ].join(" ")}
     >
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p
@@ -723,7 +721,7 @@ function ClanGamesMetric({
       ].join(" ")}
     >
       <p className="text-[8px] font-black uppercase tracking-wider text-amber-700">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p
@@ -744,7 +742,7 @@ function HistoryMetric({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-xs font-black text-slate-300">{value}</p>
@@ -758,16 +756,16 @@ function HistoryMetric({ label, value }: { label: string; value: string }) {
  * ==========================================================
  */
 
-function formatRaidPeriod(startTime: string, endTime: string): string {
+function formatRaidPeriod(startTime: string, endTime: string, locale: string): string {
   const start = parseClashTimestamp(startTime);
 
   const end = parseClashTimestamp(endTime);
 
   if (!start || !end) {
-    return "Raid Weekend";
+    return gameTerm("raidWeekend", locale);
   }
 
-  const formatter = new Intl.DateTimeFormat("pt-BR", {
+  const formatter = new Intl.DateTimeFormat(locale, {
     day: "2-digit",
     month: "short",
     timeZone: "America/Sao_Paulo",
@@ -807,7 +805,7 @@ function parseClashTimestamp(value: string): Date | null {
   );
 }
 
-function formatClanGamesSeason(season: string): string {
+function formatClanGamesSeason(season: string, locale: string): string {
   const [year, month] = season.split("-");
 
   const date = new Date(Number(year), Number(month) - 1, 1);
@@ -816,7 +814,7 @@ function formatClanGamesSeason(season: string): string {
     return season;
   }
 
-  const formatted = new Intl.DateTimeFormat("pt-BR", {
+  const formatted = new Intl.DateTimeFormat(locale, {
     month: "long",
     year: "numeric",
   }).format(date);

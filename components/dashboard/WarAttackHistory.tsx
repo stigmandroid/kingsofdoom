@@ -30,6 +30,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { WarAttack, WarMember } from "@/types/war";
 
 /**
@@ -164,7 +165,7 @@ function AttackSection({ title, children }: AttackSectionProps) {
   return (
     <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
       <h4 className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-        {title}
+        <UiText value={title} />
       </h4>
 
       <div className="mt-3">{children}</div>

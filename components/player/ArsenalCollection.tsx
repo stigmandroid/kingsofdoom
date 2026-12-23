@@ -1,3 +1,4 @@
+import { UiText } from "@/components/ui/UiText";
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";
 import type { GameAsset } from "@/config/assets";
@@ -64,7 +65,7 @@ function LockedArsenalTile({ asset, displayName, label, heroLayout }: {
             unoptimized={asset.src === "/game-assets/squads/golem-witch-squad.png"} />
         </div>
         <span className="absolute bottom-1 left-1 rounded-lg border border-slate-700 bg-slate-950/90 p-1 text-slate-300">
-          <span className="sr-only">{label}</span>
+          <span className="sr-only"><UiText value={label} /></span>
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3" />
           </svg>

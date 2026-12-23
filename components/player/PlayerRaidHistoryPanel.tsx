@@ -33,6 +33,9 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
+import { useLocale } from "next-intl";
+import { gameTerm } from "@/i18n/game-terms";
 import type { PlayerRaidHistory } from "@/services/player-raid-history.service";
 
 /**
@@ -53,11 +56,6 @@ type PlayerRaidHistoryPanelProps = {
 
 const numberFormatter = new Intl.NumberFormat("pt-BR");
 
-const dateFormatter = new Intl.DateTimeFormat("pt-BR", {
-  day: "2-digit",
-  month: "short",
-  timeZone: "UTC",
-});
 
 /**
  * Converte o formato de data utilizado pela Clash API
@@ -84,14 +82,15 @@ function parseClashDate(value: string): Date | null {
 /**
  * Formata o período de um Raid Weekend para exibição.
  */
-function formatRaidPeriod(startTime: string, endTime: string): string {
+function formatRaidPeriod(startTime: string, endTime: string, locale: string): string {
   const startDate = parseClashDate(startTime);
   const endDate = parseClashDate(endTime);
 
   if (!startDate || !endDate) {
-    return "Raid Weekend";
+    return gameTerm("raidWeekend", locale);
   }
 
+  const dateFormatter = new Intl.DateTimeFormat(locale, { day: "2-digit", month: "short", timeZone: "UTC" });
   return `${dateFormatter.format(startDate)} – ${dateFormatter.format(
     endDate,
   )}`;
@@ -113,6 +112,7 @@ function formatPercentage(value: number): string {
 export function PlayerRaidHistoryPanel({
   history,
 }: PlayerRaidHistoryPanelProps) {
+  const locale = useLocale();
   /**
    * ========================================================
    * ESTADO SEM HISTÓRICO
@@ -123,14 +123,13 @@ export function PlayerRaidHistoryPanel({
     return (
       <section className="w-full rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-400">
-          Raid Weekend
+          {gameTerm("raidWeekend", locale)}
         </p>
 
-        <h2 className="mt-1 text-lg font-black text-white">Capital do Clã</h2>
+        <h2 className="mt-1 text-lg font-black text-white"><UiText value="Capital do Clã" /></h2>
 
         <p className="mt-3 text-sm leading-6 text-slate-400 sm:mt-4">
-          Ainda não há participações de Raid Weekend registradas para este
-          jogador.
+          <UiText value="Ainda não há participações de Raid Weekend registradas para este jogador." />
         </p>
       </section>
     );
@@ -151,13 +150,13 @@ export function PlayerRaidHistoryPanel({
 
       <div className="border-b border-slate-800 px-4 py-3 sm:px-5 sm:py-4">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-400">
-          Raid Weekend
+          {gameTerm("raidWeekend", locale)}
         </p>
 
         <div className="mt-1">
           <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <h2 className="text-lg font-black leading-tight text-white">
-              Capital do Clã
+              <UiText value="Capital do Clã" />
             </h2>
 
             <span className="w-fit shrink-0 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-slate-400">
@@ -169,7 +168,7 @@ export function PlayerRaidHistoryPanel({
           </div>
 
           <p className="mt-1 text-xs leading-tight text-slate-500 sm:leading-normal">
-            Desempenho individual nos finais de semana de ataque.
+            <UiText value="Desempenho individual nos finais de semana de ataque." />
           </p>
         </div>
       </div>
@@ -218,7 +217,7 @@ export function PlayerRaidHistoryPanel({
       <div className="grid grid-cols-2 gap-2.5 border-b border-slate-800 px-4 py-3 sm:gap-3 sm:px-5 sm:py-4">
         <div className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2.5 sm:p-3">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-            Média por Raid
+            <UiText value="Média por Raid" />
           </p>
 
           <p className="mt-1 text-lg font-black leading-none text-white">
@@ -228,7 +227,7 @@ export function PlayerRaidHistoryPanel({
 
         <div className="rounded-xl border border-slate-800 bg-slate-950/40 px-3 py-2.5 sm:p-3">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-            Média por ataque
+            <UiText value="Média por ataque" />
           </p>
 
           <p className="mt-1 text-lg font-black leading-none text-emerald-300">
@@ -251,11 +250,11 @@ export function PlayerRaidHistoryPanel({
       <div className="px-4 py-3 sm:px-5 sm:py-4">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-            Finais de semana recentes
+            <UiText value="Finais de semana recentes" />
           </p>
 
           <span className="shrink-0 text-[10px] font-medium text-slate-600">
-            Últimos {Math.min(history.participations.length, 3)}
+            <UiText value="Últimos" /> {Math.min(history.participations.length, 3)}
           </span>
         </div>
 
@@ -271,12 +270,13 @@ export function PlayerRaidHistoryPanel({
                     {formatRaidPeriod(
                       participation.startTime,
                       participation.endTime,
+                      locale,
                     )}
                   </p>
 
                   <p className="mt-0.5 text-xs leading-tight text-slate-500 sm:mt-1 sm:leading-normal">
                     {participation.attacks}/{participation.attacksAvailable}{" "}
-                    ataques
+                    <UiText value="ataques" />
                     {participation.attacksMissed > 0
                       ? ` · ${participation.attacksMissed} não utilizado${
                           participation.attacksMissed === 1 ? "" : "s"
@@ -293,7 +293,7 @@ export function PlayerRaidHistoryPanel({
                   </p>
 
                   <p className="text-[9px] font-black uppercase leading-tight tracking-wider text-slate-600">
-                    Capital Gold
+                    <UiText value="Capital Gold" />
                   </p>
                 </div>
               </div>
@@ -335,7 +335,7 @@ function Metric({
       ].join(" ")}
     >
       <p className="self-end text-[10px] font-black uppercase leading-tight tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-lg font-black leading-none text-white">{value}</p>

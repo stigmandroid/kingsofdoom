@@ -8,6 +8,7 @@
 // Exibir o resumo da inteligência calculada para um jogador.
 // ==========================================================
 
+import { UiText } from "@/components/ui/UiText";
 import type { PlayerIntelligenceResult } from "@/domain/player";
 
 interface PlayerIntelligenceCardProps {
@@ -37,7 +38,7 @@ export function PlayerIntelligenceCard({
   return (
     <div className="rounded-xl border border-slate-700 bg-slate-900 p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold">🧠 Player Intelligence</h3>
+        <h3 className="text-lg font-semibold"><UiText value="🧠 Player Intelligence" /></h3>
 
         <span className="text-sm text-slate-400">
           v{intelligence.algorithmVersion}
@@ -50,7 +51,7 @@ export function PlayerIntelligenceCard({
         </p>
 
         <p className="text-sm text-slate-400">
-          {getClassificationLabel(intelligence.classification)}
+          <UiText value={getClassificationLabel(intelligence.classification)} />
         </p>
       </div>
 

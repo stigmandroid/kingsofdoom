@@ -41,6 +41,7 @@
 // 🚧 Em desenvolvimento
 // ==========================================================
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 
 import { WarOverview } from "@/components/dashboard/WarOverview";
@@ -106,7 +107,7 @@ export default async function WarPage({ params }: WarPageProps) {
             href={`/${locale}`}
             className="inline-flex items-center text-sm font-bold text-slate-400 transition hover:text-white"
           >
-            ← Voltar ao painel
+            <UiText value="← Voltar ao painel" />
           </Link>
 
           <p className="mt-10 text-sm font-black uppercase tracking-[0.3em] text-red-400">
@@ -114,12 +115,11 @@ export default async function WarPage({ params }: WarPageProps) {
           </p>
 
           <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
-            Sala de Guerra
+            <UiText value="Sala de Guerra" />
           </h1>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Acompanhe o estado da guerra, o placar atual, a destruição acumulada
-            e a utilização dos ataques de cada clã.
+            <UiText value="Acompanhe o estado da guerra, o placar atual, a destruição acumulada e a utilização dos ataques de cada clã." />
           </p>
         </div>
       </section>
@@ -144,11 +144,11 @@ export default async function WarPage({ params }: WarPageProps) {
         <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.25em] text-amber-300">
-              Próximas evoluções
+              <UiText value="Próximas evoluções" />
             </p>
 
             <h2 className="mt-4 text-2xl font-black text-white">
-              Inteligência completa de guerra
+              <UiText value="Inteligência completa de guerra" />
             </h2>
 
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -197,9 +197,9 @@ type WarFeatureProps = {
 function WarFeature({ title, description }: WarFeatureProps) {
   return (
     <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
-      <h3 className="font-black text-white">{title}</h3>
+      <h3 className="font-black text-white"><UiText value={title} /></h3>
 
-      <p className="mt-2 text-sm leading-6 text-slate-400">{description}</p>
+      <p className="mt-2 text-sm leading-6 text-slate-400"><UiText value={description} /></p>
     </article>
   );
 }

@@ -5,11 +5,11 @@ const dir = new URL("../components/koda/landing/", import.meta.url);
 const read = (name) => readFileSync(new URL(name, dir), "utf8");
 const json = (name) => JSON.parse(read(name));
 
-// Explicit commercial pricing, not currency conversion.
-const prices = {
-  "pt-BR": { player: "R$ 7,90", clan: "R$ 12,90", account: "R$ 1,90", group: "R$ 2,90", period: "mês" },
-  en: { player: "US$ 3.99", clan: "US$ 5.99", account: "US$ 0.99", group: "US$ 1.99", period: "month" },
-  es: { player: "3,99 €", clan: "5,99 €", account: "0,99 €", group: "1,99 €", period: "mes" },
+// Pre-launch landing: public prices are intentionally absent, including demo iframes.
+const prelaunch = {
+  "pt-BR": { free: "Grátis", soon: "Em breve", badge: "Demonstração disponível", account: "Possibilidade de ampliar a cobertura para contas adicionais.", group: "Possibilidade de ampliar a cobertura para grupos adicionais.", announcement: "Preços e data de lançamento serão anunciados pelos canais oficiais da KODA." },
+  en: { free: "Free", soon: "Coming soon", badge: "Demo available", account: "Coverage can be expanded to additional accounts.", group: "Coverage can be expanded to additional groups.", announcement: "Pricing and the launch date will be announced through KODA’s official channels." },
+  es: { free: "Gratis", soon: "Próximamente", badge: "Demostración disponible", account: "Posibilidad de ampliar la cobertura a cuentas adicionales.", group: "Posibilidad de ampliar la cobertura a grupos adicionales.", announcement: "Los precios y la fecha de lanzamiento se anunciarán en los canales oficiales de KODA." },
 };
 
 const titles = new Set();
@@ -18,18 +18,18 @@ for (const locale of ["pt-BR", "en", "es"]) {
   const html = content.html.join("\n");
   assert.equal(content.commands.length, 36, locale);
   assert(content.commands.some((row) => row[1].startsWith("/seguir")), locale);
-  const p = prices[locale];
-  assert(html.includes('<div class="price">' + p.player + ' <small>'), locale);
-  assert(html.includes('<div class="price">' + p.clan + ' <small>'), locale);
+  const p = prelaunch[locale];
+  const statuses = [...html.matchAll(/<div class="price">([^<]+)<\/div>/g)].map(m => m[1]);
+  assert.deepEqual(statuses, [p.free, p.soon, p.soon], locale);
+  assert.equal(html.split('<span class="pill gold">' + p.badge + '</span>').length - 1, 2, locale);
   const feet = [...html.matchAll(/<p class="plan-foot">([^<]+)<\/p>/g)].map(m => m[1]);
   assert.equal(feet.length, 3, locale);
-  assert(feet[1].includes(p.account + "/" + p.period), locale);
-  assert(feet[2].includes(p.group + "/" + p.period), locale);
+  assert.equal(feet[1], p.account, locale);
+  assert.equal(feet[2], p.group, locale);
   const playerDemo = html.match(/data-view="player"[\s\S]*?<\/iframe>/)?.[0];
-  assert(playerDemo?.includes(p.player + "/" + p.period), locale);
-  if (locale !== "pt-BR") assert(!html.includes("R$"), locale);
-  if (locale !== "en") assert(!html.includes("US$"), locale);
-  if (locale !== "es") assert(!html.includes("€"), locale);
+  assert(playerDemo?.includes(p.announcement), locale);
+  assert(html.includes('<p class="notice">' + p.announcement), locale);
+  assert(!/(?:R\$|US\$|€|&euro;|&#8364;)/i.test(JSON.stringify(content)), locale + ": public pricing leaked");
   const title = html.match(/<h1>(.*?)<\/h1>/s)?.[1];
   assert(title, locale);
   titles.add(title);
@@ -96,3 +96,5 @@ assert(runtime.includes('watermark.value = data.watermark'));
 assert(runtime.includes('tagState[next] = { ...tagState[mode] }'));
 assert(runtime.includes('mode === "customize" ? palette.value : "original"'));
 console.log("KODA_STUDIO_CUSTOMIZATION_R7_OK");
+
+console.log("KODA_PRELAUNCH_NO_PUBLIC_PRICES_OK (PT/EN/ES, plans and demos)");

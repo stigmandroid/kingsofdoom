@@ -34,6 +34,9 @@
  */
 
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { siteLocales } from "@/i18n/locales";
 
 import { KodaCompetitiveHome } from "@/components/home/KodaCompetitiveHome";
 import { clans, getClanBySlug } from "@/config/clans";
@@ -52,10 +55,22 @@ type ClanPageProps = {
   }>;
 };
 
-export function generateStaticParams() {
-  const locales = ["pt-BR", "en", "es"];
+export async function generateMetadata({ params }: ClanPageProps): Promise<Metadata> {
+  const { locale, slug } = await params;
+  if (slug !== "kod" && slug !== "kod-rec") notFound();
+  const t = await getTranslations({ locale, namespace: "Navbar" });
+  const url = (language: string) => `https://kingsofdoom.com/${language}/clans/${slug}`;
+  return {
+    title: `${getClanBySlug(slug)?.name ?? "K.O.D."} — ${t("dashboard")}`,
+    alternates: {
+      canonical: url(locale),
+      languages: { ...Object.fromEntries(siteLocales.map(language => [language, url(language)])), "x-default": url("pt-BR") },
+    },
+  };
+}
 
-  return locales.flatMap((locale) =>
+export function generateStaticParams() {
+  return siteLocales.flatMap((locale) =>
     Object.values(clans).map((clan) => ({
       locale,
       slug: clan.slug,

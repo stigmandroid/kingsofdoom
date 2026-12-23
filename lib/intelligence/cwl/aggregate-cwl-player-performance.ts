@@ -15,6 +15,10 @@
  * - não atribuir pesos arbitrários;
  * - não transformar contexto em bônus ou penalidade;
  * - manter CWL e guerra normal identificáveis;
+ * - ataques contra vilas já fechadas continuam sendo analisados;
+ * - recuperações preservam a quantidade de falhas anteriores;
+ * - uma mesma falha histórica não deve ser contada novamente
+ *   apenas porque a vila recebeu ataques posteriores;
  * - produzir evidência explicável para a camada de ranking.
  *
  * Autor:
@@ -24,7 +28,7 @@
  * 30/09/2026
  *
  * Versão:
- * 0.2.0
+ * 0.3.0
  *
  * Status:
  * Em desenvolvimento
@@ -113,9 +117,26 @@ export type CwlPlayerPerformanceAggregate = {
     alreadyClosed: number;
 
     basesClosed: number;
+
+    /**
+     * Quantidade de ataques que recuperaram uma vila
+     * após pelo menos uma tentativa anterior sem 3 estrelas.
+     */
     recoveredPreviousFailures: number;
 
+    /**
+     * Quantidade de tentativas anteriores registradas
+     * nos ataques de fechamento/recuperação analisados.
+     */
     totalPreviousAttempts: number;
+
+    /**
+     * Quantidade de falhas anteriores efetivamente observadas
+     * nos ataques de fechamento/recuperação.
+     *
+     * Esta métrica não conta novamente o mesmo histórico
+     * apenas porque a vila recebeu ataques posteriores.
+     */
     totalPreviousFailedAttempts: number;
 
     cleanupAttacks: number;
@@ -126,6 +147,15 @@ export type CwlPlayerPerformanceAggregate = {
 
     cleanupDestructionImprovement: number;
 
+    /**
+     * Quantidade de falhas anteriores acumuladas
+     * especificamente nas recuperações realizadas pelo jogador.
+     */
+    recoveryPreviousFailedAttempts: number;
+
+    /**
+     * Maior dificuldade histórica encontrada em uma recuperação.
+     */
     hardestRecovery: {
       previousFailedAttempts: number;
       previousAttempts: number;
@@ -199,14 +229,41 @@ function aggregateContextualExecution(
   };
 }
 
+/**
+ * Recuperações são ataques que:
+ *
+ * - ocorreram depois de pelo menos uma tentativa;
+ * - tiveram pelo menos uma tentativa anterior sem 3 estrelas;
+ * - conseguiram fechar a vila com 3 estrelas.
+ *
+ * A existência de outras vilas abertas não participa dessa
+ * definição. Portanto, a recuperação continua válida quando
+ * openTargets === 0.
+ */
+function isRecoveryAttack(attack: CompetitiveAttackEvidence): boolean {
+  return (
+    attack.evaluation.result.isTriple &&
+    attack.evaluation.closure.previousFailedAttempts > 0
+  );
+}
+
+/**
+ * Retorna a recuperação mais difícil observada.
+ *
+ * Critérios, em ordem:
+ *
+ * 1. maior quantidade de falhas anteriores;
+ * 2. maior quantidade de tentativas anteriores;
+ * 3. menor melhor resultado anterior em estrelas;
+ * 4. menor melhor resultado anterior em destruição.
+ *
+ * Quanto mais falhas e tentativas foram necessárias antes
+ * do fechamento, maior é a dificuldade histórica observada.
+ */
 function getHardestRecovery(
   attacks: CompetitiveAttackEvidence[],
 ): CwlPlayerPerformanceAggregate["closure"]["hardestRecovery"] {
-  const recoveryAttacks = attacks.filter(
-    (attack) =>
-      attack.evaluation.closure.classification === "cleanup" &&
-      attack.evaluation.closure.previousFailedAttempts > 0,
-  );
+  const recoveryAttacks = attacks.filter(isRecoveryAttack);
 
   if (recoveryAttacks.length === 0) {
     return null;
@@ -219,6 +276,14 @@ function getHardestRecovery(
 
     if (failedAttemptsDifference !== 0) {
       return failedAttemptsDifference;
+    }
+
+    const previousAttemptsDifference =
+      b.evaluation.closure.previousAttempts -
+      a.evaluation.closure.previousAttempts;
+
+    if (previousAttemptsDifference !== 0) {
+      return previousAttemptsDifference;
     }
 
     const previousStarsDifference =
@@ -265,17 +330,55 @@ export function aggregateCwlPlayerPerformance(
     (attack) => attack.evaluation.closure.classification === "cleanup",
   );
 
+  /**
+   * Ataques que efetivamente fecharam a vila
+   * depois de ela já possuir tentativas anteriores.
+   */
+  const recoveryAttacks = attacks.filter(isRecoveryAttack);
+
   const cleanupBasesClosed = countAttacks(
     cleanupAttacks,
     (attack) => attack.evaluation.closure.closedByCurrentAttack,
   );
 
-  const totalPreviousAttempts = attacks.reduce(
+  /**
+   * Histórico anterior só é agregado para ataques
+   * que realmente representam uma tentativa de fechamento
+   * após histórico prévio.
+   *
+   * Isso evita contar repetidamente o mesmo histórico
+   * quando uma vila já fechada recebe novos ataques.
+   */
+  const historicalClosureAttacks = attacks.filter(
+    (attack) =>
+      attack.evaluation.closure.previousAttempts > 0 &&
+      attack.evaluation.closure.classification !== "already_closed",
+  );
+
+  const totalPreviousAttempts = historicalClosureAttacks.reduce(
     (total, attack) => total + attack.evaluation.closure.previousAttempts,
     0,
   );
 
-  const totalPreviousFailedAttempts = attacks.reduce(
+  const totalPreviousFailedAttempts = historicalClosureAttacks.reduce(
+    (total, attack) => total + attack.evaluation.closure.previousFailedAttempts,
+    0,
+  );
+
+  /**
+   * Aqui contamos somente a dificuldade histórica
+   * encontrada nas recuperações efetivamente realizadas.
+   *
+   * Exemplo:
+   *
+   * Vila:
+   * 1★ → 2★ → 3★
+   *
+   * A recuperação representa 2 falhas anteriores.
+   * Esse "2" não será somado novamente por ataques
+   * posteriores contra a vila já fechada.
+   */
+  const recoveryPreviousFailedAttempts = recoveryAttacks.reduce(
     (total, attack) => total + attack.evaluation.closure.previousFailedAttempts,
     0,
   );
@@ -292,6 +395,7 @@ export function aggregateCwlPlayerPerformance(
 
   return {
     playerTag: evidence.playerTag,
+
     playerName: evidence.playerName,
 
     activity: {
@@ -309,6 +413,7 @@ export function aggregateCwlPlayerPerformance(
 
     execution: {
       stars,
+
       triples,
 
       tripleRate: percentage(triples, attacks.length),
@@ -417,10 +522,7 @@ export function aggregateCwlPlayerPerformance(
         (attack) => attack.evaluation.closure.closedByCurrentAttack,
       ),
 
-      recoveredPreviousFailures: countAttacks(
-        attacks,
-        (attack) => attack.evaluation.closure.recoveredPreviousFailure,
-      ),
+      recoveredPreviousFailures: recoveryAttacks.length,
 
       totalPreviousAttempts,
 
@@ -433,6 +535,8 @@ export function aggregateCwlPlayerPerformance(
       cleanupStarsAdded,
 
       cleanupDestructionImprovement,
+
+      recoveryPreviousFailedAttempts,
 
       hardestRecovery: getHardestRecovery(attacks),
     },

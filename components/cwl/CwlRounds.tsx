@@ -34,6 +34,9 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { useLocale } from "next-intl";
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 
 import type { CwlGroup } from "@/types/cwl";
@@ -141,21 +144,20 @@ export function CwlRounds({
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-              Calendário da liga
+              <UiText value="Calendário da liga" />
             </p>
 
             <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-              Rodadas e confrontos
+              <UiText value="Rodadas e confrontos" />
             </h2>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-              Acompanhe quais rodadas já foram criadas e consulte os confrontos
-              disponíveis nesta edição da CWL.
+              <UiText value="Acompanhe quais rodadas já foram criadas e consulte os confrontos disponíveis nesta edição da CWL." />
             </p>
           </div>
 
           <p className="text-sm font-semibold text-slate-500">
-            {group.rounds.length} rodadas na temporada
+            {group.rounds.length} <UiText value="rodadas na temporada" />
           </p>
         </div>
 
@@ -220,7 +222,7 @@ export function CwlRounds({
                 )}`}
               >
                 <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-                  Rodada
+                  <UiText value="Rodada" />
                 </p>
 
                 <p
@@ -237,7 +239,7 @@ export function CwlRounds({
 
                 {active && (
                   <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-amber-300">
-                    Selecionada
+                    <UiText value="Selecionada" />
                   </p>
                 )}
 
@@ -251,14 +253,14 @@ export function CwlRounds({
                   </p>
                 ) : (
                   <p className="mt-3 text-[10px] font-bold leading-4 text-slate-600">
-                    {archived ? "Confronto sem registro" : "Aguardando criação da guerra"}
+                    <UiText value={archived ? "Confronto sem registro" : "Aguardando criação da guerra"} />
                   </p>
                 )}
 
                 <p
                   className={`mt-3 text-[10px] font-black uppercase tracking-wider ${roundStatus.className}`}
                 >
-                  {roundStatus.label}
+                  <UiText value={roundStatus.label} />
                 </p>
               </button>
             );
@@ -272,16 +274,16 @@ export function CwlRounds({
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-                Rodada selecionada
+                <UiText value="Rodada selecionada" />
               </p>
 
               <h3 className="mt-2 text-2xl font-black text-white">
-                Rodada {selectedRoundIndex + 1}
+                <UiText value="Rodada" /> {selectedRoundIndex + 1}
               </h3>
             </div>
 
             <p className="text-sm font-semibold text-slate-500">
-              {selectedRoundWars.length} confrontos disponíveis
+              {selectedRoundWars.length} <UiText value="confrontos disponíveis" />
             </p>
           </div>
 
@@ -303,13 +305,13 @@ export function CwlRounds({
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-slate-800 bg-slate-950/50 p-8 text-center">
               <p className="font-black text-white">
-                Nenhum confronto disponível
+                <UiText value="Nenhum confronto disponível" />
               </p>
 
               <p className="mt-3 text-sm leading-6 text-slate-500">
-                {archived
+                <UiText value={archived
                   ? "Nenhuma guerra desta rodada foi preservada no arquivo."
-                  : "As guerras desta rodada ainda não foram criadas pela Clash API."}
+                  : "As guerras desta rodada ainda não foram criadas pela Clash API."} />
               </p>
             </div>
           )}
@@ -675,6 +677,7 @@ function CwlMatchCard({
    */
   const matchResult = getCwlMatchResult({
     warState: war.state,
+    locale,
     roundHasStarted,
 
     clanName: clan.name,
@@ -695,6 +698,7 @@ function CwlMatchCard({
     outlook: matchOutlook,
     referenceClan: clan,
     opponentClan: opponent,
+    locale,
   });
 
   return (
@@ -707,13 +711,13 @@ function CwlMatchCard({
     >
       {highlighted && (
         <span className="absolute right-4 top-4 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-          Nosso confronto
+          <UiText value="Nosso confronto" />
         </span>
       )}
 
       <div className="pr-28">
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-600">
-          {formatWarState(war.state)}
+          <UiText value={formatWarState(war.state)} />
         </p>
 
         <p className="mt-2 text-xs font-semibold text-slate-500">{warTag}</p>
@@ -751,7 +755,7 @@ function CwlMatchCard({
 
       <div className="mt-5 flex justify-center">
         <div
-          title={outlookLabel?.description ?? matchResult.description}
+          title={locale === "pt-BR" ? (outlookLabel?.description ?? matchResult.description) : localizeUi(outlookLabel?.label ?? matchResult.label, locale)}
           className={`inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-2 text-center ${
             outlookLabel?.className ?? matchResult.className
           }`}
@@ -762,7 +766,7 @@ function CwlMatchCard({
           />
 
           <p className="text-[10px] font-black uppercase tracking-[0.14em] sm:text-xs">
-            {outlookLabel?.label ?? matchResult.label}
+            <UiText value={outlookLabel?.label ?? matchResult.label} />
           </p>
         </div>
       </div>
@@ -773,7 +777,7 @@ function CwlMatchCard({
       <div className="mt-4 grid grid-cols-2 gap-3">
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-600">
-            Ataques de {clan.name}
+            <UiText value="Ataques de" /> {clan.name}
           </p>
 
           <p className="mt-1 text-lg font-black text-white">{clan.attacks}</p>
@@ -781,7 +785,7 @@ function CwlMatchCard({
 
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-3 text-right">
           <p className="text-[10px] font-black uppercase tracking-wider text-slate-600">
-            Ataques de {opponent.name}
+            <UiText value="Ataques de" /> {opponent.name}
           </p>
 
           <p className="mt-1 text-lg font-black text-white">
@@ -792,14 +796,14 @@ function CwlMatchCard({
 
       <div className="mt-6 flex flex-col gap-3 border-t border-slate-800 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs font-semibold text-slate-500">
-          Início: {formatClashDate(war.startTime)}
+          <UiText value="Início:" /> {formatClashDate(war.startTime, locale)}
         </p>
 
         <Link
           href={`/${locale}/cwl/${clanSlug}/war/${encodeURIComponent(warTag)}${archivedSeason ? `?season=${encodeURIComponent(archivedSeason)}` : ""}`}
           className="inline-flex items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-amber-300 transition hover:border-amber-300 hover:bg-amber-400/20"
         >
-          Ver guerra
+          <UiText value="Ver guerra" />
         </Link>
       </div>
     </article>
@@ -822,7 +826,7 @@ function CwlOutlookMetric({ label, value }: CwlOutlookMetricProps) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-3">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-lg font-black text-white">{value}</p>
@@ -844,10 +848,12 @@ function getCwlOutlookLabel({
   outlook,
   referenceClan,
   opponentClan,
+  locale,
 }: {
   outlook: CwlMatchOutlook | null;
   referenceClan: WarClan;
   opponentClan: WarClan;
+  locale: string;
 }): {
   label: string;
   description: string;
@@ -866,7 +872,7 @@ function getCwlOutlookLabel({
     outlook.status === "finishedDefeat"
   ) {
     return {
-      label: `${referenceClan.name}: derrota confirmada · máximo ${outlook.maximumPossibleStars} ★`,
+      label: `${referenceClan.name}: ${localizeUi("derrota confirmada · máximo", locale)} ${outlook.maximumPossibleStars} ★`,
       description: outlook.description,
       className: "border-red-400/30 bg-red-400/10 text-red-300",
     };
@@ -884,7 +890,7 @@ function getCwlOutlookLabel({
     outlook.status === "finishedVictory"
   ) {
     return {
-      label: `${opponentClan.name}: derrota confirmada · máximo ${outlook.enemyMaximumPossibleStars} ★`,
+      label: `${opponentClan.name}: ${localizeUi("derrota confirmada · máximo", locale)} ${outlook.enemyMaximumPossibleStars} ★`,
       description: outlook.description,
       className: "border-red-400/30 bg-red-400/10 text-red-300",
     };
@@ -917,7 +923,7 @@ function getCwlOutlookLabel({
    */
   if (referenceClanIsAhead) {
     return {
-      label: `${referenceClan.name} está na frente`,
+      label: `${referenceClan.name} ${localizeUi("está na frente", locale)}`,
       description: "O clã está na frente considerando estrelas e destruição.",
       className: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
     };
@@ -932,10 +938,10 @@ function getCwlOutlookLabel({
     outlook.maximumPossibleStars > outlook.enemyStars
   ) {
     return {
-      label: `${referenceClan.name} ainda pode vencer · precisa de ${outlook.starsNeededToLead} ★`,
+      label: `${referenceClan.name} ${localizeUi("ainda pode vencer · precisa de", locale)} ${outlook.starsNeededToLead} ★`,
       description:
         outlook.enemyRemainingAttacks > 0
-          ? `${opponentClan.name} ainda possui ataques e a meta pode mudar.`
+          ? `${opponentClan.name} ${localizeUi("ainda possui ataques e a meta pode mudar.", locale)}`
           : "O clã ainda consegue assumir a liderança com os ataques restantes.",
       className: "border-sky-400/30 bg-sky-400/10 text-sky-300",
     };
@@ -950,7 +956,7 @@ function getCwlOutlookLabel({
     outlook.maximumPossibleStars === outlook.enemyStars
   ) {
     return {
-      label: `${referenceClan.name} ainda pode empatar · precisa de ${outlook.starsNeededToTie} ★ + destruição`,
+      label: `${referenceClan.name} ${localizeUi("ainda pode empatar · precisa de", locale)} ${outlook.starsNeededToTie} ★ + ${localizeUi("destruição", locale)}`,
       description:
         "Com igualdade nas estrelas, será necessário superar a destruição do adversário.",
       className: "border-sky-400/30 bg-sky-400/10 text-sky-300",
@@ -973,6 +979,7 @@ function getCwlOutlookLabel({
  * parcial ou final de um confronto.
  */
 type CwlMatchResultInput = {
+  locale: string;
   warState: CurrentWar["state"];
   roundHasStarted: boolean;
 
@@ -1001,6 +1008,7 @@ type CwlMatchResult = {
  * de um confronto da CWL.
  */
 function getCwlMatchResult({
+  locale,
   warState,
   roundHasStarted,
   clanName,
@@ -1063,8 +1071,8 @@ function getCwlMatchResult({
 
   return {
     label: isFinished
-      ? `${leadingClanName} venceu`
-      : `${leadingClanName} está na frente`,
+      ? `${leadingClanName} ${localizeUi("venceu", locale)}`
+      : `${leadingClanName} ${localizeUi("está na frente", locale)}`,
     description: isFinished
       ? "Resultado final do confronto."
       : "Resultado parcial atualizado pela Clash API.",
@@ -1099,6 +1107,7 @@ function CwlMatchClan({
   alignment,
   highlighted = false,
 }: CwlMatchClanProps) {
+  const locale = useLocale();
   /**
    * Mantém cada clã em seu respectivo lado do card,
    * mas centraliza internamente escudo, nome e placar.
@@ -1154,7 +1163,7 @@ function CwlMatchClan({
             highlighted ? "text-amber-200" : "text-slate-300"
           }`}
         >
-          {formatPercentage(destruction)}
+          {formatPercentage(destruction, locale)}
         </p>
       </div>
     </div>
@@ -1183,16 +1192,16 @@ function formatWarState(state: CurrentWar["state"]): string {
 /**
  * Formata a porcentagem de destruição.
  */
-function formatPercentage(value: number): string {
-  return `${value.toFixed(2).replace(".", ",")}%`;
+function formatPercentage(value: number, locale: string): string {
+  return `${value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 }
 
 /**
  * Formata a data da Clash API.
  */
-function formatClashDate(value?: string): string {
+function formatClashDate(value: string | undefined, locale: string): string {
   if (!value) {
-    return "A definir";
+    return localizeUi("A definir", locale);
   }
 
   const match = value.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})/);
@@ -1214,7 +1223,7 @@ function formatClashDate(value?: string): string {
     ),
   );
 
-  return new Intl.DateTimeFormat("pt-BR", {
+  return new Intl.DateTimeFormat(locale, {
     dateStyle: "short",
     timeStyle: "short",
     timeZone: "America/Sao_Paulo",

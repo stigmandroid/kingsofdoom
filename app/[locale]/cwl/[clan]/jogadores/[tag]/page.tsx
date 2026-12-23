@@ -30,6 +30,7 @@
  * Em desenvolvimento
  * ==========================================================
  */
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -88,13 +89,13 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
             href={backHref}
             className="text-sm font-bold text-slate-400 transition hover:text-amber-300"
           >
-            ← Voltar para CWL
+            <UiText value="← Voltar para CWL" />
           </Link>
           <div className="mt-8 rounded-3xl border border-amber-400/20 bg-slate-900/60 p-6 sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-                  KODA Competitive Intelligence
+                  <UiText value="KODA Competitive Intelligence" />
                 </p>
                 <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">
                   {evaluation.playerName ?? evaluation.playerTag}
@@ -136,11 +137,10 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
             ) : (
               <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
                 <p className="text-sm font-bold text-slate-300">
-                  Este jogador não possui posição na classificação competitiva.
+                  <UiText value="Este jogador não possui posição na classificação competitiva." />
                 </p>
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Abaixo estão os critérios utilizados pela KODA para determinar
-                  a elegibilidade.
+                  <UiText value="Abaixo estão os critérios utilizados pela KODA para determinar a elegibilidade." />
                 </p>
               </div>
             )}
@@ -164,8 +164,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
                 value={`${ranking.metrics.attacksUsed} ataques considerados`}
               >
                 <p>
-                  A classificação utiliza o desempenho competitivo consolidado
-                  dentro da janela analisada.
+                  <UiText value="A classificação utiliza o desempenho competitivo consolidado dentro da janela analisada." />
                 </p>
               </InfoCard>
               <InfoCard
@@ -173,8 +172,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
                 value="Todos os critérios obrigatórios atendidos"
               >
                 <p>
-                  O jogador passou pelos gates de elegibilidade antes de ser
-                  comparado com os demais jogadores elegíveis.
+                  <UiText value="O jogador passou pelos gates de elegibilidade antes de ser comparado com os demais jogadores elegíveis." />
                 </p>
               </InfoCard>
             </div>
@@ -213,7 +211,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
           {eligibility.failedCriteria.length > 0 ? (
             <div className="mt-6 rounded-2xl border border-red-400/20 bg-red-400/5 p-5">
               <p className="text-sm font-black uppercase tracking-wider text-red-300">
-                Critérios não atendidos
+                <UiText value="Critérios não atendidos" />
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {eligibility.failedCriteria.map((criterion) => (
@@ -229,11 +227,10 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
           ) : (
             <div className="mt-6 rounded-2xl border border-emerald-400/20 bg-emerald-400/5 p-5">
               <p className="text-sm font-black uppercase tracking-wider text-emerald-300">
-                Todos os critérios atendidos
+                <UiText value="Todos os critérios atendidos" />
               </p>
               <p className="mt-2 text-sm text-slate-400">
-                O jogador foi considerado elegível para a comparação
-                competitiva.
+                <UiText value="O jogador foi considerado elegível para a comparação competitiva." />
               </p>
             </div>
           )}
@@ -360,14 +357,13 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
                   />
                   <div className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-5">
                     <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-300">
-                      Impacto competitivo
+                      <UiText value="Impacto competitivo" />
                     </p>
                     <h3 className="mt-1 text-xl font-black text-white">
-                      Resultado consolidado
+                      <UiText value="Resultado consolidado" />
                     </h3>
                     <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-                      Indicadores que ajudam a entender o impacto produzido pelo
-                      jogador dentro da janela competitiva analisada.
+                      <UiText value="Indicadores que ajudam a entender o impacto produzido pelo jogador dentro da janela competitiva analisada." />
                     </p>
                     <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                       <ContextMetricCard
@@ -430,13 +426,13 @@ function SectionHeader({
   return (
     <div>
       <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">
-        {eyebrow}
+        <UiText value={eyebrow} />
       </p>
       <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-        {title}
+        <UiText value={title} />
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-400">
-        {description}
+        <UiText value={description} />
       </p>
     </div>
   );
@@ -445,7 +441,7 @@ function SummaryCard({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-28 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
       <p className="mt-1 text-xl font-black text-white">{value}</p>
     </div>
@@ -465,7 +461,7 @@ function MetricCard({
       <div className="flex items-center gap-2">
         <span className="text-lg">{symbol}</span>
         <p className="text-xs font-black uppercase tracking-wider text-slate-500">
-          {label}
+          <UiText value={label} />
         </p>
       </div>
       <p className="mt-2 text-2xl font-black text-white">{value}</p>
@@ -484,7 +480,7 @@ function InfoCard({
   return (
     <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
       <p className="text-xs font-black uppercase tracking-wider text-slate-500">
-        {title}
+        <UiText value={title} />
       </p>
       <p className="mt-2 text-lg font-black text-white">{value}</p>
       <div className="mt-2 text-sm leading-6 text-slate-400">{children}</div>
@@ -511,7 +507,7 @@ function CriterionCard({
       }`}
     >
       <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-black text-white">{label}</p>
+        <p className="text-sm font-black text-white"><UiText value={label} /></p>
         <span
           className={`text-lg ${passed ? "text-emerald-300" : "text-red-300"}`}
         >
@@ -519,7 +515,7 @@ function CriterionCard({
         </span>
       </div>
       <p className="mt-3 text-xl font-black text-white">{value}</p>
-      <p className="mt-1 text-xs text-slate-500">Requisito: {required}</p>
+      <p className="mt-1 text-xs text-slate-500"><UiText value="Requisito:" /> {required}</p>
     </div>
   );
 }
@@ -598,11 +594,11 @@ function ContextGroup({
   return (
     <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-5 sm:p-6">
       <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-        {eyebrow}
+        <UiText value={eyebrow} />
       </p>
-      <h3 className="mt-1 text-xl font-black text-white">{title}</h3>
+      <h3 className="mt-1 text-xl font-black text-white"><UiText value={title} /></h3>
       <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-400">
-        {description}
+        <UiText value={description} />
       </p>
       <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
@@ -631,7 +627,7 @@ function ContextMetricCard({
       <div className="flex items-center gap-2">
         <span className="text-base">{symbol}</span>
         <p className="text-xs font-black uppercase tracking-wider text-slate-500">
-          {label}
+          <UiText value={label} />
         </p>
       </div>
       <p className="mt-2 text-2xl font-black text-white">{value}</p>
@@ -653,9 +649,9 @@ function ComparisonGroup({
     <div>
       <div className="mb-3">
         <h4 className="text-sm font-black uppercase tracking-wider text-slate-300">
-          {title}
+          <UiText value={title} />
         </h4>
-        <p className="mt-1 text-xs text-slate-500">{description}</p>
+        <p className="mt-1 text-xs text-slate-500"><UiText value={description} /></p>
       </div>
       <div className="space-y-3">
         {comparisons.map((comparison) => (
@@ -690,15 +686,13 @@ function RankingPositionComparison({
     <section className="mt-6 rounded-3xl border border-amber-400/20 bg-slate-950/70 p-5 sm:p-6">
       <div>
         <p className="text-xs font-black uppercase tracking-[0.2em] text-amber-400">
-          Evidência da posição
+          <UiText value="Evidência da posição" />
         </p>
         <h3 className="mt-2 text-xl font-black text-white">
-          Comparação com jogadores próximos
+          <UiText value="Comparação com jogadores próximos" />
         </h3>
         <p className="mt-2 max-w-4xl text-sm leading-6 text-slate-400">
-          A KODA compara o jogador com até dois jogadores imediatamente acima e
-          dois imediatamente abaixo da sua posição. Os valores abaixo mostram os
-          indicadores utilizados para contextualizar a classificação.
+          <UiText value="A KODA compara o jogador com até dois jogadores imediatamente acima e dois imediatamente abaixo da sua posição. Os valores abaixo mostram os indicadores utilizados para contextualizar a classificação." />
         </p>
       </div>
       <div className="mt-6 space-y-6">
@@ -799,7 +793,7 @@ function ComparisonCard({
       </div>
       <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-3">
         <p className="text-[10px] font-black uppercase tracking-wider text-slate-600">
-          Diferenças em relação ao jogador analisado
+          <UiText value="Diferenças em relação ao jogador analisado" />
         </p>
         <p className="mt-2 text-xs leading-5 text-slate-400">
           {describeComparison(target, comparison)}
@@ -814,7 +808,7 @@ function TargetComparisonCard({ target }: { target: CwlRankedPlayer }) {
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
-            Jogador analisado
+            <UiText value="Jogador analisado" />
           </p>
           <div className="mt-2 flex items-center gap-3">
             <span className="rounded-lg bg-amber-400 px-3 py-1.5 text-sm font-black text-slate-950">
@@ -864,7 +858,7 @@ function ComparisonMetric({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/80 px-3 py-2.5">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
       <p className="mt-1 text-sm font-black text-white">{value}</p>
       {delta ? (

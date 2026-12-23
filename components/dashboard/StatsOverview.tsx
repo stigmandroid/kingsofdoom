@@ -1,3 +1,5 @@
+import { useLocale } from "next-intl";
+import { localizeLeague } from "@/i18n/game-terms";
 import type { Clan } from "@/types/clan";
 import { StatCard } from "@/components/ui/StatCard";
 
@@ -6,10 +8,11 @@ type StatsOverviewProps = {
 };
 
 export function StatsOverview({ clan }: StatsOverviewProps) {
+  const locale = useLocale();
   const stats = [
     {
       label: "Liga de Guerra",
-      value: clan.warLeague?.name ?? "Sem liga",
+      value: localizeLeague(clan.warLeague?.name, locale),
       description: "Liga atual do K.O.D. nas Guerras de Clãs.",
       icon: "🏆",
       accent: "amber" as const,

@@ -28,6 +28,9 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { useLocale } from "next-intl";
+import { UiText, UiCount } from "@/components/ui/UiText";
 import type { CwlRoundWar } from "./CwlRounds";
 import Image from "next/image";
 import { getCwlLeagueMovementSlots } from "@/lib/cwl/league-movement";
@@ -69,6 +72,7 @@ type CwlStandingMovement = "promotion" | "neutral" | "relegation";
  * Exibe a classificação geral da CWL.
  */
 export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
+  const locale = useLocale();
   const standings = calculateStandings(wars);
   const movementRule = standings.length === 8
     ? getCwlLeagueMovementSlots(season, leagueName)
@@ -83,16 +87,15 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-            Classificação da temporada
+            <UiText value="Classificação da temporada" />
           </p>
 
           <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-            Ranking geral dos clãs
+            <UiText value="Ranking geral dos clãs" />
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Acompanhe o desempenho acumulado de todos os clãs ao longo das
-            rodadas disponíveis da CWL.
+            <UiText value="Acompanhe o desempenho acumulado de todos os clãs ao longo das rodadas disponíveis da CWL." />
           </p>
         </div>
 
@@ -139,10 +142,10 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                       }`}
                       title={
                         movement === "promotion"
-                          ? "Zona de promoção"
+                          ? localizeUi("Zona de promoção", locale)
                           : movement === "relegation"
-                            ? "Zona de rebaixamento"
-                            : "Permanência na liga"
+                            ? localizeUi("Zona de rebaixamento", locale)
+                            : localizeUi("Permanência na liga", locale)
                       }
                     >
                       #{index + 1}
@@ -151,7 +154,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                     {standing.badgeUrl && (
                       <Image
                         src={standing.badgeUrl}
-                        alt={`Escudo do clã ${standing.name}`}
+                        alt={`${localizeUi("Clã", locale)}: ${standing.name}`}
                         width={48}
                         height={48}
                         className="h-11 w-11 shrink-0 object-contain"
@@ -167,8 +170,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                       </p>
 
                       <p className="mt-1 text-xs font-semibold text-slate-600">
-                        {standing.warsPlayed} guerra
-                        {standing.warsPlayed === 1 ? "" : "s"}
+                        <UiCount count={standing.warsPlayed} one="guerra" many="guerras" />
                       </p>
                     </div>
                   </div>
@@ -185,7 +187,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                   <div className="mt-3 grid grid-cols-3 divide-x divide-slate-800 rounded-xl border border-slate-800 bg-slate-900/40">
                     <div className="px-1.5 py-3 text-center min-[375px]:px-3">
                       <p className="text-[9px] font-black uppercase tracking-[0.08em] text-slate-600 min-[375px]:text-[10px] min-[375px]:tracking-wider">
-                        V-D-E
+                        <UiText value="V-D-E" />
                       </p>
 
                       <p className="mt-1 text-base font-black text-slate-200 min-[375px]:text-lg">
@@ -195,7 +197,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
 
                     <div className="px-1.5 py-3 text-center min-[375px]:px-3">
                       <p className="text-[9px] font-black uppercase tracking-[0.08em] text-slate-600 min-[375px]:text-[10px] min-[375px]:tracking-wider">
-                        Estrelas
+                        <UiText value="Estrelas" />
                       </p>
 
                       <p className="mt-1 text-base font-black text-amber-300 min-[375px]:text-lg">
@@ -205,11 +207,11 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
 
                     <div className="px-1.5 py-3 text-center min-[375px]:px-3">
                       <p className="text-[9px] font-black uppercase tracking-[0.04em] text-slate-600 min-[375px]:text-[10px] min-[375px]:tracking-wider">
-                        Destruição
+                        <UiText value="Destruição" />
                       </p>
 
                       <p className="mt-1 text-[15px] font-black text-slate-200 min-[375px]:text-lg">
-                        {formatPercentage(standing.destruction)}
+                        {formatPercentage(standing.destruction, locale)}
                       </p>
                     </div>
                   </div>
@@ -229,11 +231,11 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
          */}
         <div className="mt-10 hidden overflow-hidden rounded-2xl border border-slate-800 md:block">
           <div className="grid grid-cols-[72px_minmax(0,1fr)_100px_120px_110px] bg-slate-900/80 px-4 py-3 text-[10px] font-black uppercase tracking-wider text-slate-500">
-            <span>Pos.</span>
-            <span>Clã</span>
-            <span className="text-center">V-D-E</span>
-            <span className="text-center">Estrelas</span>
-            <span className="text-right">Destruição</span>
+            <span><UiText value="Pos." /></span>
+            <span><UiText value="Clã" /></span>
+            <span className="text-center"><UiText value="V-D-E" /></span>
+            <span className="text-center"><UiText value="Estrelas" /></span>
+            <span className="text-right"><UiText value="Destruição" /></span>
           </div>
 
           <div className="divide-y divide-slate-800">
@@ -259,10 +261,10 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                     }`}
                     title={
                       movement === "promotion"
-                        ? "Zona de promoção"
+                        ? localizeUi("Zona de promoção", locale)
                         : movement === "relegation"
-                          ? "Zona de rebaixamento"
-                          : "Permanência na liga"
+                          ? localizeUi("Zona de rebaixamento", locale)
+                          : localizeUi("Permanência na liga", locale)
                     }
                   >
                     #{index + 1}
@@ -272,7 +274,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                     {standing.badgeUrl && (
                       <Image
                         src={standing.badgeUrl}
-                        alt={`Escudo do clã ${standing.name}`}
+                        alt={`${localizeUi("Clã", locale)}: ${standing.name}`}
                         width={48}
                         height={48}
                         className="h-11 w-11 shrink-0 object-contain"
@@ -288,8 +290,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                       </p>
 
                       <p className="mt-1 text-xs font-semibold text-slate-600">
-                        {standing.warsPlayed} guerra
-                        {standing.warsPlayed === 1 ? "" : "s"}
+                        <UiCount count={standing.warsPlayed} one="guerra" many="guerras" />
                       </p>
                     </div>
                   </div>
@@ -303,7 +304,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
                   </span>
 
                   <span className="text-right font-black text-slate-300">
-                    {formatPercentage(standing.destruction)}
+                    {formatPercentage(standing.destruction, locale)}
                   </span>
                 </div>
               );
@@ -501,6 +502,6 @@ function getStandingMovement({
 /**
  * Formata a destruição acumulada.
  */
-function formatPercentage(value: number): string {
-  return `${value.toFixed(2).replace(".", ",")}%`;
+function formatPercentage(value: number, locale: string): string {
+  return `${value.toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
 }

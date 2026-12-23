@@ -35,6 +35,8 @@
  * ==========================================================
  */
 
+import { useLocale } from "next-intl";
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 
 import type { CwlClan, CwlGroup, CwlGroupState } from "@/types/cwl";
@@ -93,6 +95,7 @@ const stateConfiguration: Record<
  * Renderiza a visão geral do grupo atual da CWL.
  */
 export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
+  const locale = useLocale();
   const state = stateConfiguration[group.state];
 
   /**
@@ -127,16 +130,15 @@ export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
               <div>
                 <p className="text-sm font-black uppercase tracking-[0.28em] text-amber-400">
-                  CWL Command Center
+                  <UiText value="CWL Command Center" />
                 </p>
 
                 <h1 className="mt-4 text-4xl font-black tracking-tight text-white sm:text-5xl">
-                  Liga de Guerras de Clãs
+                  <UiText value="Liga de Guerras de Clãs" />
                 </h1>
 
                 <p className="mt-5 max-w-3xl leading-7 text-slate-400">
-                  Acompanhe os participantes, as rodadas e os confrontos da
-                  temporada atual em uma única visão.
+                  <UiText value="Acompanhe os participantes, as rodadas e os confrontos da temporada atual em uma única visão." />
                 </p>
               </div>
 
@@ -144,11 +146,11 @@ export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
                 <span
                   className={`inline-flex w-fit rounded-full border px-4 py-2 text-xs font-black uppercase tracking-wider ${state.className}`}
                 >
-                  {state.label}
+                  <UiText value={state.label} />
                 </span>
 
                 <p className="max-w-sm text-sm leading-6 text-slate-500 lg:text-right">
-                  {state.description}
+                  <UiText value={state.description} />
                 </p>
               </div>
             </div>
@@ -159,7 +161,7 @@ export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
             <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
               <CwlMetric
                 label="Temporada"
-                value={formatCwlSeason(group.season)}
+                value={formatCwlSeason(group.season, locale)}
                 detail={group.season}
               />
 
@@ -191,20 +193,20 @@ export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-                Grupo atual
+                <UiText value="Grupo atual" />
               </p>
 
               <h2 className="mt-3 text-3xl font-black text-white">
-                Clãs participantes
+                <UiText value="Clãs participantes" />
               </h2>
 
               <p className="mt-3 max-w-2xl leading-7 text-slate-400">
-                Conheça os clãs e os jogadores inscritos na temporada atual.
+                <UiText value="Conheça os clãs e os jogadores inscritos na temporada atual." />
               </p>
             </div>
 
             <p className="text-sm font-semibold text-slate-500">
-              {group.clans.length} clãs no grupo
+              {group.clans.length} <UiText value="clãs no grupo" />
             </p>
           </div>
 
@@ -239,7 +241,7 @@ function CwlMetric({ label, value, detail }: CwlMetricProps) {
   return (
     <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-3 text-2xl font-black text-white">{value}</p>
@@ -271,7 +273,7 @@ function CwlClanCard({ clan, highlighted }: CwlClanCardProps) {
     >
       {highlighted && (
         <span className="absolute right-3 top-3 rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-          Em destaque
+          <UiText value="Em destaque" />
         </span>
       )}
 
@@ -304,7 +306,7 @@ function CwlClanCard({ clan, highlighted }: CwlClanCardProps) {
       <div className="mt-5 grid grid-cols-2 gap-3 border-t border-slate-800 pt-4">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-            Nível
+            <UiText value="Nível" />
           </p>
 
           <p className="mt-1 font-black text-white">{clan.clanLevel}</p>
@@ -312,7 +314,7 @@ function CwlClanCard({ clan, highlighted }: CwlClanCardProps) {
 
         <div>
           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
-            Inscritos
+            <UiText value="Inscritos" />
           </p>
 
           <p className="mt-1 font-black text-white">{clan.members.length}</p>
@@ -328,7 +330,7 @@ function CwlClanCard({ clan, highlighted }: CwlClanCardProps) {
  * Exemplo:
  * 2026-08-02 → Agosto de 2026
  */
-function formatCwlSeason(season: string): string {
+function formatCwlSeason(season: string, locale: string): string {
   const [year, month] = season.split("-").map(Number);
 
   if (!year || !month) {
@@ -337,7 +339,7 @@ function formatCwlSeason(season: string): string {
 
   const date = new Date(Date.UTC(year, month - 1, 1));
 
-  const formatted = new Intl.DateTimeFormat("pt-BR", {
+  const formatted = new Intl.DateTimeFormat(locale, {
     month: "long",
     year: "numeric",
     timeZone: "UTC",

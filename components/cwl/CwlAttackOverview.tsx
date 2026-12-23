@@ -27,6 +27,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { WarMember } from "@/types/war";
 
 /**
@@ -87,7 +88,7 @@ export function CwlAttackOverview({
     <section className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60">
       <div className="border-b border-slate-800 p-6 sm:p-8">
         <p className="text-sm font-black uppercase tracking-[0.22em] text-amber-400">
-          Acompanhamento ofensivo
+          <UiText value="Acompanhamento ofensivo" />
         </p>
 
         <div className="mt-3 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -96,12 +97,11 @@ export function CwlAttackOverview({
               translate="no"
               className="notranslate text-2xl font-black text-white"
             >
-              Ataques de {clanName}
+              <UiText value="Ataques de" /> {clanName}
             </h2>
 
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Consulte quem já atacou, o alvo escolhido e quem ainda precisa
-              realizar seu ataque.
+              <UiText value="Consulte quem já atacou, o alvo escolhido e quem ainda precisa realizar seu ataque." />
             </p>
           </div>
 
@@ -125,7 +125,7 @@ export function CwlAttackOverview({
         <div className="border-b border-slate-800 p-6 sm:p-8 lg:border-b-0 lg:border-r">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-xs font-black uppercase tracking-[0.18em] text-emerald-300">
-              Já atacaram
+              <UiText value="Já atacaram" />
             </h3>
 
             <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-xs font-black text-emerald-300">
@@ -152,7 +152,7 @@ export function CwlAttackOverview({
         <div className="p-6 sm:p-8">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">
-              Aguardando ataque
+              <UiText value="Aguardando ataque" />
             </h3>
 
             <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-xs font-black text-amber-300">
@@ -209,7 +209,7 @@ function AttackOverviewMetric({
       <p className="text-2xl font-black">{value}</p>
 
       <p className="mt-1 text-[10px] font-black uppercase tracking-wider">
-        {label}
+        <UiText value={label} />
       </p>
     </div>
   );
@@ -302,7 +302,7 @@ function AttackOverviewMember({
           </div>
         ) : (
           <span className="shrink-0 text-[10px] font-black uppercase tracking-wider text-amber-300">
-            Pendente
+            <UiText value="Pendente" />
           </span>
         )}
       </div>
@@ -310,7 +310,7 @@ function AttackOverviewMember({
       {completed && attack && (
         <div className="mt-3 border-t border-emerald-400/10 pt-3">
           <p className="text-[10px] font-black uppercase tracking-[0.16em] text-slate-600">
-            Alvo atacado
+            <UiText value="Alvo atacado" />
           </p>
 
           {defender ? (
@@ -329,12 +329,12 @@ function AttackOverviewMember({
               </div>
 
               <span className="shrink-0 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-[10px] font-black text-slate-400">
-                Base #{formatMapPosition(defender.mapPosition)}
+                <UiText value="Base #" />{formatMapPosition(defender.mapPosition)}
               </span>
             </div>
           ) : (
             <p className="mt-2 text-xs font-semibold text-slate-500">
-              Alvo não localizado.
+              <UiText value="Alvo não localizado." />
             </p>
           )}
         </div>

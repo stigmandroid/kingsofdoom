@@ -14,6 +14,9 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { useLocale } from "next-intl";
+import { UiText } from "@/components/ui/UiText";
 import type { CurrentWarResult, WarMember } from "@/types/war";
 
 type WarPendingAttacksProps = {
@@ -21,6 +24,7 @@ type WarPendingAttacksProps = {
 };
 
 export function WarPendingAttacks({ result }: WarPendingAttacksProps) {
+  const locale = useLocale();
   /**
    * Não existe guerra disponível.
    */
@@ -80,31 +84,31 @@ export function WarPendingAttacks({ result }: WarPendingAttacksProps) {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
           <p className="text-sm font-bold uppercase tracking-[0.28em] text-red-400">
-            Sala de Guerra
+            <UiText value="Sala de Guerra" />
           </p>
 
-          <h2 className="mt-4 text-3xl font-black">Pendências</h2>
+          <h2 className="mt-4 text-3xl font-black"><UiText value="Pendências" /></h2>
 
           <p className="mt-3 text-slate-400">
-            Identifique rapidamente quem ainda possui ataques disponíveis.
+            <UiText value="Identifique rapidamente quem ainda possui ataques disponíveis." />
           </p>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-3">
             <PendingColumn
               emoji="🟢"
-              title={`Concluído (${completed.length})`}
+              title={`${localizeUi("Concluído", locale)} (${completed.length})`}
               members={completed}
             />
 
             <PendingColumn
               emoji="🟡"
-              title={`1 ataque restante (${oneRemaining.length})`}
+              title={`${localizeUi("1 ataque restante", locale)} (${oneRemaining.length})`}
               members={oneRemaining}
             />
 
             <PendingColumn
               emoji="🔴"
-              title={`2 ataques restantes (${twoRemaining.length})`}
+              title={`${localizeUi("2 ataques restantes", locale)} (${twoRemaining.length})`}
               members={twoRemaining}
             />
           </div>
@@ -129,7 +133,7 @@ function PendingColumn({ emoji, title, members }: PendingColumnProps) {
 
       <div className="mt-5 space-y-2">
         {members.length === 0 && (
-          <p className="text-sm text-slate-500">Nenhum jogador.</p>
+          <p className="text-sm text-slate-500"><UiText value="Nenhum jogador." /></p>
         )}
 
         {members.map((member) => (

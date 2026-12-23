@@ -23,6 +23,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
 import { useParams, usePathname } from "next/navigation";
 
 import { clans } from "@/config/clans";
@@ -31,11 +32,6 @@ import { WhatsAppContactLink } from "../WhatsAppContactLink";
 
 import { ClanSelector } from "./ClanSelector";
 
-const recruitmentUrl =
-  "https://wa.me/556291023517?text=" +
-  encodeURIComponent(
-    "Olá! Encontrei vocês pelo site Kings of Doom e gostaria de entrar em um dos clãs. Podemos conversar?",
-  );
 
 /**
  * Representa um item disponível na navegação principal.
@@ -56,11 +52,19 @@ type NavigationItem = {
  * Renderiza a barra principal de navegação do portal.
  */
 export function Navbar() {
+  const t = useTranslations("Navbar");
+  const recruitmentUrl = "https://wa.me/556291023517?text=" + encodeURIComponent(t("recruitMessage"));
   /**
    * Controla a abertura do painel lateral em dispositivos
    * móveis e tablets.
    */
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1440px)");
+    const close = () => { if (desktop.matches) setIsMobileMenuOpen(false); };
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, []);
 
   /**
    * Recupera os parâmetros dinâmicos presentes na URL.
@@ -99,27 +103,27 @@ export function Navbar() {
    */
   const navigationItems: NavigationItem[] = [
     {
-      label: "Painel",
+      label: t("dashboard"),
       href: `/${locale}/clans/${currentClanSlug}`,
     },
     {
-      label: "Guerra",
+      label: t("war"),
       href: `/${locale}/war/${currentClanSlug}`,
     },
     {
-      label: "CWL",
+      label: t("cwl"),
       href: `/${locale}/cwl/${currentClanSlug}`,
     },
     {
-      label: "Eventos",
+      label: t("events"),
       href: `/${locale}/events/${currentClanSlug}`,
     },
     {
-      label: "Membros",
+      label: t("members"),
       href: `/${locale}/members/${currentClanSlug}`,
     },
     {
-      label: "Novidades",
+      label: t("releases"),
       href: `/${locale}/releases`,
     },
     {
@@ -178,7 +182,7 @@ export function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/90 backdrop-blur-xl">
-        <div className="mx-auto flex min-h-24 w-full max-w-[1600px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-24 w-full max-w-[1600px] items-center justify-between gap-2 px-3 sm:gap-3 sm:px-6 lg:px-8">
           {/*
            * Identidade visual do portal.
            *
@@ -188,11 +192,11 @@ export function Navbar() {
           <Link
             href={`/${locale}`}
             className="flex shrink-0 items-center gap-3"
-            aria-label="Ir para a página inicial"
+            aria-label={t("homeLabel")}
           >
             <Image
               src="/kod-logo.png"
-              alt="Logotipo do clã K.O.D."
+              alt={t("logo")}
               width={64}
               height={64}
               priority
@@ -216,8 +220,8 @@ export function Navbar() {
            * os itens.
            */}
           <nav
-            aria-label="navegação principal"
-            className="hidden items-center gap-5 text-sm font-medium text-slate-300 lg:flex xl:gap-8"
+            aria-label={t("navigationLabel")}
+            className="hidden items-center gap-5 text-sm font-medium text-slate-300 min-[1440px]:flex xl:gap-5"
           >
             {navigationItems.map((item) => {
               const isActive = isNavigationItemActive(item.href);
@@ -247,8 +251,8 @@ export function Navbar() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <WhatsAppContactLink
               href={recruitmentUrl}
-              label="Quero entrar"
-              ariaLabel="Quero entrar no clã pelo WhatsApp"
+              label={t("recruit")}
+              ariaLabel={t("recruitLabel")}
               compact
             />
             <ClanSelector />
@@ -261,9 +265,9 @@ export function Navbar() {
              */}
             <Link
               href={`/${locale}/war/${currentClanSlug}`}
-              className="hidden rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-sm font-semibold text-amber-300 transition duration-200 hover:border-amber-300 hover:bg-amber-400/20 lg:inline-flex"
+              className="hidden rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-sm font-semibold text-amber-300 transition duration-200 hover:border-amber-300 hover:bg-amber-400/20 min-[1440px]:inline-flex"
             >
-              Sala de Guerra
+              {t("warRoom")}
             </Link>
 
             {/*
@@ -276,12 +280,12 @@ export function Navbar() {
               }}
               aria-label={
                 isMobileMenuOpen
-                  ? "Fechar menu de navegação"
-                  : "Abrir menu de navegação"
+                  ? t("closeMenu")
+                  : t("openMenu")
               }
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
-              className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition duration-200 hover:border-amber-400/50 hover:text-amber-400 lg:hidden"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition duration-200 hover:border-amber-400/50 hover:text-amber-400 min-[1440px]:hidden"
             >
               {isMobileMenuOpen ? (
                 /*
@@ -330,11 +334,12 @@ export function Navbar() {
        */}
       <button
         type="button"
-        aria-label="Fechar menu de navegação"
+        aria-label={t("closeMenu")}
+        tabIndex={isMobileMenuOpen ? 0 : -1}
         onClick={() => {
           setIsMobileMenuOpen(false);
         }}
-        className={`fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden ${
+        className={`fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm transition-opacity duration-300 min-[1440px]:hidden ${
           isMobileMenuOpen
             ? "pointer-events-auto opacity-100"
             : "pointer-events-none opacity-0"
@@ -346,9 +351,10 @@ export function Navbar() {
        */}
       <aside
         id="mobile-navigation"
-        aria-label="Menu de navegação mobile"
+        aria-label={t("mobileMenu")}
         aria-hidden={!isMobileMenuOpen}
-        className={`fixed right-0 top-0 z-[70] flex h-dvh w-[85%] max-w-sm flex-col border-l border-slate-800 bg-slate-950 shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+        inert={!isMobileMenuOpen}
+        className={`fixed right-0 top-0 z-[70] flex h-dvh w-[85%] max-w-sm flex-col border-l border-slate-800 bg-slate-950 shadow-2xl transition-transform duration-300 ease-out min-[1440px]:hidden ${
           isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -361,7 +367,7 @@ export function Navbar() {
               Command Center
             </p>
 
-            <p className="mt-1 text-lg font-bold text-white">Navegação</p>
+            <p className="mt-1 text-lg font-bold text-white">{t("navigation")}</p>
           </div>
 
           <button
@@ -369,7 +375,7 @@ export function Navbar() {
             onClick={() => {
               setIsMobileMenuOpen(false);
             }}
-            aria-label="Fechar menu de navegação"
+            aria-label={t("closeMenu")}
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-400"
           >
             <svg
@@ -391,7 +397,7 @@ export function Navbar() {
          * Links principais do menu mobile.
          */}
         <nav
-          aria-label="navegação mobile"
+          aria-label={t("mobileNavigation")}
           className="flex flex-1 flex-col gap-2 overflow-y-auto p-5"
         >
           {navigationItems.map((item) => {

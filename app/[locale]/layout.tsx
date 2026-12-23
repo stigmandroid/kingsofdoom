@@ -20,9 +20,10 @@
 
 import { Footer } from "@/components/layout/Footer";
 import type { ReactNode } from "react";
+import type { Metadata } from "next";
 
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { Navbar } from "@/components/layout/Navbar";
@@ -56,6 +57,13 @@ type LocaleLayoutProps = {
  * Gera previamente uma rota para cada locale suportado
  * pela configuração internacionalizada do portal.
  */
+export async function generateMetadata({ params }: Pick<LocaleLayoutProps, "params">): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: "Site" });
+  return { description: t("description") };
+}
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({
     locale,

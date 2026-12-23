@@ -39,6 +39,7 @@
  * ==========================================================
  */
 
+import { UiText, UiCount } from "@/components/ui/UiText";
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CwlSeasonPassCeremony from "@/components/cwl/CwlSeasonPassCeremony";
@@ -368,7 +369,7 @@ export function CwlSeasonPassEvent({
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/40 p-8 text-center">
             <p className="font-black text-white">
-              Carregando evento do Passe de Temporada...
+              <UiText value="Carregando evento do Passe de Temporada..." />
             </p>
           </div>
         </div>
@@ -385,7 +386,7 @@ export function CwlSeasonPassEvent({
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-dashed border-slate-800 bg-slate-900/30 p-8 text-center">
             <p className="font-black text-white">
-              Passe de Temporada indisponível
+              <UiText value="Passe de Temporada indisponível" />
             </p>
 
             {error && (
@@ -402,16 +403,15 @@ export function CwlSeasonPassEvent({
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div>
           <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-            Passe de Temporada
+            <UiText value="Passe de Temporada" />
           </p>
 
           <h2 className="mt-3 text-3xl font-black text-white sm:text-4xl">
-            Sorteio da CWL
+            <UiText value="Sorteio da CWL" />
           </h2>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Jogadores com desempenho perfeito durante a Liga de Guerras
-            participam automaticamente do sorteio do Passe de Temporada.
+            <UiText value="Jogadores com desempenho perfeito durante a Liga de Guerras participam automaticamente do sorteio do Passe de Temporada." />
           </p>
         </div>
 
@@ -464,31 +464,29 @@ function TrackingState({ players }: { players: SeasonPassEligiblePlayer[] }) {
       <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.2em] text-emerald-400">
-            Elegibilidade em andamento
+            <UiText value="Elegibilidade em andamento" />
           </p>
 
           <h3 className="mt-2 text-2xl font-black text-white">
-            {players.length} jogador
-            {players.length === 1 ? "" : "es"} elegível
-            {players.length === 1 ? "" : "is"} até o momento
+            <UiCount count={players.length} one="jogador elegível até o momento" many="jogadores elegíveis até o momento" />
           </h3>
 
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-            A lista ainda pode mudar até o encerramento oficial da CWL.
+            <UiText value="A lista ainda pode mudar até o encerramento oficial da CWL." />
           </p>
         </div>
 
         <div className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3">
           <p className="text-[10px] font-black uppercase tracking-wider text-amber-400">
-            Sorteio
+            <UiText value="Sorteio" />
           </p>
 
           <p className="mt-1 font-black text-white">
-            12:00 do dia seguinte ao fim da CWL
+            <UiText value="12:00 do dia seguinte ao fim da CWL" />
           </p>
 
           <p className="mt-1 text-xs font-semibold text-slate-600">
-            Horário de Brasília
+            <UiText value="Horário de Brasília" />
           </p>
         </div>
       </div>
@@ -502,11 +500,11 @@ function TrackingState({ players }: { players: SeasonPassEligiblePlayer[] }) {
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-slate-800 bg-slate-950/40 p-8 text-center">
           <p className="font-black text-white">
-            Nenhum jogador elegível até o momento
+            <UiText value="Nenhum jogador elegível até o momento" />
           </p>
 
           <p className="mt-3 text-sm text-slate-500">
-            A lista será atualizada conforme as guerras forem encerradas.
+            <UiText value="A lista será atualizada conforme as guerras forem encerradas." />
           </p>
         </div>
       )}
@@ -530,11 +528,11 @@ function ScheduledState({ event }: { event: SeasonPassEventState }) {
     <div className="overflow-hidden rounded-3xl border border-amber-400/20 bg-gradient-to-b from-amber-400/10 to-slate-950">
       <div className="px-5 py-10 text-center sm:px-8 sm:py-14">
         <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
-          Evento agendado
+          <UiText value="Evento agendado" />
         </p>
 
         <h3 className="mt-4 text-3xl font-black text-white sm:text-5xl">
-          O Passe será sorteado em
+          <UiText value="O Passe será sorteado em" />
         </h3>
 
         <div className="mx-auto mt-8 grid max-w-2xl grid-cols-4 gap-2 sm:gap-4">
@@ -554,17 +552,16 @@ function ScheduledState({ event }: { event: SeasonPassEventState }) {
         )}
 
         <p className="mt-2 text-xs font-black uppercase tracking-wider text-slate-600">
-          Horário de Brasília
+          <UiText value="Horário de Brasília" />
         </p>
 
         <div className="mx-auto mt-8 max-w-lg rounded-2xl border border-slate-800 bg-slate-950/50 p-4">
           <p className="text-sm font-black text-white">
-            {event.eligiblePlayers.length} participantes confirmados
+            {event.eligiblePlayers.length} <UiText value="participantes confirmados" />
           </p>
 
           <p className="mt-2 text-xs leading-5 text-slate-500">
-            A lista foi congelada após o encerramento da CWL e não sofrerá novas
-            alterações.
+            <UiText value="A lista foi congelada após o encerramento da CWL e não sofrerá novas alterações." />
           </p>
         </div>
       </div>
@@ -598,15 +595,15 @@ function RevealingState({ event }: { event: SeasonPassEventState }) {
         </div>
 
         <p className="mt-8 text-xs font-black uppercase tracking-[0.3em] text-sky-300">
-          Sorteio realizado
+          <UiText value="Sorteio realizado" />
         </p>
 
         <h3 className="mt-4 text-3xl font-black text-white sm:text-5xl">
-          Preparando a revelação...
+          <UiText value="Preparando a revelação..." />
         </h3>
 
         <p className="mt-8 text-sm font-semibold text-slate-500">
-          O vencedor oficial será revelado em instantes.
+          <UiText value="O vencedor oficial será revelado em instantes." />
         </p>
       </div>
     </div>
@@ -639,7 +636,7 @@ function RevealedState({
   if (!winner) {
     return (
       <div className="rounded-3xl border border-slate-800 bg-slate-900/30 p-8 text-center">
-        <p className="font-black text-white">Resultado sendo confirmado</p>
+        <p className="font-black text-white"><UiText value="Resultado sendo confirmado" /></p>
       </div>
     );
   }
@@ -655,7 +652,7 @@ function RevealedState({
   if (!winnerPlayer) {
     return (
       <div className="rounded-3xl border border-amber-400/20 bg-slate-900/30 p-8 text-center">
-        <p className="text-sm text-amber-300">Vencedor registrado</p>
+        <p className="text-sm text-amber-300"><UiText value="Vencedor registrado" /></p>
         <p className="mt-2 text-xl font-black text-white">{winner.name}</p>
         <p className="mt-1 text-sm text-slate-400">{winner.tag}</p>
       </div>
@@ -694,7 +691,7 @@ function RevealedState({
             onClick={() => setReplay(!replay)}
             className="rounded-xl border border-violet-400/30 px-4 py-2 text-sm font-bold text-violet-200"
           >
-            {replay ? "Fechar animação" : "Rever animação do sorteio"}
+            <UiText value={replay ? "Fechar animação" : "Rever animação do sorteio"} />
           </button>
           {replay && (
             <CwlSeasonPassCeremony
@@ -723,7 +720,7 @@ function SeasonPassWinnerCard({
       <div className="px-5 py-8 sm:px-8 sm:py-10">
         <div className="flex flex-col items-center text-center">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-amber-400">
-            🏆 Resultado oficial
+            <UiText value="🏆 Resultado oficial" />
           </p>
 
           <div className="mt-6 flex h-24 w-24 items-center justify-center rounded-3xl border border-amber-400/20 bg-amber-400/5 sm:h-28 sm:w-28">
@@ -737,7 +734,7 @@ function SeasonPassWinnerCard({
           </div>
 
           <p className="mt-6 text-xs font-black uppercase tracking-[0.2em] text-slate-500">
-            Passe de Temporada entregue a
+            <UiText value="Passe de Temporada entregue a" />
           </p>
 
           <h3
@@ -774,7 +771,7 @@ function WinnerMetric({
   return (
     <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/60 px-3 py-4 text-center">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-2 break-words text-lg font-black text-white">{value}</p>
@@ -815,7 +812,7 @@ function EligiblePlayerCard({ player }: { player: SeasonPassEligiblePlayer }) {
 
       <div className="mt-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 px-3 py-2 text-center">
         <p className="text-[10px] font-black uppercase tracking-wider text-emerald-300">
-          Elegível
+          <UiText value="Elegível" />
         </p>
       </div>
     </article>
@@ -835,7 +832,7 @@ function PlayerMetric({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/50 px-3 py-3">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 font-black text-white">{value}</p>
@@ -854,7 +851,7 @@ function CountdownMetric({ label, value }: { label: string; value: number }) {
       </p>
 
       <p className="mt-2 text-[9px] font-black uppercase tracking-wider text-slate-600 sm:text-[10px]">
-        {label}
+        <UiText value={label} />
       </p>
     </div>
   );

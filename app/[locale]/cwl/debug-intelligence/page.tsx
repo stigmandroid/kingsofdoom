@@ -27,6 +27,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import { CwlPlayerContextCard } from "@/components/cwl/CwlPlayerContextCard";
 import { getCwlIntelligenceRanking } from "@/services/cwl-intelligence.service";
 
@@ -62,17 +63,16 @@ export default async function DebugIntelligencePage({
               </p>
 
               <h1 className="mt-2 text-3xl font-bold tracking-tight">
-                CWL Intelligence
+                <UiText value="CWL Intelligence" />
               </h1>
 
               <p className="mt-2 max-w-2xl text-sm leading-6 text-white/55">
-                Auditoria da classificação contextual dos jogadores elegíveis
-                para a composição competitiva da CWL.
+                <UiText value="Auditoria da classificação contextual dos jogadores elegíveis para a composição competitiva da CWL." />
               </p>
             </div>
 
             <div className="rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3">
-              <p className="text-xs text-white/40">Jogadores elegíveis</p>
+              <p className="text-xs text-white/40"><UiText value="Jogadores elegíveis" /></p>
 
               <p className="mt-1 text-2xl font-bold text-white">
                 {eligiblePlayers.length}
@@ -87,7 +87,7 @@ export default async function DebugIntelligencePage({
 
         <section className="mb-8 rounded-2xl border border-amber-400/20 bg-amber-500/5 p-5">
           <h2 className="text-sm font-semibold text-amber-200">
-            Página de auditoria
+            <UiText value="Página de auditoria" />
           </h2>
 
           <p className="mt-2 max-w-4xl text-xs leading-6 text-white/55">
@@ -104,13 +104,13 @@ export default async function DebugIntelligencePage({
 
         <section className="mb-8 grid grid-cols-2 gap-3 md:grid-cols-4">
           <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4">
-            <p className="text-xs text-white/40">Jogadores no ranking</p>
+            <p className="text-xs text-white/40"><UiText value="Jogadores no ranking" /></p>
 
             <p className="mt-1 text-2xl font-bold">{players.length}</p>
           </div>
 
           <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/5 p-4">
-            <p className="text-xs text-white/40">Elegíveis</p>
+            <p className="text-xs text-white/40"><UiText value="Elegíveis" /></p>
 
             <p className="mt-1 text-2xl font-bold text-emerald-300">
               {eligiblePlayers.length}
@@ -118,13 +118,13 @@ export default async function DebugIntelligencePage({
           </div>
 
           <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4">
-            <p className="text-xs text-white/40">Vagas titulares</p>
+            <p className="text-xs text-white/40"><UiText value="Vagas titulares" /></p>
 
             <p className="mt-1 text-2xl font-bold">30</p>
           </div>
 
           <div className="rounded-xl border border-white/10 bg-white/[0.035] p-4">
-            <p className="text-xs text-white/40">Vagas reservas</p>
+            <p className="text-xs text-white/40"><UiText value="Vagas reservas" /></p>
 
             <p className="mt-1 text-2xl font-bold">6</p>
           </div>
@@ -136,11 +136,10 @@ export default async function DebugIntelligencePage({
 
         <section>
           <div className="mb-4">
-            <h2 className="text-lg font-semibold">Ranking contextual</h2>
+            <h2 className="text-lg font-semibold"><UiText value="Ranking contextual" /></h2>
 
             <p className="mt-1 text-xs text-white/45">
-              Cada card apresenta os fatores utilizados para compreender a
-              posição competitiva do jogador.
+              <UiText value="Cada card apresenta os fatores utilizados para compreender a posição competitiva do jogador." />
             </p>
           </div>
 

@@ -42,6 +42,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import { TrophyLeagueSeasonPanel } from "@/components/player/TrophyLeagueSeasonPanel";
 
 import type { TrophyLeagueSeasonHistory } from "@/services/trophy-league-season-history.service";
@@ -139,16 +140,15 @@ export function TrophyLeaguePanel({
 
         <div className="mb-5">
           <p className="text-xs font-black uppercase tracking-[0.28em] text-amber-400">
-            Liga de Troféus
+            <UiText value="Liga de Troféus" />
           </p>
 
           <h2 className="mt-2 text-2xl font-black text-white sm:text-3xl">
-            Desempenho ranqueado
+            <UiText value="Desempenho ranqueado" />
           </h2>
 
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
-            Posição atual, evolução da temporada e impacto do jogador na
-            pontuação do clã.
+            <UiText value="Posição atual, evolução da temporada e impacto do jogador na pontuação do clã." />
           </p>
         </div>
 
@@ -181,7 +181,7 @@ export function TrophyLeaguePanel({
 
             <div className="min-w-0">
               <p className="text-[10px] font-black uppercase tracking-wider text-slate-500">
-                Liga atual
+                <UiText value="Liga atual" />
               </p>
 
               <p className="mt-1 text-xl font-black text-white">{leagueName}</p>
@@ -241,13 +241,11 @@ export function TrophyLeaguePanel({
 
           {isLegendOne ? (
             <p className="mt-4 text-xs leading-5 text-slate-500">
-              Na Lenda I, o peso estimado considera o valor-base da liga somado
-              ao rating atual da temporada.
+              <UiText value="Na Lenda I, o peso estimado considera o valor-base da liga somado ao rating atual da temporada." />
             </p>
           ) : seasonalScore === 0 ? (
             <p className="mt-4 text-xs leading-5 text-slate-500">
-              O jogador permanece nesta liga mesmo sem pontuação registrada na
-              temporada atual.
+              <UiText value="O jogador permanece nesta liga mesmo sem pontuação registrada na temporada atual." />
             </p>
           ) : null}
 
@@ -292,7 +290,7 @@ function LeagueMetric({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p

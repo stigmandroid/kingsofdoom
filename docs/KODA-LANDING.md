@@ -12,14 +12,14 @@ roteamento e seletor de idioma existentes permanecem no clash-dashboard.
   visitantes. Os painéis /jogador e /config são demonstrações isoladas em iframes, sem acesso à API,
   sessão real, bot, alteração de preferências ou contratação. O JSON de exemplo
   usa um catálogo reduzido para demonstração, diferente do catálogo de produção.
-- Valores comerciais são apresentados como planejamento, sem iniciar cobrança
+- Valores comerciais planejados estão retirados da página pública, sem iniciar cobrança
   ou assinatura. O aviso de projeto independente e o link à política de conteúdo
   de fãs devem permanecer visíveis.
 - A página reutiliza as imagens e o contato WhatsApp do portal existente.
 
 ## Preços comerciais planejados
 
-O idioma da rota seleciona a moeda de exibição, sem geolocalização nem cotação dinâmica.
+Planejamento de referência, não publicado na landing ou em demonstrações. Quando os preços forem divulgados, o idioma da rota selecionará a moeda de exibição, sem geolocalização nem cotação dinâmica.
 
 | Idioma | Moeda | Jogador/mês | Clã/mês | Conta adicional/mês | Grupo adicional/mês |
 | --- | --- | --- | --- | --- | --- |
@@ -28,8 +28,9 @@ O idioma da rota seleciona a moeda de exibição, sem geolocalização nem cota�
 | es | EUR | 3,99 € | 5,99 € | 0,99 € | 1,99 € |
 
 Adicionais internacionais fixos: USD 0.99 por conta e 1.99 por grupo;
-EUR usa os mesmos valores numéricos de USD. Os preços aparecem nos planos
-e no painel demonstrativo quando aplicável. Não há processamento de pagamentos.
+EUR usa os mesmos valores numéricos de USD. Até o anúncio da data de lançamento,
+a página e as demonstrações não exibem preços; as capacidades e os recursos
+continuam visíveis. Não há processamento de pagamentos.
 
 ## Validação local
 

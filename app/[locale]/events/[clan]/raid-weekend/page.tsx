@@ -32,6 +32,8 @@
  * ==========================================================
  */
 
+import { UiText, UiCount } from "@/components/ui/UiText";
+import { gameTerm } from "@/i18n/game-terms";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -63,7 +65,6 @@ type SupportedClanSlug = keyof typeof clanBySlug;
  * ==========================================================
  */
 
-const numberFormatter = new Intl.NumberFormat("pt-BR");
 
 /**
  * ==========================================================
@@ -80,6 +81,7 @@ export default async function RaidWeekendRankingPage({
   }>;
 }) {
   const { locale, clan } = await params;
+  const numberFormatter = new Intl.NumberFormat(locale);
 
   if (!(clan in clanBySlug)) {
     notFound();
@@ -107,27 +109,27 @@ export default async function RaidWeekendRankingPage({
             href={`/${locale}/events/${clan}`}
             className="text-xs font-black uppercase tracking-[0.18em] text-slate-500 transition hover:text-white"
           >
-            ← Voltar para Eventos
+            <UiText value="← Voltar para Eventos" />
           </Link>
 
           <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-violet-400">
-            Raid Weekend
+            {gameTerm("raidWeekend", locale)}
           </p>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="text-3xl font-black sm:text-4xl">
-                Ranking completo
+                <UiText value="Ranking completo" />
               </h1>
 
               <p className="mt-2 text-sm text-slate-400">
-                Participação individual no Raid Weekend mais recente do{" "}
+                <UiText value="Participação individual no Raid Weekend mais recente do" />{" "}
                 {clanData.name}.
               </p>
             </div>
 
             <div className="rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-black text-slate-300">
-              {latest.membersCount} jogadores
+              <UiCount count={latest.membersCount} one="jogador" many="jogadores" />
             </div>
           </div>
         </section>
@@ -173,11 +175,11 @@ export default async function RaidWeekendRankingPage({
             <div className="grid grid-cols-[26px_minmax(0,1fr)_54px_70px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[42px_minmax(0,1fr)_90px_110px] sm:gap-3 sm:px-3 sm:text-[9px]">
               <span>#</span>
 
-              <span>Jogador</span>
+              <span><UiText value="Jogador" /></span>
 
-              <span className="text-center">Ataques</span>
+              <span className="text-center"><UiText value="Ataques" /></span>
 
-              <span className="text-left sm:text-right">Saque</span>
+              <span className="text-left sm:text-right"><UiText value="Saque" /></span>
             </div>
 
             <div className="divide-y divide-slate-800">
@@ -244,7 +246,7 @@ export default async function RaidWeekendRankingPage({
 
                       {member.bonusAttackLimit > 0 ? (
                         <p className="mt-0.5 text-[7px] font-black uppercase tracking-wider text-violet-400">
-                          bônus
+                          <UiText value="bônus" />
                         </p>
                       ) : null}
                     </div>
@@ -276,7 +278,7 @@ function SummaryMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/45 px-3 py-3 text-center">
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-base font-black text-white sm:text-lg">{value}</p>

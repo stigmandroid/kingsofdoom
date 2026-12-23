@@ -36,6 +36,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { PlayerCwlHistorySummary } from "@/services/player-cwl-history.service";
 
 type PlayerCwlHistoryPanelProps = {
@@ -53,11 +54,11 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
         </p>
 
         <h3 className="mt-2 text-xl font-black text-white">
-          Desempenho na CWL
+          <UiText value="Desempenho na CWL" />
         </h3>
 
         <p className="mt-2 text-sm leading-5 text-slate-400">
-          Ainda não há participação em CWL persistida para este jogador.
+          <UiText value="Ainda não há participação em CWL persistida para este jogador." />
         </p>
       </div>
     );
@@ -71,7 +72,7 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
         </p>
 
         <div className="mt-2 flex items-center justify-between gap-3">
-          <h3 className="text-xl font-black text-white">Desempenho na CWL</h3>
+          <h3 className="text-xl font-black text-white"><UiText value="Desempenho na CWL" /></h3>
 
           <div className="shrink-0 rounded-full border border-slate-700 bg-slate-950/60 px-2.5 py-1">
             <span className="text-[10px] font-black text-white">
@@ -85,8 +86,7 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
         </div>
 
         <p className="mt-2 text-sm leading-5 text-slate-400">
-          Histórico individual reconstruído a partir das temporadas persistidas
-          pelo Command Center.
+          <UiText value="Histórico individual reconstruído a partir das temporadas persistidas pelo Command Center." />
         </p>
       </div>
 
@@ -125,7 +125,7 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
 
       <div className="mt-5 border-t border-slate-800 pt-4">
         <p className="text-[9px] font-black uppercase tracking-[0.16em] text-slate-600">
-          Distribuição dos ataques
+          <UiText value="Distribuição dos ataques" />
         </p>
 
         <div className="mt-3 grid grid-cols-4 gap-2">
@@ -142,11 +142,11 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
       <div className="mt-5 border-t border-slate-800 pt-4">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[9px] font-black uppercase tracking-[0.16em] text-slate-600">
-            Rodadas recentes
+            <UiText value="Rodadas recentes" />
           </p>
 
           <p className="text-[9px] font-bold text-slate-600">
-            Últimas {Math.min(history.seasons[0]?.wars.length ?? 0, 3)}
+            <UiText value="Últimas" /> {Math.min(history.seasons[0]?.wars.length ?? 0, 3)}
           </p>
         </div>
 
@@ -179,7 +179,7 @@ function CwlMetric({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/55 px-3 py-3 text-center">
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p
@@ -229,7 +229,7 @@ function CwlHistoryRow({
     <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950/45 px-3 py-3">
       <div className="min-w-0">
         <p className="truncate text-sm font-black text-white">
-          Rodada {roundIndex + 1} · vs. {opponentName}
+          <UiText value="Rodada" /> {roundIndex + 1} · vs. {opponentName}
         </p>
 
         <p className="mt-1 text-[10px] text-slate-500">

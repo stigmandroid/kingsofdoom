@@ -32,6 +32,7 @@
 // 🚧 Em desenvolvimento
 // ==========================================================
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -93,7 +94,7 @@ export default async function WarPage({ params }: WarPageProps) {
             href={`/${locale}`}
             className="inline-flex items-center text-sm font-bold text-slate-400 transition hover:text-white"
           >
-            ← Voltar ao painel
+            <UiText value="← Voltar ao painel" />
           </Link>
 
           <p className="mt-10 text-sm font-black uppercase tracking-[0.3em] text-red-400">
@@ -101,7 +102,7 @@ export default async function WarPage({ params }: WarPageProps) {
           </p>
 
           <h1 className="mt-4 text-4xl font-black tracking-tight sm:text-5xl">
-            Sala de Guerra
+            <UiText value="Sala de Guerra" />
           </h1>
 
           <p
@@ -112,8 +113,7 @@ export default async function WarPage({ params }: WarPageProps) {
           </p>
 
           <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-            Acompanhe a guerra atual e consulte o histórico persistente de
-            confrontos do clã.
+            <UiText value="Acompanhe a guerra atual e consulte o histórico persistente de confrontos do clã." />
           </p>
         </div>
       </section>

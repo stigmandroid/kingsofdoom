@@ -17,7 +17,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 15/12/2026
+ * 23/12/2026
  * ==========================================================
  */
 
@@ -145,10 +145,64 @@ export type RoadmapPhase = {
  */
 export const releases: Release[] = [
   {
+  "version": "1.4.0",
+  "title": "KODA Premium Experience & Global Localization",
+  "date": "2026-12-23",
+  "current": true,
+  "summary": "Nova experiência pública da KODA, apresentação dos planos Premium e ampliação da internacionalização do Command Center em português, inglês e espanhol.",
+  "changes": [
+    {
+      "type": "feature",
+      "title": "Nova página pública da KODA",
+      "description": "Landing redesenhada com identidade própria, apresentação dos planos Free, Jogador Premium e Clã Premium, benefícios e exemplos de uso no WhatsApp."
+    },
+    {
+      "type": "feature",
+      "title": "Demonstrações interativas dos planos",
+      "description": "Experiências demonstrativas de recursos para jogadores e clãs, com isolamento das demonstrações e conteúdo localizado."
+    },
+    {
+      "type": "feature",
+      "title": "KODA Studio",
+      "description": "Prévia de cards, temas e personalizações visuais, com contrato de geração PNG e personalização R7 preservados."
+    },
+    {
+      "type": "feature",
+      "title": "Internacionalização do Command Center",
+      "description": "Interface em português do Brasil, inglês e espanhol, com idioma determinado pela URL, navegação e rodapé localizados e glossário centralizado de termos do Clash."
+    },
+    {
+      "type": "improvement",
+      "title": "Localização das páginas internas",
+      "description": "Painel, guerras e histórico, CWL e inteligência competitiva, eventos, Jogos do Clã, Raide de Fim de Semana, membros, perfis e interface de novidades receberam traduções de títulos, tabelas, estados, botões e indicadores."
+    },
+    {
+      "type": "improvement",
+      "title": "Formatação e nomenclatura",
+      "description": "Datas, números e terminologia do jogo adaptados ao idioma, preservando nomes próprios de jogadores e clãs."
+    },
+    {
+      "type": "fix",
+      "title": "Centralização do painel principal",
+      "description": "Correção do alinhamento horizontal do card de descrição, observada na versão em espanhol."
+    },
+    {
+      "type": "technical",
+      "title": "Validação local",
+      "description": "Testes da landing nos três idiomas, demonstrações, Studio PNG, personalização R7 aprovados; TypeScript e build de produção concluídos."
+    },
+    {
+      "type": "technical",
+      "title": "Escopo de localização remanescente",
+      "description": "Tradução integral do histórico antigo de novidades, roadmap público, mensagens secundárias e PNGs originais permanece para revisão; homologação visual final e publicação ainda pendentes."
+    }
+  ]
+},
+  {
     version: "1.3.0",
     title: "Histórico da CWL e perfis dos clãs",
     date: "2026-12-15",
-    current: true,
+    current: false,
     summary:
       "As edições arquivadas da CWL ganharam detalhes por rodada e acesso ao resultado do Passe de Temporada. O rodapé também ganhou atalhos para abrir os clãs no jogo.",
     changes: [
@@ -2802,24 +2856,25 @@ export const releases: Release[] = [
  */
 export const roadmap: RoadmapPhase[] = [
   {
-    phase: 0,
-    title: "Recrutamento — contato pelo WhatsApp",
-    status: "next",
-    description:
-      "Receber candidaturas em um único WhatsApp de recrutamento para K.O.D. e K.O.D.rec.",
-    items: [
-      {
-        title: "Botão Quero entrar no clã na navbar",
-        description:
-          "Abrir o WhatsApp de recrutamento com uma mensagem pronta para o jogador preencher nome no jogo, tag e Centro de Vila.",
-      },
-      {
-        title: "Avaliação pela liderança",
-        description:
-          "Avaliar a vila do jogador e as vagas disponíveis antes de indicar o clã.",
-      },
-    ],
-  },
+  "phase": 8,
+  "title": "KODA Premium Launch",
+  "status": "next",
+  "description": "Publicar os preços oficiais e preparar o lançamento comercial dos planos da KODA.",
+  "items": [
+    {
+      "title": "Preços oficiais",
+      "description": "Atualizar assinaturas e adicionais nos três idiomas e moedas previstas somente após aprovação comercial."
+    },
+    {
+      "title": "Contratação pelo WhatsApp",
+      "description": "Validar o fluxo de assinatura diretamente na KODA e comunicar a data oficial pelos canais do produto."
+    },
+    {
+      "title": "Validação do lançamento",
+      "description": "Conferir planos, demonstrações, pagamentos e comunicação antes da publicação."
+    }
+  ]
+},
   {
     phase: 7,
     title: "CWL — elegibilidade, classificação geral e convocação excepcional",

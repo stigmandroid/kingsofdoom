@@ -32,6 +32,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -149,7 +150,7 @@ export default async function CwlClanPage({
         <section className="border-b border-slate-800 bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-              Temporada histórica
+              <UiText value="Temporada histórica" />
             </p>
 
             <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
@@ -157,8 +158,7 @@ export default async function CwlClanPage({
             </h1>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-              Temporada preservada no arquivo histórico da Kings of Doom.
-              Confira a classificação final e o desempenho dos participantes.
+              <UiText value="Temporada preservada no arquivo histórico da Kings of Doom. Confira a classificação final e o desempenho dos participantes." />
             </p>
           </div>
         </section>
@@ -248,7 +248,7 @@ export default async function CwlClanPage({
         <section className="border-b border-slate-800 bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
-              Última temporada
+              <UiText value="Última temporada" />
             </p>
 
             <h1 className="mt-3 text-3xl font-black text-white sm:text-4xl">
@@ -256,8 +256,7 @@ export default async function CwlClanPage({
             </h1>
 
             <p className="mt-4 max-w-3xl leading-7 text-slate-400">
-              Confira a classificação final, o desempenho dos participantes e o
-              resultado oficial do Passe de Temporada.
+              <UiText value="Confira a classificação final, o desempenho dos participantes e o resultado oficial do Passe de Temporada." />
             </p>
           </div>
         </section>
@@ -416,7 +415,7 @@ function CwlHistoryNavigation({
         <div className="flex flex-col gap-5">
           <div>
             <p className="text-xs font-black uppercase tracking-[0.25em] text-slate-500">
-              Histórico CWL
+              <UiText value="Histórico CWL" />
             </p>
 
             <h2 className="mt-2 text-xl font-black text-white">{clanName}</h2>
@@ -432,14 +431,14 @@ function CwlHistoryNavigation({
                     : "rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
                 }
               >
-                Temporada atual · {formatSeasonLabel(currentSeason, locale)}
+                <UiText value="Temporada atual ·" /> {formatSeasonLabel(currentSeason, locale)}
               </Link>
             ) : (
               <Link
                 href={basePath}
                 className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
               >
-                Visão atual
+                <UiText value="Visão atual" />
               </Link>
             )}
 
@@ -464,7 +463,7 @@ function CwlHistoryNavigation({
 
           {seasons.length === 0 ? (
             <p className="text-sm text-slate-500">
-              Nenhuma temporada histórica arquivada até o momento.
+              <UiText value="Nenhuma temporada histórica arquivada até o momento." />
             </p>
           ) : null}
         </div>

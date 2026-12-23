@@ -32,6 +32,9 @@
 
 "use client";
 
+import { useLocale } from "next-intl";
+import { localizeUi } from "@/i18n/ui-copy";
+import { UiText } from "@/components/ui/UiText";
 import { useState } from "react";
 import type { CurrentWarResult, WarMember } from "@/types/war";
 import { WarAttackHistory } from "./WarAttackHistory";
@@ -218,16 +221,15 @@ export function WarMap({ result }: WarMapProps) {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-5 sm:p-8">
           <p className="text-sm font-bold uppercase tracking-[0.28em] text-red-400">
-            Sala de Guerra
+            <UiText value="Sala de Guerra" />
           </p>
 
           <h2 className="mt-4 text-3xl font-black text-white">
-            Mapa da Guerra
+            <UiText value="Mapa da Guerra" />
           </h2>
 
           <p className="mt-3 max-w-3xl text-slate-400">
-            Compare a situação defensiva das bases do K.O.D. e do adversário em
-            cada posição do mapa.
+            <UiText value="Compare a situação defensiva das bases do K.O.D. e do adversário em cada posição do mapa." />
           </p>
 
           {/*
@@ -297,7 +299,7 @@ export function WarMap({ result }: WarMapProps) {
           {mapRows.length === 0 && (
             <div className="mt-8 rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
               <p className="text-sm font-semibold text-slate-400">
-                Não foi possível montar o comparativo das bases.
+                <UiText value="Não foi possível montar o comparativo das bases." />
               </p>
             </div>
           )}
@@ -381,7 +383,7 @@ function WarSummaryItem({ label, value, valueClassName }: WarSummaryItemProps) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-center">
       <p className="truncate text-[10px] font-bold uppercase tracking-wider text-slate-500 sm:text-xs">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className={`mt-2 text-2xl font-black ${valueClassName}`}>{value}</p>
@@ -458,6 +460,7 @@ function WarMapMember({
   attacksPerMember,
   enemyMembers,
 }: WarMapMemberProps) {
+  const locale = useLocale();
   const [isExpanded, setIsExpanded] = useState(false);
   const bestDefenseResult = member.bestOpponentAttack;
 
@@ -519,7 +522,7 @@ function WarMapMember({
 
           <div className="mt-4">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-600">
-              Melhor ataque recebido
+              <UiText value="Melhor ataque recebido" />
             </p>
 
             {/* ===========================
@@ -569,7 +572,7 @@ function WarMapMember({
                 aria-expanded={isExpanded}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-black uppercase tracking-wider text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
               >
-                {isExpanded ? "Ocultar detalhes" : "Ver detalhes"}
+                <UiText value={isExpanded ? "Ocultar detalhes" : "Ver detalhes"} />
 
                 <span
                   aria-hidden="true"
@@ -588,16 +591,14 @@ function WarMapMember({
           <WarMemberMetric
             label="Ataques"
             value={`${attacksUsed}/${attacksPerMember}`}
-            detail={`${attacksRemaining} restante${
-              attacksRemaining === 1 ? "" : "s"
-            }`}
+            detail={`${attacksRemaining} ${localizeUi(attacksRemaining === 1 ? "restante" : "restantes", locale)}`}
           />
 
           <WarMemberMetric label="Estrelas" value={starsEarned} />
 
           <WarMemberMetric
             label="Destruição"
-            value={formatPercentage(destructionTotal)}
+            value={formatPercentage(destructionTotal, locale)}
           />
 
           <WarMemberMetric label="Defesas" value={member.opponentAttacks} />
@@ -628,7 +629,7 @@ function WarMemberMetric({ label, value, detail }: WarMemberMetricProps) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-3 text-center">
       <p className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-lg font-black text-white">{value}</p>
@@ -665,6 +666,7 @@ type WarAttackResultProps = {
  * do clã selecionado.
  */
 function WarAttackResult({ attack, perspective }: WarAttackResultProps) {
+  const locale = useLocale();
   /**
    * Base ainda não atacada.
    *
@@ -682,7 +684,7 @@ function WarAttackResult({ attack, perspective }: WarAttackResultProps) {
         className={`inline-flex w-fit items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 text-sm font-bold ${notAttackedClassName}`}
       >
         <span aria-hidden="true">●</span>
-        <span>Não atacada</span>
+        <span><UiText value="Não atacada" /></span>
       </div>
     );
   }
@@ -698,7 +700,7 @@ function WarAttackResult({ attack, perspective }: WarAttackResultProps) {
       className={`inline-flex w-fit max-w-full items-center gap-2 whitespace-nowrap rounded-lg border px-3 py-2 ${resultClassName}`}
     >
       <span
-        aria-label={`${attack.stars} estrelas`}
+        aria-label={`${attack.stars} ${localizeUi("estrelas", locale)}`}
         className="shrink-0 font-black tracking-wider"
       >
         {"★".repeat(attack.stars)}
@@ -706,7 +708,7 @@ function WarAttackResult({ attack, perspective }: WarAttackResultProps) {
       </span>
 
       <span className="shrink-0 text-sm font-black">
-        {formatPercentage(attack.destructionPercentage)}
+        {formatPercentage(attack.destructionPercentage, locale)}
       </span>
 
       <span className="shrink-0 text-xs font-semibold opacity-80">
@@ -754,8 +756,8 @@ function getAttackResultClassName(
  *
  * @param value Percentual retornado pela API.
  */
-function formatPercentage(value: number): string {
-  return `${value.toLocaleString("pt-BR", {
+function formatPercentage(value: number, locale: string): string {
+  return `${value.toLocaleString(locale, {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
   })}%`;

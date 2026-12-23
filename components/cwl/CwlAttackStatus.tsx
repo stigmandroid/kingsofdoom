@@ -33,6 +33,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { CurrentWar, WarAttack, WarMember } from "@/types/war";
 
 /**
@@ -168,7 +169,7 @@ export function CwlAttackStatus({
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">
-              Status dos ataques
+              <UiText value="Status dos ataques" />
             </p>
 
             <h4
@@ -179,11 +180,11 @@ export function CwlAttackStatus({
             </h4>
 
             <p className="mt-2 text-sm text-slate-500">
-              {isPreparation
+              <UiText value={isPreparation
                 ? "Escalação confirmada. Os ataques serão liberados quando a batalha começar."
                 : isWarEnded
                   ? "Relatório final dos ataques realizados nesta guerra."
-                  : "Acompanhamento atualizado dos jogadores escalados nesta rodada."}
+                  : "Acompanhamento atualizado dos jogadores escalados nesta rodada."} />
             </p>
           </div>
 
@@ -193,7 +194,7 @@ export function CwlAttackStatus({
             </p>
 
             <p className="mt-1 text-xs font-bold uppercase tracking-wider text-slate-500">
-              ataques realizados
+              <UiText value="ataques realizados" />
             </p>
           </div>
         </div>
@@ -203,7 +204,7 @@ export function CwlAttackStatus({
          */}
         <div className="mt-5">
           <div className="flex items-center justify-between gap-4 text-xs font-bold">
-            <span className="text-slate-500">Progresso da rodada</span>
+            <span className="text-slate-500"><UiText value="Progresso da rodada" /></span>
 
             <span
               className={
@@ -238,7 +239,7 @@ export function CwlAttackStatus({
       {isPreparation ? (
         <div className="p-5 sm:p-6">
           <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
-            Jogadores escalados
+            <UiText value="Jogadores escalados" />
           </p>
 
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -255,7 +256,7 @@ export function CwlAttackStatus({
           <div className="border-b border-slate-800 p-5 sm:p-6 lg:border-b-0 lg:border-r">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-emerald-300">
-                Já atacaram
+                <UiText value="Já atacaram" />
               </p>
 
               <span className="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2.5 py-1 text-xs font-black text-emerald-300">
@@ -283,7 +284,7 @@ export function CwlAttackStatus({
           <div className="p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3">
               <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">
-                Ainda não atacaram
+                <UiText value="Ainda não atacaram" />
               </p>
 
               <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-xs font-black text-amber-300">
@@ -343,7 +344,7 @@ function CwlPreparationMember({ member }: CwlPreparationMemberProps) {
       </div>
 
       <span className="shrink-0 text-xs font-bold text-slate-500">
-        Escalado
+        <UiText value="Escalado" />
       </span>
     </article>
   );
@@ -431,7 +432,7 @@ function CwlPendingAttackMember({ status }: CwlPendingAttackMemberProps) {
       </div>
 
       <span className="shrink-0 rounded-full border border-amber-400/20 bg-amber-400/10 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-amber-300">
-        Pendente
+        <UiText value="Pendente" />
       </span>
     </article>
   );

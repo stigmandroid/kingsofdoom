@@ -46,6 +46,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Image from "next/image";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -436,7 +437,7 @@ export default function CwlSeasonPassCeremony({
       {simulationState === "idle" && autoStart && (
         <div className="px-5 py-12 text-center sm:px-8 sm:py-16">
           <p className="text-sm font-black text-white">
-            Preparando cerimônia oficial...
+            <UiText value="Preparando cerimônia oficial..." />
           </p>
         </div>
       )}
@@ -449,7 +450,7 @@ export default function CwlSeasonPassCeremony({
               onClick={resetSimulation}
               className="absolute right-4 top-4 z-50 rounded-xl border border-slate-700 bg-slate-950/80 px-4 py-2 text-[10px] font-black uppercase tracking-wider text-slate-400 backdrop-blur transition hover:border-slate-500 hover:text-white"
             >
-              ↺ Reiniciar
+              <UiText value="↺ Reiniciar" />
             </button>
           )}
 
@@ -487,16 +488,15 @@ function SimulationControlPanel({
     <div className="flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-center sm:p-8">
       <div>
         <p className="text-xs font-black uppercase tracking-[0.22em] text-violet-300">
-          🏆 Revelação oficial
+          <UiText value="🏆 Revelação oficial" />
         </p>
 
         <h3 className="mt-2 text-xl font-black text-white sm:text-2xl">
-          Cerimônia do Passe de Temporada
+          <UiText value="Cerimônia do Passe de Temporada" />
         </h3>
 
         <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500">
-          O vencedor já foi definido e persistido pelo servidor. Esta etapa
-          executa apenas a revelação cinematográfica.
+          <UiText value="O vencedor já foi definido e persistido pelo servidor. Esta etapa executa apenas a revelação cinematográfica." />
         </p>
 
         <p className="mt-3 text-xs font-semibold text-slate-600">
@@ -510,7 +510,7 @@ function SimulationControlPanel({
         disabled={playersCount === 0}
         className="shrink-0 rounded-xl border border-violet-400/40 bg-violet-400/10 px-6 py-3 text-xs font-black uppercase tracking-wider text-violet-200 transition hover:border-violet-300 hover:bg-violet-400/20 disabled:cursor-not-allowed disabled:opacity-40"
       >
-        ▶ Revelar vencedor
+        <UiText value="▶ Revelar vencedor" />
       </button>
     </div>
   );
@@ -527,7 +527,7 @@ function SimulationCountdown({ value }: { value: number }) {
     <CinematicStage variant="countdown">
       <div key={value} className="animate-[pulse_0.7s_ease-out_1]">
         <p className="text-xs font-black uppercase tracking-[0.35em] text-amber-400">
-          O sorteio começa em
+          <UiText value="O sorteio começa em" />
         </p>
 
         <p className="mt-7 text-8xl font-black tabular-nums text-white drop-shadow-[0_0_30px_rgba(251,191,36,0.25)] sm:text-[9rem]">
@@ -538,7 +538,7 @@ function SimulationCountdown({ value }: { value: number }) {
       <div className="mx-auto mt-7 h-px w-40 bg-gradient-to-r from-transparent via-amber-400/70 to-transparent" />
 
       <p className="mt-6 text-sm font-semibold text-slate-500">
-        Preparando os participantes...
+        <UiText value="Preparando os participantes..." />
       </p>
     </CinematicStage>
   );
@@ -788,7 +788,7 @@ function CeremonyScene({
               locked ? "text-amber-400" : "text-sky-300"
             }`}
           >
-            {locked ? "Temos um vencedor" : "Sorteio em andamento"}
+            <UiText value={locked ? "Temos um vencedor" : "Sorteio em andamento"} />
           </p>
 
           <h3 className="mt-3 text-2xl font-black text-white sm:mt-4 sm:text-5xl">
@@ -810,7 +810,7 @@ function CeremonyScene({
           }}
         >
           <p className="text-[10px] font-black uppercase tracking-[0.24em] text-amber-400 sm:text-xs sm:tracking-[0.35em]">
-            Passe de Temporada entregue a
+            <UiText value="Passe de Temporada entregue a" />
           </p>
         </div>
       </div>
@@ -1003,7 +1003,7 @@ function CeremonyScene({
             }}
           >
             <p className="text-[10px] font-black uppercase tracking-[0.12em] text-violet-300 sm:text-xs sm:tracking-[0.16em]">
-              Resultado oficial do sorteio
+              <UiText value="Resultado oficial do sorteio" />
             </p>
           </div>
         </div>
@@ -1053,7 +1053,7 @@ function FinalMetric({
       }}
     >
       <p className="text-[9px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-2 text-lg font-black text-white">{value}</p>

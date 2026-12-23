@@ -23,6 +23,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import { notFound } from "next/navigation";
 
 import { ClanMembers } from "@/components/clan/ClanMembers";
@@ -89,12 +90,11 @@ export default async function MembersPage({ params }: MembersPageProps) {
           </p>
 
           <h1 className="mt-2 text-3xl font-black text-white sm:text-4xl">
-            Membros
+            <UiText value="Membros" />
           </h1>
 
           <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400 sm:text-base">
-            Consulte a formação atual, informações individuais e dados dos
-            jogadores do{" "}
+            <UiText value="Consulte a formação atual, informações individuais e dados dos jogadores do" />{" "}
             <span
               translate="no"
               className="notranslate font-bold text-slate-200"

@@ -21,6 +21,8 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { UiText } from "@/components/ui/UiText";
 import type { ClanMember } from "@/types/clan";
 import type { ClanMemberWithPlayer } from "@/types/player";
 import { buildPlayerProfile } from "@/lib/builders/player-profile-builder";
@@ -61,17 +63,17 @@ export function ClanMembers({
 
   return (
     <section
-      aria-label={`Membros do clã ${clanName}`}
+      aria-label={`${localizeUi("Membros", locale)}: ${clanName}`}
       className="mx-auto w-full max-w-[1600px] px-4 py-10 sm:px-6 sm:py-12 lg:px-8"
     >
       <header className="mb-6 flex items-center justify-between gap-4">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">
-            Formação atual
+            <UiText value="Formação atual" />
           </p>
 
           <p className="mt-1 text-sm text-slate-400">
-            Jogadores atualmente pertencentes ao{" "}
+            <UiText value="Jogadores atualmente pertencentes ao" />{" "}
             <span
               translate="no"
               className="notranslate font-semibold text-slate-300"
@@ -85,7 +87,7 @@ export function ClanMembers({
         <div className="shrink-0 rounded-xl border border-slate-800 bg-slate-900 px-4 py-2">
           <span className="text-sm text-slate-400">
             <strong className="text-white">{sortedMembers.length}</strong>{" "}
-            jogadores
+            <UiText value={sortedMembers.length === 1 ? "jogador" : "jogadores"} />
           </span>
         </div>
       </header>
@@ -111,11 +113,11 @@ export function ClanMembers({
       ) : (
         <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-12 text-center">
           <h3 className="text-lg font-semibold text-slate-200">
-            Nenhum membro encontrado
+            <UiText value="Nenhum membro encontrado" />
           </h3>
 
           <p className="mt-2 text-sm text-slate-500">
-            A API não retornou jogadores para este clã.
+            <UiText value="A API não retornou jogadores para este clã." />
           </p>
         </div>
       )}

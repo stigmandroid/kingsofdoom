@@ -38,6 +38,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -108,23 +109,22 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
         <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/70 p-8 text-center sm:p-12">
             <p className="text-sm font-black uppercase tracking-[0.22em] text-amber-400">
-              Guerra indisponível
+              <UiText value="Guerra indisponível" />
             </p>
 
             <h1 className="mt-4 text-3xl font-black text-white">
-              Não foi possível carregar este confronto
+              <UiText value="Não foi possível carregar este confronto" />
             </h1>
 
             <p className="mt-4 text-sm leading-7 text-slate-400">
-              A guerra pode ainda não estar disponível ou os dados podem estar
-              temporariamente indisponíveis.
+              <UiText value="A guerra pode ainda não estar disponível ou os dados podem estar temporariamente indisponíveis." />
             </p>
 
             <Link
               href={returnHref}
               className="mt-8 inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
             >
-              Voltar para a CWL
+              <UiText value="Voltar para a CWL" />
             </Link>
           </div>
         </section>
@@ -166,13 +166,13 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
             href={returnHref}
             className="text-sm font-black text-slate-400 transition hover:text-amber-300"
           >
-            ← Voltar para as rodadas
+            <UiText value="← Voltar para as rodadas" />
           </Link>
 
           <div className="mt-8 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <p className="text-sm font-black uppercase tracking-[0.24em] text-amber-400">
-                Sala de Guerra da CWL
+                <UiText value="Sala de Guerra da CWL" />
               </p>
 
               <h1 className="mt-3 text-3xl font-black text-white sm:text-5xl">
@@ -180,7 +180,7 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
               </h1>
 
               <div className="mt-4 flex flex-wrap items-center gap-3 text-sm font-semibold text-slate-500">
-                <span>{formatWarState(war.state)}</span>
+                <span><UiText value={formatWarState(war.state)} /></span>
 
                 <span aria-hidden="true">•</span>
 
@@ -195,10 +195,10 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
             </div>
 
             <div className="rounded-full border border-amber-400/30 bg-amber-400/10 px-4 py-2 text-xs font-black uppercase tracking-wider text-amber-300">
-              {clan.tag === selectedClan.tag ||
+              <UiText value={clan.tag === selectedClan.tag ||
               opponent.tag === selectedClan.tag
                 ? "Nosso confronto"
-                : "Confronto da rodada"}
+                : "Confronto da rodada"} />
             </div>
           </div>
         </div>

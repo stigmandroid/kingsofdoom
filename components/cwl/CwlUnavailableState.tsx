@@ -32,6 +32,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import Link from "next/link";
 
 /**
@@ -124,22 +125,20 @@ export function CwlUnavailableState({
              */}
             <div className="p-7 sm:p-10 lg:p-12">
               <p className="text-sm font-black uppercase tracking-[0.28em] text-amber-400">
-                {content.eyebrow}
+                <UiText value={content.eyebrow} />
               </p>
 
               <h1 className="mt-5 text-4xl font-black tracking-tight text-white sm:text-5xl">
-                {content.title}
+                <UiText value={content.title} />
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-8 text-slate-400">
-                {content.description}
+                <UiText value={content.description} />
               </p>
 
               {reason === "notInCwl" && (
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-slate-500">
-                  Quando uma nova temporada começar, esta página será atualizada
-                  automaticamente com os clãs participantes, escalações,
-                  rodadas, confrontos e classificação.
+                  <UiText value="Quando uma nova temporada começar, esta página será atualizada automaticamente com os clãs participantes, escalações, rodadas, confrontos e classificação." />
                 </p>
               )}
 
@@ -148,14 +147,14 @@ export function CwlUnavailableState({
                   href={`/${locale}`}
                   className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
                 >
-                  Voltar ao painel
+                  <UiText value="Voltar ao painel" />
                 </Link>
 
                 <Link
                   href={`/${locale}/releases#roadmap`}
                   className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-black text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
                 >
-                  Consultar roadmap
+                  <UiText value="Consultar roadmap" />
                 </Link>
               </div>
             </div>
@@ -170,27 +169,24 @@ export function CwlUnavailableState({
                 </div>
 
                 <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-slate-500">
-                  Próxima evolução
+                  <UiText value="Próxima evolução" />
                 </p>
 
                 <h2 className="mt-3 text-2xl font-black text-white">
-                  Histórico de temporadas
+                  <UiText value="Histórico de temporadas" />
                 </h2>
 
                 <p className="mt-4 text-sm leading-7 text-slate-400">
-                  As temporadas anteriores serão preservadas para permitir
-                  consultas de classificação, escalações, rodadas, confrontos e
-                  desempenho acumulado.
+                  <UiText value="As temporadas anteriores serão preservadas para permitir consultas de classificação, escalações, rodadas, confrontos e desempenho acumulado." />
                 </p>
 
                 <div className="mt-6 rounded-2xl border border-dashed border-slate-700 bg-slate-900/60 p-5">
                   <p className="text-xs font-black uppercase tracking-[0.18em] text-amber-300">
-                    Em desenvolvimento
+                    <UiText value="Em desenvolvimento" />
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500">
-                    O histórico será disponibilizado em uma próxima etapa da CWL
-                    Intelligence.
+                    <UiText value="O histórico será disponibilizado em uma próxima etapa da CWL Intelligence." />
                   </p>
                 </div>
               </div>

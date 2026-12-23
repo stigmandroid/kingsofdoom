@@ -18,6 +18,9 @@
  * ==========================================================
  */
 
+import { localizeUi } from "@/i18n/ui-copy";
+import { UiText } from "@/components/ui/UiText";
+import { localizeLeague } from "@/i18n/game-terms";
 import type { ClanMember } from "@/types/clan";
 import type { ClanMemberWithPlayer } from "@/types/player";
 import Link from "next/link";
@@ -53,7 +56,6 @@ type MemberCardProps = {
  * Exemplo:
  * 12345 será apresentado como 12.345.
  */
-const numberFormatter = new Intl.NumberFormat("pt-BR");
 
 /**
  * Renderiza o card individual de um membro do clã.
@@ -69,6 +71,7 @@ export function MemberCard({
    * respectivas responsabilidades.
    */
   const { member, player } = data;
+  const numberFormatter = new Intl.NumberFormat(locale);
 
   const playerTagForUrl = member.tag.replace(/^#/, "");
 
@@ -139,7 +142,7 @@ export function MemberCard({
             </div>
 
             <span
-              aria-label={`Posição ${member.clanRank} no clã`}
+              aria-label={`${localizeUi("Posição", locale)} ${member.clanRank}`}
               className="shrink-0 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1 text-xs font-bold text-slate-300"
             >
               #{member.clanRank}
@@ -147,14 +150,14 @@ export function MemberCard({
           </div>
 
           <div className="mt-3 flex items-center justify-between gap-3">
-            <RoleBadge role={member.role} />
+            <RoleBadge role={member.role} locale={locale} />
 
             <Link
               href={profileHref}
               className="inline-flex min-h-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/30 bg-amber-400/10 px-3 py-1.5 text-xs font-bold text-amber-300 transition hover:border-amber-400/60 hover:bg-amber-400/15 hover:text-amber-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
-              aria-label={`Ver perfil de ${member.name}`}
+              aria-label={`${localizeUi("Ver perfil", locale)}: ${member.name}`}
             >
-              Ver perfil
+              <UiText value="Ver perfil" />
             </Link>
           </div>
         </div>
@@ -180,11 +183,11 @@ export function MemberCard({
 
           <div className="min-w-0">
             <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
-              Liga atual
+              <UiText value="Liga atual" />
             </p>
 
             <p className="truncate text-sm font-semibold text-slate-200">
-              {leagueName}
+              {localizeLeague(leagueName, locale)}
             </p>
           </div>
         </div>
@@ -193,7 +196,7 @@ export function MemberCard({
       <dl className="mt-5 grid grid-cols-3 divide-x divide-slate-800 overflow-hidden rounded-xl border border-slate-800 bg-slate-950/50">
         <div className="px-2 py-3 text-center sm:px-3">
           <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
-            Troféus
+            <UiText value="Troféus" />
           </dt>
 
           <dd className="mt-1 text-sm font-bold text-amber-300 sm:text-base">
@@ -203,7 +206,7 @@ export function MemberCard({
 
         <div className="px-2 py-3 text-center sm:px-3">
           <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
-            Doações
+            <UiText value="Doações" />
           </dt>
 
           <dd className="mt-1 text-sm font-bold text-emerald-300 sm:text-base">
@@ -213,7 +216,7 @@ export function MemberCard({
 
         <div className="px-2 py-3 text-center sm:px-3">
           <dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
-            Recebidas
+            <UiText value="Recebidas" />
           </dt>
 
           <dd className="mt-1 text-sm font-bold text-sky-300 sm:text-base">
@@ -226,11 +229,11 @@ export function MemberCard({
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
-              Player Intelligence
+              <UiText value="Player Intelligence" />
             </p>
 
             <p className="mt-1 text-xs text-slate-400">
-              {getClassificationLabel(intelligence.classification)}
+              <UiText value={getClassificationLabel(intelligence.classification)} />
             </p>
           </div>
 
@@ -246,14 +249,14 @@ export function MemberCard({
 
       <footer className="mt-4 flex items-center justify-between gap-3 border-t border-slate-800/80 pt-4 text-xs text-slate-500">
         <span>
-          Nível de experiência{" "}
+          <UiText value="Nível de experiência" />{" "}
           <strong className="font-semibold text-slate-300">
             {member.expLevel}
           </strong>
         </span>
 
         <span className="text-right">
-          Melhor marca{" "}
+          <UiText value="Melhor marca" />{" "}
           <strong className="font-semibold text-slate-300">
             {typeof bestRankedTrophies === "number"
               ? numberFormatter.format(bestRankedTrophies)

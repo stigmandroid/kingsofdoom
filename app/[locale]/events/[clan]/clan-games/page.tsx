@@ -32,6 +32,8 @@
  * ==========================================================
  */
 
+import { UiText, UiCount } from "@/components/ui/UiText";
+import { gameTerm } from "@/i18n/game-terms";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -63,7 +65,6 @@ type SupportedClanSlug = keyof typeof clanBySlug;
  * ==========================================================
  */
 
-const numberFormatter = new Intl.NumberFormat("pt-BR");
 
 /**
  * ==========================================================
@@ -80,6 +81,7 @@ export default async function ClanGamesRankingPage({
   }>;
 }) {
   const { locale, clan } = await params;
+  const numberFormatter = new Intl.NumberFormat(locale);
 
   if (!(clan in clanBySlug)) {
     notFound();
@@ -116,28 +118,28 @@ export default async function ClanGamesRankingPage({
             href={`/${locale}/events/${clan}`}
             className="text-xs font-black uppercase tracking-[0.18em] text-slate-500 transition hover:text-white"
           >
-            ← Voltar para Eventos
+            <UiText value="← Voltar para Eventos" />
           </Link>
 
           <p className="mt-6 text-xs font-black uppercase tracking-[0.22em] text-amber-400">
-            Clan Games
+            {gameTerm("clanGames", locale)}
           </p>
 
           <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h1 className="text-3xl font-black sm:text-4xl">
-                Ranking completo
+                <UiText value="Ranking completo" />
               </h1>
 
               <p className="mt-2 text-sm text-slate-400">
-                Participação individual nos Jogos do Clã mais recentes do{" "}
+                <UiText value="Participação individual nos Jogos do Clã mais recentes do" />{" "}
                 {clanData.name}.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="rounded-full border border-slate-800 bg-slate-900/60 px-3 py-1.5 text-xs font-black text-slate-300">
-                {ranking.length} jogadores
+                <UiCount count={ranking.length} one="jogador" many="jogadores" />
               </div>
 
               <div
@@ -154,7 +156,7 @@ export default async function ClanGamesRankingPage({
           </div>
 
           <p className="mt-3 text-xs font-bold text-slate-600">
-            {formatClanGamesSeason(latest.season)}
+            {formatClanGamesSeason(latest.season, locale)}
           </p>
         </section>
 
@@ -201,9 +203,9 @@ export default async function ClanGamesRankingPage({
             <div className="grid grid-cols-[30px_minmax(0,1fr)_82px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[50px_minmax(0,1fr)_130px] sm:gap-3 sm:px-3 sm:text-[9px]">
               <span>#</span>
 
-              <span>Jogador</span>
+              <span><UiText value="Jogador" /></span>
 
-              <span className="text-right">Pontuação</span>
+              <span className="text-right"><UiText value="Pontuação" /></span>
             </div>
 
             <div className="divide-y divide-slate-800">
@@ -302,7 +304,7 @@ function SummaryMetric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-900/45 px-3 py-3 text-center">
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p className="mt-1 text-base font-black text-white sm:text-lg">{value}</p>
@@ -316,7 +318,7 @@ function SummaryMetric({ label, value }: { label: string; value: string }) {
  * ==========================================================
  */
 
-function formatClanGamesSeason(season: string): string {
+function formatClanGamesSeason(season: string, locale: string): string {
   const [year, month] = season.split("-").map(Number);
 
   if (!year || !month) {
@@ -325,7 +327,7 @@ function formatClanGamesSeason(season: string): string {
 
   const date = new Date(Date.UTC(year, month - 1, 1));
 
-  const formatted = new Intl.DateTimeFormat("pt-BR", {
+  const formatted = new Intl.DateTimeFormat(locale, {
     month: "long",
     year: "numeric",
     timeZone: "UTC",

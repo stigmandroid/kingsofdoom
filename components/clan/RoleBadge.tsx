@@ -20,6 +20,7 @@
  * ==========================================================
  */
 
+import { localizeClanRole } from "@/i18n/game-terms";
 import type { ClanMemberRole } from "@/types/clan";
 
 /**
@@ -31,31 +32,26 @@ import type { ClanMemberRole } from "@/types/clan";
 const roleConfiguration: Record<
   ClanMemberRole,
   {
-    label: string;
     icon: string;
     className: string;
   }
 > = {
   leader: {
-    label: "Líder",
     icon: "👑",
     className: "border-amber-400/30 bg-amber-400/10 text-amber-300",
   },
 
   coLeader: {
-    label: "Co-líder",
     icon: "⭐",
     className: "border-violet-400/30 bg-violet-400/10 text-violet-300",
   },
 
   admin: {
-    label: "Ancião",
     icon: "◆",
     className: "border-sky-400/30 bg-sky-400/10 text-sky-300",
   },
 
   member: {
-    label: "Membro",
     icon: "●",
     className: "border-slate-600 bg-slate-800 text-slate-300",
   },
@@ -66,12 +62,13 @@ type RoleBadgeProps = {
    * Identificador técnico do cargo retornado pela API.
    */
   role: ClanMemberRole;
+  locale: string;
 };
 
 /**
  * Renderiza um identificador visual para o cargo do membro.
  */
-export function RoleBadge({ role }: RoleBadgeProps) {
+export function RoleBadge({ role, locale }: RoleBadgeProps) {
   /**
    * Recupera a configuração correspondente ao cargo.
    */
@@ -83,7 +80,7 @@ export function RoleBadge({ role }: RoleBadgeProps) {
     >
       <span aria-hidden="true">{configuration.icon}</span>
 
-      <span>{configuration.label}</span>
+      <span>{localizeClanRole(role, locale)}</span>
     </span>
   );
 }

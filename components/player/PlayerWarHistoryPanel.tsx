@@ -40,6 +40,7 @@
  * ==========================================================
  */
 
+import { UiText } from "@/components/ui/UiText";
 import type { PlayerWarHistorySummary } from "@/services/player-war-history.service";
 
 /**
@@ -71,11 +72,11 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
     return (
       <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
-          Guerras
+          <UiText value="Guerras" />
         </p>
 
         <p className="mt-3 text-sm leading-6 text-slate-400">
-          Ainda não há histórico de guerras persistido para este jogador.
+          <UiText value="Ainda não há histórico de guerras persistido para este jogador." />
         </p>
       </div>
     );
@@ -91,12 +92,12 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
 
       <div>
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-amber-400">
-          Guerras
+          <UiText value="Guerras" />
         </p>
 
         <div className="mt-2 flex items-center justify-between gap-3">
           <h3 className="text-xl font-black text-white">
-            Desempenho em guerra
+            <UiText value="Desempenho em guerra" />
           </h3>
 
           <div className="shrink-0 rounded-full border border-slate-700 bg-slate-950/60 px-2.5 py-1">
@@ -105,16 +106,15 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
             </span>
 
             <span className="ml-1 text-[8px] font-bold uppercase tracking-wider text-slate-500">
-              {history.warsParticipated === 1
+              <UiText value={history.warsParticipated === 1
                 ? "participação"
-                : "participações"}
+                : "participações"} />
             </span>
           </div>
         </div>
 
         <p className="mt-2 max-w-2xl text-sm leading-5 text-slate-400">
-          Histórico individual reconstruído a partir das guerras persistidas
-          pelo Command Center.
+          <UiText value="Histórico individual reconstruído a partir das guerras persistidas pelo Command Center." />
         </p>
       </div>
 
@@ -166,7 +166,7 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
 
       <div className="mt-5 border-t border-slate-800 pt-4">
         <p className="text-[9px] font-black uppercase tracking-[0.16em] text-slate-600">
-          Distribuição dos ataques
+          <UiText value="Distribuição dos ataques" />
         </p>
 
         <div className="mt-3 grid grid-cols-4 gap-2">
@@ -189,11 +189,11 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
       <div className="mt-5 border-t border-slate-800 pt-4">
         <div className="flex items-center justify-between gap-3">
           <p className="text-[9px] font-black uppercase tracking-[0.16em] text-slate-600">
-            Guerras recentes
+            <UiText value="Guerras recentes" />
           </p>
 
           <p className="text-[9px] font-bold text-slate-600">
-            Últimas {Math.min(history.history.length, 3)}
+            <UiText value="Últimas" /> {Math.min(history.history.length, 3)}
           </p>
         </div>
 
@@ -212,8 +212,7 @@ export function PlayerWarHistoryPanel({ history }: PlayerWarHistoryPanelProps) {
       </div>
 
       <p className="mt-4 text-[10px] leading-4 text-slate-600">
-        Métricas de vitória, derrota e ataques não utilizados serão adicionadas
-        após a validação da atualização final das guerras arquivadas.
+        <UiText value="Métricas de vitória, derrota e ataques não utilizados serão adicionadas após a validação da atualização final das guerras arquivadas." />
       </p>
     </div>
   );
@@ -239,7 +238,7 @@ function WarMetric({
   return (
     <div className="rounded-xl border border-slate-800 bg-slate-950/55 px-3 py-3 text-center">
       <p className="text-[8px] font-black uppercase tracking-wider text-slate-600">
-        {label}
+        <UiText value={label} />
       </p>
 
       <p

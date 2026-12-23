@@ -1,0 +1,2478 @@
+{
+  "← Voltar ao painel": [
+    "← Back to dashboard",
+    "← Volver al panel"
+  ],
+  "Sala de Guerra": [
+    "War Room",
+    "Sala de guerra"
+  ],
+  "Acompanhe o estado da guerra, o placar atual, a destruição acumulada e a utilização dos ataques de cada clã.": [
+    "Track the war status, current score, total destruction and attack usage for each clan.",
+    "Sigue el estado de la guerra, el marcador, la destrucción acumulada y el uso de ataques de cada clan."
+  ],
+  "Próximas evoluções": [
+    "Upcoming improvements",
+    "Próximas mejoras"
+  ],
+  "Inteligência completa de guerra": [
+    "Full war intelligence",
+    "Inteligencia de guerra completa"
+  ],
+  "Mapa da guerra": [
+    "War map",
+    "Mapa de guerra"
+  ],
+  "Mapa da Guerra": [
+    "War map",
+    "Mapa de guerra"
+  ],
+  "Visualização dos jogadores e posições de cada clã.": [
+    "View players and positions for each clan.",
+    "Consulta los jugadores y posiciones de cada clan."
+  ],
+  "Ataques": [
+    "Attacks",
+    "Ataques"
+  ],
+  "Histórico completo dos ataques realizados.": [
+    "Complete history of attacks.",
+    "Historial completo de ataques realizados."
+  ],
+  "Pendências": [
+    "Pending actions",
+    "Pendientes"
+  ],
+  "Identificação de jogadores com ataques disponíveis.": [
+    "Identify players with attacks remaining.",
+    "Identifica a los jugadores con ataques disponibles."
+  ],
+  "Timeline": [
+    "Timeline",
+    "Cronología"
+  ],
+  "Linha do tempo dos eventos da guerra.": [
+    "Timeline of war events.",
+    "Cronología de los eventos de guerra."
+  ],
+  "Acompanhe a guerra atual e consulte o histórico persistente de confrontos do clã.": [
+    "Track the current war and browse the clan's saved war history.",
+    "Sigue la guerra actual y consulta el historial guardado de enfrentamientos del clan."
+  ],
+  "← Voltar para Sala de Guerra": [
+    "← Back to War Room",
+    "← Volver a la sala de guerra"
+  ],
+  "Histórico de guerra": [
+    "War history",
+    "Historial de guerra"
+  ],
+  "Guerra completa": [
+    "Full war",
+    "Guerra completa"
+  ],
+  "Resultado": [
+    "Result",
+    "Resultado"
+  ],
+  "Snapshot atualizado em": [
+    "Snapshot updated on",
+    "Registro actualizado el"
+  ],
+  "Histórico": [
+    "History",
+    "Historial"
+  ],
+  "Guerras recentes": [
+    "Recent wars",
+    "Guerras recientes"
+  ],
+  "Consulte os últimos confrontos e abra a guerra completa somente quando precisar.": [
+    "Browse recent matchups and open full war details when needed.",
+    "Consulta los últimos enfrentamientos y abre los detalles completos cuando los necesites."
+  ],
+  "Nenhuma guerra arquivada ainda.": [
+    "No wars archived yet.",
+    "Todavía no hay guerras archivadas."
+  ],
+  "O histórico será preenchido automaticamente conforme novas guerras forem monitoradas.": [
+    "History will fill automatically as new wars are tracked.",
+    "El historial se completará automáticamente al monitorizar nuevas guerras."
+  ],
+  "Destruição": [
+    "Destruction",
+    "Destrucción"
+  ],
+  "Ver detalhes": [
+    "View details",
+    "Ver detalles"
+  ],
+  "Seções da guerra histórica": [
+    "Historical war sections",
+    "Secciones del historial de guerra"
+  ],
+  "Identifique rapidamente quem ainda possui ataques disponíveis.": [
+    "Quickly identify who still has attacks remaining.",
+    "Identifica rápidamente quién tiene ataques pendientes."
+  ],
+  "Nenhum jogador.": [
+    "No players.",
+    "No hay jugadores."
+  ],
+  "Nenhuma guerra disponível": [
+    "No war available",
+    "No hay guerra disponible"
+  ],
+  "As informações da guerra estão incompletas.": [
+    "War information is incomplete.",
+    "La información de la guerra está incompleta."
+  ],
+  "Abrir Sala de Guerra": [
+    "Open War Room",
+    "Abrir sala de guerra"
+  ],
+  "Adversário": [
+    "Opponent",
+    "Rival"
+  ],
+  "Tamanho da guerra": [
+    "War size",
+    "Tamaño de la guerra"
+  ],
+  "Ataques por jogador": [
+    "Attacks per player",
+    "Ataques por jugador"
+  ],
+  "Compare a situação defensiva das bases do K.O.D. e do adversário em cada posição do mapa.": [
+    "Compare the defensive status of K.O.D. and opponent bases at every map position.",
+    "Compara el estado defensivo de las bases de K.O.D. y del rival en cada posición del mapa."
+  ],
+  "Não foi possível montar o comparativo das bases.": [
+    "Could not compare the bases.",
+    "No se pudo comparar las bases."
+  ],
+  "Destruídas": [
+    "Destroyed",
+    "Destruidas"
+  ],
+  "Danificadas": [
+    "Damaged",
+    "Dañadas"
+  ],
+  "Intactas": [
+    "Intact",
+    "Intactas"
+  ],
+  "Melhor ataque recebido": [
+    "Best attack received",
+    "Mejor ataque recibido"
+  ],
+  "Estrelas": [
+    "Stars",
+    "Estrellas"
+  ],
+  "Defesas": [
+    "Defenses",
+    "Defensas"
+  ],
+  "Não atacada": [
+    "Not attacked",
+    "Sin atacar"
+  ],
+  "Ataques realizados": [
+    "Attacks made",
+    "Ataques realizados"
+  ],
+  "Ataques recebidos": [
+    "Attacks received",
+    "Ataques recibidos"
+  ],
+  "Fora de guerra": [
+    "Not in war",
+    "Fuera de guerra"
+  ],
+  "Dia de preparação": [
+    "Preparation day",
+    "Día de preparación"
+  ],
+  "Guerra em andamento": [
+    "War in progress",
+    "Guerra en curso"
+  ],
+  "Guerra encerrada": [
+    "War ended",
+    "Guerra finalizada"
+  ],
+  "Horário indisponível": [
+    "Time unavailable",
+    "Hora no disponible"
+  ],
+  "A guerra está começando": [
+    "War is starting",
+    "La guerra está comenzando"
+  ],
+  "Tempo encerrado": [
+    "Time is up",
+    "Tiempo agotado"
+  ],
+  "Tempo restante": [
+    "Time remaining",
+    "Tiempo restante"
+  ],
+  "O clã não está participando de uma guerra neste momento.": [
+    "The clan is not currently in a war.",
+    "El clan no está participando en una guerra en este momento."
+  ],
+  "A guerra atual não pode ser exibida porque o registro de guerra está privado.": [
+    "The current war cannot be displayed because the war log is private.",
+    "La guerra actual no se puede mostrar porque el registro de guerra es privado."
+  ],
+  "Não foi possível consultar as informações da guerra atual.": [
+    "Could not retrieve current war information.",
+    "No se pudo consultar la información de la guerra actual."
+  ],
+  "Relatório de Guerra": [
+    "War report",
+    "Informe de guerra"
+  ],
+  "Resumo do confronto": [
+    "Match summary",
+    "Resumen del enfrentamiento"
+  ],
+  "Guerra atual": [
+    "Current war",
+    "Guerra actual"
+  ],
+  "Resultado final do confronto": [
+    "Final match result",
+    "Resultado final del enfrentamiento"
+  ],
+  "ataques": [
+    "attacks",
+    "ataques"
+  ],
+  "ataque": [
+    "attack",
+    "ataque"
+  ],
+  "jogadores": [
+    "players",
+    "jugadores"
+  ],
+  "jogador": [
+    "player",
+    "jugador"
+  ],
+  "guerras": [
+    "wars",
+    "guerras"
+  ],
+  "guerra": [
+    "war",
+    "guerra"
+  ],
+  "rodadas na temporada": [
+    "rounds this season",
+    "rondas de la temporada"
+  ],
+  "confrontos disponíveis": [
+    "available matchups",
+    "enfrentamientos disponibles"
+  ],
+  "Rodada": [
+    "Round",
+    "Ronda"
+  ],
+  "Rodadas": [
+    "Rounds",
+    "Rondas"
+  ],
+  "Selecionada": [
+    "Selected",
+    "Seleccionada"
+  ],
+  "Rodada selecionada": [
+    "Selected round",
+    "Ronda seleccionada"
+  ],
+  "Calendário da liga": [
+    "League schedule",
+    "Calendario de la liga"
+  ],
+  "Rodadas e confrontos": [
+    "Rounds and matchups",
+    "Rondas y enfrentamientos"
+  ],
+  "Acompanhe quais rodadas já foram criadas e consulte os confrontos disponíveis nesta edição da CWL.": [
+    "Track created rounds and browse the available matchups in this CWL season.",
+    "Sigue las rondas creadas y consulta los enfrentamientos disponibles en esta edición de la CWL."
+  ],
+  "Nenhum confronto disponível": [
+    "No matchups available",
+    "No hay enfrentamientos disponibles"
+  ],
+  "Nosso confronto": [
+    "Our matchup",
+    "Nuestro enfrentamiento"
+  ],
+  "Ataques de": [
+    "Attacks by",
+    "Ataques de"
+  ],
+  "Início:": [
+    "Start:",
+    "Inicio:"
+  ],
+  "Ver guerra": [
+    "View war",
+    "Ver guerra"
+  ],
+  "Confronto sem registro": [
+    "Matchup not recorded",
+    "Enfrentamiento sin registro"
+  ],
+  "Aguardando criação da guerra": [
+    "Waiting for war creation",
+    "Esperando la creación de la guerra"
+  ],
+  "Nenhuma guerra desta rodada foi preservada no arquivo.": [
+    "No wars from this round were saved in the archive.",
+    "No se guardaron guerras de esta ronda en el archivo."
+  ],
+  "As guerras desta rodada ainda não foram criadas pela Clash API.": [
+    "The Clash API has not created wars for this round yet.",
+    "La API de Clash todavía no ha creado las guerras de esta ronda."
+  ],
+  "Ainda não disponível": [
+    "Not yet available",
+    "Aún no disponible"
+  ],
+  "Dados indisponíveis": [
+    "Data unavailable",
+    "Datos no disponibles"
+  ],
+  "Vitória": [
+    "Victory",
+    "Victoria"
+  ],
+  "Derrota": [
+    "Defeat",
+    "Derrota"
+  ],
+  "Empate": [
+    "Draw",
+    "Empate"
+  ],
+  "Parcial": [
+    "Partial",
+    "Parcial"
+  ],
+  "Preparação": [
+    "Preparation",
+    "Preparación"
+  ],
+  "— Ainda não disponível": [
+    "— Not yet available",
+    "— Aún no disponible"
+  ],
+  "Na frente": [
+    "Ahead",
+    "En ventaja"
+  ],
+  "Atrás no placar": [
+    "Behind",
+    "En desventaja"
+  ],
+  "Empate parcial": [
+    "Currently tied",
+    "Empate parcial"
+  ],
+  "Encerrada": [
+    "Ended",
+    "Finalizada"
+  ],
+  "Em andamento": [
+    "In progress",
+    "En curso"
+  ],
+  "Indisponível": [
+    "Unavailable",
+    "No disponible"
+  ],
+  "A definir": [
+    "To be determined",
+    "Por definir"
+  ],
+  "Concluído": [
+    "Completed",
+    "Completado"
+  ],
+  "Concluída": [
+    "Completed",
+    "Completada"
+  ],
+  "Histórico CWL": [
+    "CWL history",
+    "Historial de CWL"
+  ],
+  "Temporada atual ·": [
+    "Current season ·",
+    "Temporada actual ·"
+  ],
+  "Temporada atual": [
+    "Current season",
+    "Temporada actual"
+  ],
+  "Visão atual": [
+    "Current view",
+    "Vista actual"
+  ],
+  "Nenhuma temporada histórica arquivada até o momento.": [
+    "No historical seasons archived yet.",
+    "Todavía no hay temporadas históricas archivadas."
+  ],
+  "Temporada histórica": [
+    "Historical season",
+    "Temporada histórica"
+  ],
+  "Temporada preservada no arquivo histórico da Kings of Doom. Confira a classificação final e o desempenho dos participantes.": [
+    "Season saved in the Kings of Doom archive. View final standings and participant performance.",
+    "Temporada guardada en el archivo de Kings of Doom. Consulta la clasificación final y el rendimiento de los participantes."
+  ],
+  "Última temporada": [
+    "Latest season",
+    "Última temporada"
+  ],
+  "Confira a classificação final, o desempenho dos participantes e o resultado oficial do Passe de Temporada.": [
+    "View final standings, participant performance and the official Season Pass result.",
+    "Consulta la clasificación final, el rendimiento de los participantes y el resultado oficial del pase de temporada."
+  ],
+  "Classificação da temporada": [
+    "Season standings",
+    "Clasificación de la temporada"
+  ],
+  "Ranking geral dos clãs": [
+    "Overall clan standings",
+    "Clasificación general de clanes"
+  ],
+  "Acompanhe o desempenho acumulado de todos os clãs ao longo das rodadas disponíveis da CWL.": [
+    "Track the cumulative performance of all clans across available CWL rounds.",
+    "Sigue el rendimiento acumulado de todos los clanes en las rondas disponibles de CWL."
+  ],
+  "Pos.": [
+    "Pos.",
+    "Pos."
+  ],
+  "Clã": [
+    "Clan",
+    "Clan"
+  ],
+  "V-D-E": [
+    "W-L-D",
+    "V-D-E"
+  ],
+  "Zona de promoção": [
+    "Promotion zone",
+    "Zona de ascenso"
+  ],
+  "Zona de rebaixamento": [
+    "Relegation zone",
+    "Zona de descenso"
+  ],
+  "Permanência na liga": [
+    "Stays in league",
+    "Permanece en la liga"
+  ],
+  "Visão geral da temporada": [
+    "Season overview",
+    "Vista general de la temporada"
+  ],
+  "Desempenho por rodada": [
+    "Performance by round",
+    "Rendimiento por ronda"
+  ],
+  "Compare rapidamente quantas estrelas cada clã conquistou em cada rodada da CWL.": [
+    "Quickly compare stars earned by each clan in each CWL round.",
+    "Compara rápidamente las estrellas de cada clan en cada ronda de CWL."
+  ],
+  "Pontuação por confronto": [
+    "Score per matchup",
+    "Puntuación por enfrentamiento"
+  ],
+  "Liga de Guerras de Clãs": [
+    "Clan War Leagues",
+    "Ligas de guerras de clanes"
+  ],
+  "Acompanhe os participantes, as rodadas e os confrontos da temporada atual em uma única visão.": [
+    "Track participants, rounds and matchups of the current season in one view.",
+    "Sigue a los participantes, las rondas y los enfrentamientos de la temporada actual en una sola vista."
+  ],
+  "Temporada": [
+    "Season",
+    "Temporada"
+  ],
+  "Clãs": [
+    "Clans",
+    "Clanes"
+  ],
+  "Guerras disponíveis": [
+    "Available wars",
+    "Guerras disponibles"
+  ],
+  "Grupo atual": [
+    "Current group",
+    "Grupo actual"
+  ],
+  "Clãs participantes": [
+    "Participating clans",
+    "Clanes participantes"
+  ],
+  "Conheça os clãs e os jogadores inscritos na temporada atual.": [
+    "Meet the clans and players registered for the current season.",
+    "Conoce los clanes y jugadores inscritos en la temporada actual."
+  ],
+  "Em destaque": [
+    "Featured",
+    "Destacado"
+  ],
+  "Nível": [
+    "Level",
+    "Nivel"
+  ],
+  "Inscritos": [
+    "Registered",
+    "Inscritos"
+  ],
+  "Escalações da liga": [
+    "League rosters",
+    "Alineaciones de la liga"
+  ],
+  "Distribuição dos Centros de Vila": [
+    "Town Hall distribution",
+    "Distribución de ayuntamientos"
+  ],
+  "Consulte a composição dos jogadores inscritos por cada clã e compare o equilíbrio dos níveis presentes no grupo.": [
+    "View each clan's registered players and compare the Town Hall level distribution in the group.",
+    "Consulta los jugadores inscritos por cada clan y compara la distribución de niveles del grupo."
+  ],
+  "Nosso clã": [
+    "Our clan",
+    "Nuestro clan"
+  ],
+  "Participantes": [
+    "Participants",
+    "Participantes"
+  ],
+  "Desempenho dos jogadores": [
+    "Player performance",
+    "Rendimiento de los jugadores"
+  ],
+  "Quantidade de ataques por resultado na última CWL.": [
+    "Attack counts by result in the latest CWL.",
+    "Cantidad de ataques por resultado en la última CWL."
+  ],
+  "Jogador": [
+    "Player",
+    "Jugador"
+  ],
+  "Não usados": [
+    "Unused",
+    "No utilizados"
+  ],
+  "Resultado bruto": [
+    "Raw results",
+    "Resultados brutos"
+  ],
+  "Métricas de execução sem considerar ainda o contexto da escolha dos alvos.": [
+    "Execution metrics before accounting for target selection context.",
+    "Métricas de ejecución sin considerar aún el contexto de elección de objetivos."
+  ],
+  "PT": [
+    "3★",
+    "3★"
+  ],
+  "Triplas": [
+    "Triples",
+    "Triples"
+  ],
+  "Contexto dos ataques": [
+    "Attack context",
+    "Contexto de los ataques"
+  ],
+  "A inteligência considera a dificuldade e as opções disponíveis no momento da escolha do alvo.": [
+    "Intelligence considers difficulty and options available when the target was chosen.",
+    "La inteligencia considera la dificultad y las opciones disponibles al elegir el objetivo."
+  ],
+  "CV superior": [
+    "Higher TH",
+    "Ayunt. superior"
+  ],
+  "CV equivalente": [
+    "Equal TH",
+    "Ayunt. equivalente"
+  ],
+  "CV inferior condicionado": [
+    "Lower TH (constrained)",
+    "Ayunt. inferior condicionado"
+  ],
+  "CV inferior opcional": [
+    "Lower TH (optional)",
+    "Ayunt. inferior opcional"
+  ],
+  "Desempenho contextual": [
+    "Contextual performance",
+    "Rendimiento contextual"
+  ],
+  "Ataques contra alvos competitivamente comparáveis são analisados separadamente dos ataques inferiores considerados opcionais.": [
+    "Attacks against competitively comparable targets are analyzed separately from optional attacks on lower THs.",
+    "Los ataques contra objetivos competitivamente comparables se analizan por separado de los ataques opcionales a ayuntamientos inferiores."
+  ],
+  "PT comparáveis": [
+    "Comparable triples",
+    "Triples comparables"
+  ],
+  "PT comparável": [
+    "Comparable triples",
+    "Triples comparables"
+  ],
+  "Estrelas / ataque": [
+    "Stars / attack",
+    "Estrellas / ataque"
+  ],
+  "Contribuição para o campo": [
+    "Battlefield contribution",
+    "Contribución al campo"
+  ],
+  "Medidas de impacto geradas pelos ataques registrados.": [
+    "Impact metrics from recorded attacks.",
+    "Métricas de impacto de los ataques registrados."
+  ],
+  "Falhas recuperadas": [
+    "Recovered failures",
+    "Fallos recuperados"
+  ],
+  "Melhorias de destruição": [
+    "Destruction improvements",
+    "Mejoras de destrucción"
+  ],
+  "Alvos já fechados": [
+    "Already cleared targets",
+    "Objetivos ya cerrados"
+  ],
+  "A inteligência registra separadamente ataques feitos contra alvos que já estavam fechados.": [
+    "Intelligence records attacks on previously cleared targets separately.",
+    "La inteligencia registra por separado los ataques contra objetivos ya cerrados."
+  ],
+  "Ataques registrados": [
+    "Recorded attacks",
+    "Ataques registrados"
+  ],
+  "Ataques evitáveis": [
+    "Avoidable attacks",
+    "Ataques evitables"
+  ],
+  "Quando havia alternativa aberta": [
+    "When an open alternative existed",
+    "Cuando había una alternativa abierta"
+  ],
+  "Fechamentos realizados pelo jogador": [
+    "Bases cleared by the player",
+    "Bases cerradas por el jugador"
+  ],
+  "Como a avaliação funciona": [
+    "How evaluation works",
+    "Cómo funciona la evaluación"
+  ],
+  "✓ A elegibilidade é avaliada antes da classificação.": [
+    "✓ Eligibility is evaluated before ranking.",
+    "✓ La elegibilidad se evalúa antes de la clasificación."
+  ],
+  "✓ O resultado do ataque é analisado junto com o contexto disponível antes da escolha.": [
+    "✓ Attack results are analyzed with the context available before target selection.",
+    "✓ El resultado del ataque se analiza junto al contexto disponible antes de elegir."
+  ],
+  "✓ Atacar uma vila inferior não é automaticamente considerado uma decisão ruim.": [
+    "✓ Attacking a lower Town Hall is not automatically considered a poor decision.",
+    "✓ Atacar un ayuntamiento inferior no se considera automáticamente una mala decisión."
+  ],
+  "✓ Ataques contra alvos inferiores opcionais permanecem registrados e visíveis, mas são separados dos ataques competitivamente comparáveis.": [
+    "✓ Optional attacks on lower targets remain visible, but are separated from competitively comparable attacks.",
+    "✓ Los ataques opcionales a objetivos inferiores siguen visibles, pero separados de los competitivamente comparables."
+  ],
+  "✓ Ataques de limpeza e recuperação de falhas anteriores permanecem identificados separadamente.": [
+    "✓ Cleanup attacks and recovery of previous failures remain separately identified.",
+    "✓ Los ataques de limpieza y recuperación de fallos anteriores se identifican por separado."
+  ],
+  "✓ A liderança mantém a decisão final sobre a escalação.": [
+    "✓ Leadership retains the final roster decision.",
+    "✓ El liderazgo mantiene la decisión final sobre la alineación."
+  ],
+  "Guerra indisponível": [
+    "War unavailable",
+    "Guerra no disponible"
+  ],
+  "Não foi possível carregar este confronto": [
+    "Could not load this matchup",
+    "No se pudo cargar este enfrentamiento"
+  ],
+  "A guerra pode ainda não estar disponível ou os dados podem estar temporariamente indisponíveis.": [
+    "The war may not be available yet, or data may be temporarily unavailable.",
+    "Es posible que la guerra aún no esté disponible o que los datos no estén disponibles temporalmente."
+  ],
+  "Voltar para a CWL": [
+    "Back to CWL",
+    "Volver a CWL"
+  ],
+  "← Voltar para as rodadas": [
+    "← Back to rounds",
+    "← Volver a las rondas"
+  ],
+  "Sala de Guerra da CWL": [
+    "CWL War Room",
+    "Sala de guerra de CWL"
+  ],
+  "← Voltar para CWL": [
+    "← Back to CWL",
+    "← Volver a CWL"
+  ],
+  "Posição": [
+    "Position",
+    "Posición"
+  ],
+  "Taxa de PT": [
+    "Triple rate",
+    "Tasa de triples"
+  ],
+  "Média de estrelas": [
+    "Average stars",
+    "Media de estrellas"
+  ],
+  "Destruição média": [
+    "Average destruction",
+    "Destrucción media"
+  ],
+  "Classificação": [
+    "Ranking",
+    "Clasificación"
+  ],
+  "Elegibilidade": [
+    "Eligibility",
+    "Elegibilidad"
+  ],
+  "Critérios avaliados pela KODA": [
+    "Criteria evaluated by KODA",
+    "Criterios evaluados por KODA"
+  ],
+  "Critérios não atendidos": [
+    "Unmet criteria",
+    "Criterios no cumplidos"
+  ],
+  "Todos os critérios atendidos": [
+    "All criteria met",
+    "Todos los criterios cumplidos"
+  ],
+  "O jogador foi considerado elegível para a comparação competitiva.": [
+    "The player was deemed eligible for competitive comparison.",
+    "El jugador se consideró elegible para la comparación competitiva."
+  ],
+  "Inteligência contextual": [
+    "Contextual intelligence",
+    "Inteligencia contextual"
+  ],
+  "Contexto competitivo": [
+    "Competitive context",
+    "Contexto competitivo"
+  ],
+  "Comparabilidade": [
+    "Comparability",
+    "Comparabilidad"
+  ],
+  "Ataques comparáveis": [
+    "Comparable attacks",
+    "Ataques comparables"
+  ],
+  "Recuperação": [
+    "Recovery",
+    "Recuperación"
+  ],
+  "Recuperação de bases": [
+    "Base recovery",
+    "Recuperación de bases"
+  ],
+  "Dificuldade dos alvos": [
+    "Target difficulty",
+    "Dificultad de los objetivos"
+  ],
+  "Desempenho contra bases difíceis": [
+    "Performance against difficult bases",
+    "Rendimiento contra bases difíciles"
+  ],
+  "Impacto competitivo": [
+    "Competitive impact",
+    "Impacto competitivo"
+  ],
+  "Resultado consolidado": [
+    "Consolidated result",
+    "Resultado consolidado"
+  ],
+  "Estrelas adicionadas": [
+    "Stars added",
+    "Estrellas añadidas"
+  ],
+  "Estrelas por ataque": [
+    "Stars per attack",
+    "Estrellas por ataque"
+  ],
+  "Bases fechadas": [
+    "Bases cleared",
+    "Bases cerradas"
+  ],
+  "Ataques considerados": [
+    "Attacks considered",
+    "Ataques considerados"
+  ],
+  "Requisito:": [
+    "Requirement:",
+    "Requisito:"
+  ],
+  "Evidência da posição": [
+    "Ranking evidence",
+    "Evidencia de posición"
+  ],
+  "Comparação com jogadores próximos": [
+    "Comparison with nearby ranked players",
+    "Comparación con jugadores cercanos"
+  ],
+  "Jogadores acima": [
+    "Players above",
+    "Jugadores por encima"
+  ],
+  "Jogadores abaixo": [
+    "Players below",
+    "Jugadores por debajo"
+  ],
+  "Confiabilidade": [
+    "Reliability",
+    "Fiabilidad"
+  ],
+  "Alvos superiores": [
+    "Higher targets",
+    "Objetivos superiores"
+  ],
+  "Posição semelhante": [
+    "Similar position",
+    "Posición similar"
+  ],
+  "Alvos inferiores": [
+    "Lower targets",
+    "Objetivos inferiores"
+  ],
+  "Diferenças em relação ao jogador analisado": [
+    "Differences from the analyzed player",
+    "Diferencias respecto al jugador analizado"
+  ],
+  "Jogador analisado": [
+    "Analyzed player",
+    "Jugador analizado"
+  ],
+  "Voltar ao painel": [
+    "Back to dashboard",
+    "Volver al panel"
+  ],
+  "Consultar roadmap": [
+    "View roadmap",
+    "Consultar hoja de ruta"
+  ],
+  "Próxima evolução": [
+    "Next improvement",
+    "Próxima mejora"
+  ],
+  "Histórico de temporadas": [
+    "Season history",
+    "Historial de temporadas"
+  ],
+  "Em desenvolvimento": [
+    "In development",
+    "En desarrollo"
+  ],
+  "Escalação sugerida —": [
+    "Suggested roster —",
+    "Alineación sugerida —"
+  ],
+  "Titulares": [
+    "Starters",
+    "Titulares"
+  ],
+  "Reservas": [
+    "Reserves",
+    "Reservas"
+  ],
+  "Vagas": [
+    "Vacancies",
+    "Vacantes"
+  ],
+  "Formação principal": [
+    "Starting roster",
+    "Alineación principal"
+  ],
+  "Banco competitivo": [
+    "Competitive bench",
+    "Banquillo competitivo"
+  ],
+  "Somente jogadores elegíveis podem ocupar uma vaga de reserva.": [
+    "Only eligible players can occupy a reserve spot.",
+    "Solo los jugadores elegibles pueden ocupar una plaza de reserva."
+  ],
+  "Vaga competitiva aberta": [
+    "Open competitive slot",
+    "Vacante competitiva"
+  ],
+  "Nenhum jogador elegível disponível.": [
+    "No eligible players available.",
+    "No hay jugadores elegibles disponibles."
+  ],
+  "Ver análise completa da KODA": [
+    "View full KODA analysis",
+    "Ver análisis completo de KODA"
+  ],
+  "Análise completa →": [
+    "Full analysis →",
+    "Análisis completo →"
+  ],
+  "Ataques realizados / disponíveis": [
+    "Attacks used / available",
+    "Ataques realizados / disponibles"
+  ],
+  "Ataques realizados e disponíveis": [
+    "Attacks used and available",
+    "Ataques realizados y disponibles"
+  ],
+  "ataques realizados / disponíveis": [
+    "attacks used / available",
+    "ataques realizados / disponibles"
+  ],
+  "Classificação competitiva": [
+    "Competitive ranking",
+    "Clasificación competitiva"
+  ],
+  "Provisórios": [
+    "Provisional",
+    "Provisionales"
+  ],
+  "Inelegíveis": [
+    "Ineligible",
+    "No elegibles"
+  ],
+  "Elegíveis": [
+    "Eligible",
+    "Elegibles"
+  ],
+  "Ranking competitivo": [
+    "Competitive ranking",
+    "Clasificación competitiva"
+  ],
+  "Avaliação do elenco": [
+    "Roster evaluation",
+    "Evaluación de la plantilla"
+  ],
+  "Jogadores fora da classificação": [
+    "Players outside the ranking",
+    "Jugadores fuera de la clasificación"
+  ],
+  "Alvos acima": [
+    "Higher targets",
+    "Objetivos superiores"
+  ],
+  "Posição similar": [
+    "Similar position",
+    "Posición similar"
+  ],
+  "Alvos abaixo": [
+    "Lower targets",
+    "Objetivos inferiores"
+  ],
+  "Justificativa da classificação": [
+    "Ranking rationale",
+    "Justificación de la clasificación"
+  ],
+  "Evidências competitivas": [
+    "Competitive evidence",
+    "Evidencias competitivas"
+  ],
+  "Recuperações": [
+    "Recoveries",
+    "Recuperaciones"
+  ],
+  "PT em recuperações": [
+    "Triples in recoveries",
+    "Triples en recuperaciones"
+  ],
+  "PT contra alvos superiores": [
+    "Triples against higher targets",
+    "Triples contra objetivos superiores"
+  ],
+  "Indicadores gerais": [
+    "Overall indicators",
+    "Indicadores generales"
+  ],
+  "PT geral": [
+    "Overall triple rate",
+    "Tasa general de triples"
+  ],
+  "Critérios de elegibilidade": [
+    "Eligibility criteria",
+    "Criterios de elegibilidad"
+  ],
+  "Critérios não atingidos": [
+    "Unmet criteria",
+    "Criterios no alcanzados"
+  ],
+  "Amostra insuficiente": [
+    "Insufficient sample",
+    "Muestra insuficiente"
+  ],
+  "Status dos ataques": [
+    "Attack status",
+    "Estado de los ataques"
+  ],
+  "ataques realizados": [
+    "attacks made",
+    "ataques realizados"
+  ],
+  "Progresso da rodada": [
+    "Round progress",
+    "Progreso de la ronda"
+  ],
+  "Jogadores escalados": [
+    "Players in roster",
+    "Jugadores alineados"
+  ],
+  "Já atacaram": [
+    "Already attacked",
+    "Ya atacaron"
+  ],
+  "Ainda não atacaram": [
+    "Yet to attack",
+    "Aún no atacaron"
+  ],
+  "Escalado": [
+    "In roster",
+    "Alineado"
+  ],
+  "Pendente": [
+    "Pending",
+    "Pendiente"
+  ],
+  "Acompanhamento ofensivo": [
+    "Offensive tracking",
+    "Seguimiento ofensivo"
+  ],
+  "Consulte quem já atacou, o alvo escolhido e quem ainda precisa realizar seu ataque.": [
+    "See who has attacked, chosen targets and who still needs to attack.",
+    "Consulta quién atacó, el objetivo elegido y quién aún debe atacar."
+  ],
+  "Realizados": [
+    "Completed",
+    "Realizados"
+  ],
+  "Pendentes": [
+    "Pending",
+    "Pendientes"
+  ],
+  "Aguardando ataque": [
+    "Waiting for attack",
+    "Esperando ataque"
+  ],
+  "Alvo atacado": [
+    "Target attacked",
+    "Objetivo atacado"
+  ],
+  "Base #": [
+    "Base #",
+    "Base #"
+  ],
+  "Alvo não localizado.": [
+    "Target not found.",
+    "Objetivo no localizado."
+  ],
+  "Event Intelligence": [
+    "Event Intelligence",
+    "Inteligencia de eventos"
+  ],
+  "Eventos": [
+    "Events",
+    "Eventos"
+  ],
+  "Visão consolidada dos eventos do": [
+    "Consolidated event overview for",
+    "Resumen de los eventos de"
+  ],
+  "com histórico, desempenho coletivo e participação dos jogadores.": [
+    "with history, clan performance and player participation.",
+    "con historial, rendimiento colectivo y participación de jugadores."
+  ],
+  "Raide de Fim de Semana": [
+    "Raid Weekend",
+    "Fin de semana de asaltos"
+  ],
+  "Desempenho coletivo do clã e participação individual dos jogadores.": [
+    "Clan performance and individual player participation.",
+    "Rendimiento colectivo del clan y participación individual de los jugadores."
+  ],
+  "Nenhum Raid Weekend foi arquivado para este clã.": [
+    "No Raid Weekend has been archived for this clan.",
+    "No se ha archivado ningún fin de semana de asaltos para este clan."
+  ],
+  "Capital Gold": [
+    "Capital Gold",
+    "Oro de la capital"
+  ],
+  "Raids": [
+    "Raids",
+    "Asaltos"
+  ],
+  "Distritos": [
+    "Districts",
+    "Distritos"
+  ],
+  "Loot por ataque": [
+    "Loot per attack",
+    "Botín por ataque"
+  ],
+  "Uso dos ataques": [
+    "Attack usage",
+    "Uso de ataques"
+  ],
+  "Ranking do clã": [
+    "Clan ranking",
+    "Clasificación del clan"
+  ],
+  "Top participantes": [
+    "Top participants",
+    "Mejores participantes"
+  ],
+  "Os dados individuais deste Raid Weekend não foram preservados.": [
+    "Individual data for this Raid Weekend was not saved.",
+    "No se guardaron los datos individuales de este fin de semana de asaltos."
+  ],
+  "Saque": [
+    "Loot",
+    "Botín"
+  ],
+  "Ver ranking completo": [
+    "View full ranking",
+    "Ver clasificación completa"
+  ],
+  "Histórico recente": [
+    "Recent history",
+    "Historial reciente"
+  ],
+  "Loot/ataque": [
+    "Loot/attack",
+    "Botín/ataque"
+  ],
+  "Jogos do Clã": [
+    "Clan Games",
+    "Juegos del clan"
+  ],
+  "Desempenho coletivo e participação dos jogadores nos Jogos do Clã.": [
+    "Clan performance and player participation in Clan Games.",
+    "Rendimiento colectivo y participación de los jugadores en los juegos del clan."
+  ],
+  "Nenhuma edição dos Jogos do Clã foi arquivada para este clã.": [
+    "No Clan Games edition has been archived for this clan.",
+    "No se ha archivado ninguna edición de los juegos del clan para este clan."
+  ],
+  "Pontuação": [
+    "Score",
+    "Puntuación"
+  ],
+  "Média": [
+    "Average",
+    "Media"
+  ],
+  "Maior pontuação": [
+    "Highest score",
+    "Mayor puntuación"
+  ],
+  "Nenhuma pontuação individual foi registrada nesta edição.": [
+    "No individual scores were recorded in this edition.",
+    "No se registraron puntuaciones individuales en esta edición."
+  ],
+  "Pontos": [
+    "Points",
+    "Puntos"
+  ],
+  "← Voltar para Eventos": [
+    "← Back to Events",
+    "← Volver a eventos"
+  ],
+  "Ranking completo": [
+    "Full ranking",
+    "Clasificación completa"
+  ],
+  "Participação individual no Raid Weekend mais recente do": [
+    "Individual participation in the latest Raid Weekend for",
+    "Participación individual en el fin de semana de asaltos más reciente de"
+  ],
+  "bônus": [
+    "bonus",
+    "bonificación"
+  ],
+  "Participação individual nos Jogos do Clã mais recentes do": [
+    "Individual participation in the latest Clan Games for",
+    "Participación individual en los juegos del clan más recientes de"
+  ],
+  "Membros": [
+    "Members",
+    "Miembros"
+  ],
+  "Consulte a formação atual, informações individuais e dados dos jogadores do": [
+    "View the current roster, individual information and player data for",
+    "Consulta la alineación actual, la información individual y los datos de los jugadores de"
+  ],
+  "← Voltar para membros": [
+    "← Back to members",
+    "← Volver a miembros"
+  ],
+  "Perfil do jogador": [
+    "Player profile",
+    "Perfil del jugador"
+  ],
+  "Liga atual": [
+    "Current league",
+    "Liga actual"
+  ],
+  "Centro de Vila": [
+    "Town Hall",
+    "Ayuntamiento"
+  ],
+  "Experiência": [
+    "Experience",
+    "Experiencia"
+  ],
+  "Estrelas de guerra": [
+    "War stars",
+    "Estrellas de guerra"
+  ],
+  "Melhor marca": [
+    "Personal best",
+    "Mejor marca"
+  ],
+  "Atividade": [
+    "Activity",
+    "Actividad"
+  ],
+  "Indicadores atuais retornados pelo perfil do jogador.": [
+    "Current indicators from the player profile.",
+    "Indicadores actuales del perfil del jugador."
+  ],
+  "Doações": [
+    "Donations",
+    "Donaciones"
+  ],
+  "Recebidas": [
+    "Received",
+    "Recibidas"
+  ],
+  "Ataques vencidos": [
+    "Attacks won",
+    "Ataques ganados"
+  ],
+  "Defesas vencidas": [
+    "Defenses won",
+    "Defensas ganadas"
+  ],
+  "Player Intelligence": [
+    "Player Intelligence",
+    "Inteligencia del jugador"
+  ],
+  "Histórico e inteligência": [
+    "History and intelligence",
+    "Historial e inteligencia"
+  ],
+  "Histórico consolidado de guerras, CWL, Jogos do Clã e Raid Weekend para acompanhar participação, consistência, eficiência e evolução do jogador ao longo do tempo.": [
+    "Consolidated history of wars, CWL, Clan Games and Raid Weekend to track participation, consistency, efficiency and player progress over time.",
+    "Historial consolidado de guerras, CWL, juegos del clan y fines de semana de asaltos para seguir la participación, consistencia, eficiencia y evolución del jugador."
+  ],
+  "CV": [
+    "TH",
+    "Ay."
+  ],
+  "Ver perfil": [
+    "View profile",
+    "Ver perfil"
+  ],
+  "Troféus": [
+    "Trophies",
+    "Trofeos"
+  ],
+  "Nível de experiência": [
+    "Experience level",
+    "Nivel de experiencia"
+  ],
+  "Formação atual": [
+    "Current roster",
+    "Alineación actual"
+  ],
+  "Jogadores atualmente pertencentes ao": [
+    "Players currently belonging to",
+    "Jugadores que pertenecen actualmente a"
+  ],
+  "Nenhum membro encontrado": [
+    "No members found",
+    "No se encontraron miembros"
+  ],
+  "A API não retornou jogadores para este clã.": [
+    "The API returned no players for this clan.",
+    "La API no devolvió jugadores para este clan."
+  ],
+  "Ainda não há dados disponíveis para esta temporada.": [
+    "No data is available for this season yet.",
+    "Aún no hay datos disponibles para esta temporada."
+  ],
+  "Batalhas registradas": [
+    "Recorded battles",
+    "Batallas registradas"
+  ],
+  "Registro da temporada": [
+    "Season record",
+    "Registro de la temporada"
+  ],
+  "Nenhum registro disponível nesta categoria.": [
+    "No records available in this category.",
+    "No hay registros disponibles en esta categoría."
+  ],
+  "Nas defesas, estrelas e destruição representam o resultado obtido pelo adversário.": [
+    "For defenses, stars and destruction represent the opponent's result.",
+    "En las defensas, las estrellas y la destrucción representan el resultado del rival."
+  ],
+  "Liga de Troféus": [
+    "Trophy League",
+    "Liga de trofeos"
+  ],
+  "Desempenho ranqueado": [
+    "Ranked performance",
+    "Rendimiento competitivo"
+  ],
+  "Posição atual, evolução da temporada e impacto do jogador na pontuação do clã.": [
+    "Current position, season progress and player impact on the clan's score.",
+    "Posición actual, evolución de la temporada e impacto del jugador en la puntuación del clan."
+  ],
+  "Peso-base": [
+    "Base weight",
+    "Peso base"
+  ],
+  "Peso no clã": [
+    "Clan weight",
+    "Peso en el clan"
+  ],
+  "Na Lenda I, o peso estimado considera o valor-base da liga somado ao rating atual da temporada.": [
+    "In Legend I, the estimated weight includes the league's base value plus the current season rating.",
+    "En Leyendas I, el peso estimado suma el valor base de la liga y la puntuación actual de la temporada."
+  ],
+  "O jogador permanece nesta liga mesmo sem pontuação registrada na temporada atual.": [
+    "The player remains in this league even without a recorded score this season.",
+    "El jugador permanece en esta liga incluso sin puntuación registrada en la temporada actual."
+  ],
+  "Guerras": [
+    "Wars",
+    "Guerras"
+  ],
+  "Ainda não há histórico de guerras persistido para este jogador.": [
+    "No saved war history for this player yet.",
+    "Aún no hay historial de guerras guardado para este jugador."
+  ],
+  "Desempenho em guerra": [
+    "War performance",
+    "Rendimiento en guerra"
+  ],
+  "Histórico individual reconstruído a partir das guerras persistidas pelo Command Center.": [
+    "Individual history reconstructed from wars saved by the Command Center.",
+    "Historial individual reconstruido a partir de las guerras guardadas por Command Center."
+  ],
+  "Triples": [
+    "Triples",
+    "Triples"
+  ],
+  "Taxa de triples": [
+    "Triple rate",
+    "Tasa de triples"
+  ],
+  "Distribuição dos ataques": [
+    "Attack distribution",
+    "Distribución de ataques"
+  ],
+  "Últimas": [
+    "Latest",
+    "Últimas"
+  ],
+  "Métricas de vitória, derrota e ataques não utilizados serão adicionadas após a validação da atualização final das guerras arquivadas.": [
+    "Win, loss and unused attack metrics will be added after validation of final archived war updates.",
+    "Las métricas de victorias, derrotas y ataques sin usar se añadirán tras validar la actualización final de las guerras archivadas."
+  ],
+  "Capital do Clã": [
+    "Clan Capital",
+    "Capital del clan"
+  ],
+  "Ainda não há participações de Raid Weekend registradas para este jogador.": [
+    "No Raid Weekend participation recorded for this player yet.",
+    "Aún no hay participaciones en asaltos registrados para este jugador."
+  ],
+  "Desempenho individual nos finais de semana de ataque.": [
+    "Individual Raid Weekend performance.",
+    "Rendimiento individual en fines de semana de asaltos."
+  ],
+  "Melhor saque": [
+    "Best loot",
+    "Mejor botín"
+  ],
+  "Média por Raid": [
+    "Average per raid",
+    "Media por asalto"
+  ],
+  "Média por ataque": [
+    "Average per attack",
+    "Media por ataque"
+  ],
+  "Finais de semana recentes": [
+    "Recent weekends",
+    "Fines de semana recientes"
+  ],
+  "Últimos": [
+    "Latest",
+    "Últimos"
+  ],
+  "Desempenho na CWL": [
+    "CWL performance",
+    "Rendimiento en CWL"
+  ],
+  "Ainda não há participação em CWL persistida para este jogador.": [
+    "No saved CWL participation for this player yet.",
+    "Aún no hay participación en CWL guardada para este jugador."
+  ],
+  "Histórico individual reconstruído a partir das temporadas persistidas pelo Command Center.": [
+    "Individual history reconstructed from seasons saved by the Command Center.",
+    "Historial individual reconstruido a partir de las temporadas guardadas por Command Center."
+  ],
+  "Triple rate": [
+    "Triple rate",
+    "Tasa de triples"
+  ],
+  "Rodadas recentes": [
+    "Recent rounds",
+    "Rondas recientes"
+  ],
+  "Histórico individual": [
+    "Individual history",
+    "Historial individual"
+  ],
+  "Ainda não há participações registradas para este jogador.": [
+    "No participation recorded for this player yet.",
+    "Aún no hay participaciones registradas para este jugador."
+  ],
+  "Melhor pontuação": [
+    "Best score",
+    "Mejor puntuación"
+  ],
+  "Pontos acumulados": [
+    "Total points",
+    "Puntos acumulados"
+  ],
+  "Melhor posição": [
+    "Best position",
+    "Mejor posición"
+  ],
+  "pontos": [
+    "points",
+    "puntos"
+  ],
+  "rank": [
+    "rank",
+    "puesto"
+  ],
+  "🧠 Player Intelligence": [
+    "🧠 Player Intelligence",
+    "🧠 Inteligencia del jugador"
+  ],
+  "Atualizações": [
+    "Updates",
+    "Novedades"
+  ],
+  "Acompanhe a evolução do Command Center, conheça as novas funcionalidades e veja as próximas etapas planejadas para o portal.": [
+    "Follow the evolution of Command Center, discover new features and upcoming plans for the portal.",
+    "Sigue la evolución de Command Center, conoce las nuevas funciones y los próximos planes del portal."
+  ],
+  "Release Notes": [
+    "Release Notes",
+    "Notas de versión"
+  ],
+  "Confira as funcionalidades, melhorias e mudanças técnicas adicionadas em cada versão do Command Center.": [
+    "See the features, improvements and technical changes introduced in each Command Center release.",
+    "Consulta las funciones, mejoras y cambios técnicos de cada versión de Command Center."
+  ],
+  "Versão atual": [
+    "Current version",
+    "Versión actual"
+  ],
+  "Próximas etapas": [
+    "Next steps",
+    "Próximas etapas"
+  ],
+  "Roadmap": [
+    "Roadmap",
+    "Hoja de ruta"
+  ],
+  "Conheça as fases planejadas para a evolução do Kings of Doom Command Center.": [
+    "Discover the planned phases for the evolution of Kings of Doom Command Center.",
+    "Conoce las fases planificadas para la evolución de Kings of Doom Command Center."
+  ],
+  "Fase": [
+    "Phase",
+    "Fase"
+  ],
+  "Novidade": [
+    "Feature",
+    "Novedad"
+  ],
+  "Melhoria": [
+    "Improvement",
+    "Mejora"
+  ],
+  "Correção": [
+    "Fix",
+    "Corrección"
+  ],
+  "Técnico": [
+    "Technical",
+    "Técnico"
+  ],
+  "Próximo": [
+    "Next",
+    "Próximo"
+  ],
+  "Planejado": [
+    "Planned",
+    "Planificado"
+  ],
+  "Futuro": [
+    "Future",
+    "Futuro"
+  ],
+  "Excelente": [
+    "Excellent",
+    "Excelente"
+  ],
+  "Bom": [
+    "Good",
+    "Bueno"
+  ],
+  "Atenção": [
+    "Needs attention",
+    "Atención"
+  ],
+  "Dados insuficientes": [
+    "Insufficient data",
+    "Datos insuficientes"
+  ],
+  ", com histórico, desempenho coletivo e participação dos jogadores.": [
+    ", with history, clan performance and player participation.",
+    ", con historial, rendimiento colectivo y participación de los jugadores."
+  ],
+  "jogadores inscritos": [
+    "registered players",
+    "jugadores inscritos"
+  ],
+  "clãs no grupo": [
+    "clans in the group",
+    "clanes en el grupo"
+  ],
+  "elegível": [
+    "eligible",
+    "elegible"
+  ],
+  "elegíveis": [
+    "eligible",
+    "elegibles"
+  ],
+  "estrelas": [
+    "stars",
+    "estrellas"
+  ],
+  "Ocultar detalhes": [
+    "Hide details",
+    "Ocultar detalles"
+  ],
+  "Guerras de Clãs": [
+    "Clan Wars",
+    "Guerras de clanes"
+  ],
+  "Vitórias": [
+    "Wins",
+    "Victorias"
+  ],
+  "Derrotas": [
+    "Losses",
+    "Derrotas"
+  ],
+  "Empates": [
+    "Draws",
+    "Empates"
+  ],
+  "Vagas titulares": [
+    "Starting slots",
+    "Plazas titulares"
+  ],
+  "Vagas reservas": [
+    "Reserve slots",
+    "Plazas suplentes"
+  ],
+  "Jogadores elegíveis": [
+    "Eligible players",
+    "Jugadores elegibles"
+  ],
+  "Jogadores no ranking": [
+    "Ranked players",
+    "Jugadores clasificados"
+  ],
+  "Auditoria da classificação contextual dos jogadores elegíveis para a composição competitiva da CWL.": [
+    "Audit of contextual rankings of eligible players for competitive CWL rosters.",
+    "Auditoría de la clasificación contextual de jugadores elegibles para las alineaciones competitivas de CWL."
+  ],
+  "Página de auditoria": [
+    "Audit page",
+    "Página de auditoría"
+  ],
+  "Ranking contextual": [
+    "Contextual ranking",
+    "Clasificación contextual"
+  ],
+  "Cada card apresenta os fatores utilizados para compreender a posição competitiva do jogador.": [
+    "Each card shows factors used to understand the player's competitive position.",
+    "Cada tarjeta presenta los factores utilizados para comprender la posición competitiva del jugador."
+  ],
+  "A posição é definida pela comparação entre os jogadores elegíveis e pelos critérios competitivos estabelecidos pela KODA.": [
+    "Ranking is determined by comparison among eligible players and the competitive criteria established by KODA.",
+    "La posición se determina comparando a los jugadores elegibles y los criterios competitivos establecidos por KODA."
+  ],
+  "Performance competitiva": [
+    "Competitive performance",
+    "Rendimiento competitivo"
+  ],
+  "A classificação utiliza o desempenho competitivo consolidado dentro da janela analisada.": [
+    "Ranking uses consolidated competitive performance within the analyzed period.",
+    "La clasificación utiliza el rendimiento competitivo consolidado en el periodo analizado."
+  ],
+  "Cada critério é apresentado com o valor observado e o requisito correspondente.": [
+    "Each criterion includes the observed value and corresponding requirement.",
+    "Cada criterio presenta el valor observado y el requisito correspondiente."
+  ],
+  "A KODA interpreta o desempenho considerando comparabilidade dos ataques, recuperação de bases e dificuldade dos alvos.": [
+    "KODA interprets performance considering attack comparability, base recovery and target difficulty.",
+    "KODA interpreta el rendimiento considerando la comparabilidad de ataques, la recuperación de bases y la dificultad de objetivos."
+  ],
+  "Mostra o desempenho do jogador nos ataques utilizados pela KODA para comparação competitiva.": [
+    "Shows player performance in attacks used by KODA for competitive comparison.",
+    "Muestra el rendimiento del jugador en los ataques utilizados por KODA para la comparación competitiva."
+  ],
+  "Indica como o jogador respondeu quando atacou bases que já haviam sido enfrentadas anteriormente.": [
+    "Shows how the player performed when attacking previously challenged bases.",
+    "Indica cómo respondió el jugador al atacar bases ya enfrentadas anteriormente."
+  ],
+  "A KODA considera o histórico anterior dos alvos para contextualizar o resultado obtido pelo jogador.": [
+    "KODA considers previous target history to contextualize the player's result.",
+    "KODA considera el historial de los objetivos para contextualizar el resultado del jugador."
+  ],
+  "Indicadores que ajudam a entender o impacto produzido pelo jogador dentro da janela competitiva analisada.": [
+    "Indicators that explain the player's impact during the analyzed competitive period.",
+    "Indicadores que ayudan a entender el impacto del jugador durante el periodo competitivo analizado."
+  ],
+  "A KODA compara o jogador com até dois jogadores imediatamente acima e dois imediatamente abaixo da sua posição. Os valores abaixo mostram os indicadores utilizados para contextualizar a classificação.": [
+    "KODA compares the player with up to two players immediately above and two immediately below. The values show the indicators used to contextualize the ranking.",
+    "KODA compara al jugador con hasta dos jugadores inmediatamente por encima y dos por debajo. Los valores muestran los indicadores utilizados para contextualizar la clasificación."
+  ],
+  "Estes jogadores ocupam posições superiores no ranking.": [
+    "These players rank higher.",
+    "Estos jugadores ocupan posiciones superiores."
+  ],
+  "Estes jogadores ocupam posições inferiores no ranking.": [
+    "These players rank lower.",
+    "Estos jugadores ocupan posiciones inferiores."
+  ],
+  "Este jogador não possui posição na classificação competitiva.": [
+    "This player has no competitive ranking position.",
+    "Este jugador no tiene posición en la clasificación competitiva."
+  ],
+  "Abaixo estão os critérios utilizados pela KODA para determinar a elegibilidade.": [
+    "Below are the criteria used by KODA to determine eligibility.",
+    "A continuación se muestran los criterios que KODA utiliza para determinar la elegibilidad."
+  ],
+  "O jogador passou pelos gates de elegibilidade antes de ser comparado com os demais jogadores elegíveis.": [
+    "The player met the eligibility requirements before being compared with other eligible players.",
+    "El jugador cumplió los requisitos de elegibilidad antes de ser comparado con los demás jugadores elegibles."
+  ],
+  "Quando uma nova temporada começar, esta página será atualizada automaticamente com os clãs participantes, escalações, rodadas, confrontos e classificação.": [
+    "When a new season begins, this page will automatically update with participating clans, rosters, rounds, matchups and standings.",
+    "Cuando comience una nueva temporada, esta página se actualizará automáticamente con los clanes participantes, alineaciones, rondas, enfrentamientos y clasificación."
+  ],
+  "As temporadas anteriores serão preservadas para permitir consultas de classificação, escalações, rodadas, confrontos e desempenho acumulado.": [
+    "Previous seasons will be preserved so standings, rosters, rounds, matchups and cumulative performance can be reviewed.",
+    "Las temporadas anteriores se conservarán para consultar clasificación, alineaciones, rondas, enfrentamientos y rendimiento acumulado."
+  ],
+  "O histórico será disponibilizado em uma próxima etapa da CWL Intelligence.": [
+    "History will be available in an upcoming CWL Intelligence update.",
+    "El historial estará disponible en una próxima actualización de la inteligencia de CWL."
+  ],
+  "Formação sugerida a partir dos jogadores elegíveis e do desempenho competitivo registrado pela KODA nos últimos 30 dias.": [
+    "Suggested roster based on eligible players and competitive performance recorded by KODA in the last 30 days.",
+    "Alineación sugerida según jugadores elegibles y rendimiento competitivo registrado por KODA durante los últimos 30 días."
+  ],
+  "PT — taxa de PT": [
+    "3★ — triple rate",
+    "3★ — tasa de triples"
+  ],
+  "média de estrelas": [
+    "average stars",
+    "media de estrellas"
+  ],
+  "destruição média": [
+    "average destruction",
+    "destrucción media"
+  ],
+  "A classificação considera apenas jogadores aprovados nos critérios competitivos da KODA. Vagas sem jogadores elegíveis permanecem abertas. A decisão final da escalação permanece com a liderança.": [
+    "Ranking considers only players who meet KODA's competitive criteria. Slots without eligible players remain open. Leadership makes the final roster decision.",
+    "La clasificación solo considera jugadores que cumplen los criterios competitivos de KODA. Las plazas sin jugadores elegibles permanecen abiertas. El liderazgo toma la decisión final."
+  ],
+  "Classificação dos jogadores elegíveis para a CWL, acompanhada dos critérios utilizados para determinar a posição de cada jogador e dos motivos que impediram os demais de entrar no ranking.": [
+    "Ranking of eligible CWL players, with criteria used to determine each position and reasons why others did not qualify.",
+    "Clasificación de jugadores elegibles para CWL, con los criterios para determinar cada posición y los motivos por los que otros no entraron."
+  ],
+  "A posição é definida pela comparação entre os jogadores que atenderam aos critérios mínimos de elegibilidade.": [
+    "Position is determined by comparing players who meet minimum eligibility criteria.",
+    "La posición se determina comparando a los jugadores que cumplieron los criterios mínimos de elegibilidad."
+  ],
+  "Jogadores que não aparecem no ranking continuam visíveis para que a liderança possa consultar exatamente quais critérios foram ou não atingidos.": [
+    "Unranked players remain visible so leadership can review which criteria were met or missed.",
+    "Los jugadores que no aparecen en la clasificación siguen visibles para que el liderazgo pueda consultar qué criterios cumplieron."
+  ],
+  "A classificação apresenta a análise competitiva produzida pela KODA. A decisão final sobre titulares, reservas e composição da CWL permanece com a liderança.": [
+    "The ranking presents KODA's competitive analysis. Leadership retains the final decision on starters, reserves and CWL composition.",
+    "La clasificación presenta el análisis competitivo de KODA. El liderazgo mantiene la decisión final sobre titulares, suplentes y composición de CWL."
+  ],
+  "Comparação objetiva com até dois jogadores acima e dois abaixo da posição analisada.": [
+    "Objective comparison with up to two players above and two below the analyzed position.",
+    "Comparación objetiva con hasta dos jugadores por encima y dos por debajo de la posición analizada."
+  ],
+  "A posição é determinada pela comparação hierárquica dos critérios competitivos. Os critérios seguintes são utilizados quando os anteriores não são suficientes para separar os jogadores.": [
+    "Position is determined by hierarchical comparison of competitive criteria. Subsequent criteria are used when earlier ones cannot separate players.",
+    "La posición se determina mediante la comparación jerárquica de criterios competitivos. Se utilizan los siguientes cuando los anteriores no distinguen a los jugadores."
+  ],
+  "O jogador ainda não atingiu a quantidade mínima de ataques necessária para entrar na classificação competitiva.": [
+    "The player has not yet made the minimum number of attacks required for competitive ranking.",
+    "El jugador aún no alcanzó el mínimo de ataques necesario para entrar en la clasificación competitiva."
+  ],
+  "Passe de Temporada": [
+    "Season Pass",
+    "Pase de temporada"
+  ],
+  "Sorteio da CWL": [
+    "CWL draw",
+    "Sorteo de CWL"
+  ],
+  "Sorteio": [
+    "Draw",
+    "Sorteo"
+  ],
+  "Elegibilidade em andamento": [
+    "Eligibility in progress",
+    "Elegibilidad en curso"
+  ],
+  "A lista ainda pode mudar até o encerramento oficial da CWL.": [
+    "The list may change until CWL officially ends.",
+    "La lista puede cambiar hasta el cierre oficial de CWL."
+  ],
+  "12:00 do dia seguinte ao fim da CWL": [
+    "12:00 the day after CWL ends",
+    "12:00 del día siguiente al final de CWL"
+  ],
+  "Horário de Brasília": [
+    "Brasília time",
+    "Hora de Brasilia"
+  ],
+  "Nenhum jogador elegível até o momento": [
+    "No eligible players yet",
+    "Todavía no hay jugadores elegibles"
+  ],
+  "A lista será atualizada conforme as guerras forem encerradas.": [
+    "The list will update as wars end.",
+    "La lista se actualizará conforme terminen las guerras."
+  ],
+  "Evento agendado": [
+    "Scheduled event",
+    "Evento programado"
+  ],
+  "O Passe será sorteado em": [
+    "The pass will be drawn in",
+    "El pase se sorteará en"
+  ],
+  "Dias": [
+    "Days",
+    "Días"
+  ],
+  "Horas": [
+    "Hours",
+    "Horas"
+  ],
+  "Min": [
+    "Min",
+    "Min"
+  ],
+  "Seg": [
+    "Sec",
+    "Seg"
+  ],
+  "A lista foi congelada após o encerramento da CWL e não sofrerá novas alterações.": [
+    "The list was frozen after CWL ended and will not change.",
+    "La lista se congeló tras el final de CWL y no cambiará."
+  ],
+  "Sorteio realizado": [
+    "Draw completed",
+    "Sorteo realizado"
+  ],
+  "Preparando a revelação...": [
+    "Preparing the reveal...",
+    "Preparando la revelación..."
+  ],
+  "O vencedor oficial será revelado em instantes.": [
+    "The official winner will be revealed shortly.",
+    "El ganador oficial se revelará en instantes."
+  ],
+  "Resultado sendo confirmado": [
+    "Confirming result",
+    "Confirmando resultado"
+  ],
+  "Vencedor registrado": [
+    "Winner recorded",
+    "Ganador registrado"
+  ],
+  "🏆 Resultado oficial": [
+    "🏆 Official result",
+    "🏆 Resultado oficial"
+  ],
+  "Elegível": [
+    "Eligible",
+    "Elegible"
+  ],
+  "Participam do sorteio os jogadores que disputaram pelo menos 3 guerras, utilizaram todos os ataques disponíveis e conquistaram 3 estrelas com 100% de destruição em todos eles.": [
+    "Players who participated in at least 3 wars, used all available attacks and earned 3 stars with 100% destruction in every attack qualify for the draw.",
+    "Participan los jugadores que disputaron al menos 3 guerras, usaron todos los ataques disponibles y consiguieron 3 estrellas con 100% de destrucción en todos ellos."
+  ],
+  "A elegibilidade será atualizada conforme as guerras da CWL forem encerradas.": [
+    "Eligibility will update as CWL wars end.",
+    "La elegibilidad se actualizará conforme terminen las guerras de CWL."
+  ],
+  "100% de aproveitamento": [
+    "100% success rate",
+    "100% de efectividad"
+  ],
+  "Preparando cerimônia oficial...": [
+    "Preparing official ceremony...",
+    "Preparando la ceremonia oficial..."
+  ],
+  "🏆 Revelação oficial": [
+    "🏆 Official reveal",
+    "🏆 Revelación oficial"
+  ],
+  "Cerimônia do Passe de Temporada": [
+    "Season Pass ceremony",
+    "Ceremonia del pase de temporada"
+  ],
+  "O vencedor já foi definido e persistido pelo servidor. Esta etapa executa apenas a revelação cinematográfica.": [
+    "The winner has already been determined and saved by the server. This step only performs the cinematic reveal.",
+    "El ganador ya fue definido y guardado por el servidor. Esta etapa solo realiza la revelación cinematográfica."
+  ],
+  "▶ Revelar vencedor": [
+    "▶ Reveal winner",
+    "▶ Revelar ganador"
+  ],
+  "Resultado oficial do sorteio": [
+    "Official draw result",
+    "Resultado oficial del sorteo"
+  ],
+  "Carregando evento do Passe de Temporada...": [
+    "Loading Season Pass event...",
+    "Cargando evento del pase de temporada..."
+  ],
+  "Passe de Temporada indisponível": [
+    "Season Pass unavailable",
+    "Pase de temporada no disponible"
+  ],
+  "Jogadores com desempenho perfeito durante a Liga de Guerras participam automaticamente do sorteio do Passe de Temporada.": [
+    "Players with perfect performance during Clan War Leagues automatically enter the Season Pass draw.",
+    "Los jugadores con rendimiento perfecto durante las ligas de guerras participan automáticamente en el sorteo del pase de temporada."
+  ],
+  "↺ Reiniciar": [
+    "↺ Restart",
+    "↺ Reiniciar"
+  ],
+  "🧪 Ambiente de desenvolvimento": [
+    "🧪 Development environment",
+    "🧪 Entorno de desarrollo"
+  ],
+  "Simulação cinematográfica do Passe": [
+    "Pass ceremony simulation",
+    "Simulación cinematográfica del pase"
+  ],
+  "Teste completo da cerimônia sem alterar o evento oficial, o horário agendado ou o banco de dados.": [
+    "Full ceremony test without changing the official event, scheduled time or database.",
+    "Prueba completa de la ceremonia sin alterar el evento oficial, la hora programada ni la base de datos."
+  ],
+  "▶ Iniciar cerimônia": [
+    "▶ Start ceremony",
+    "▶ Iniciar ceremonia"
+  ],
+  "O sorteio começa em": [
+    "The draw starts in",
+    "El sorteo comienza en"
+  ],
+  "Preparando os participantes...": [
+    "Preparing participants...",
+    "Preparando a los participantes..."
+  ],
+  "Passe de Temporada entregue a": [
+    "Season Pass awarded to",
+    "Pase de temporada entregado a"
+  ],
+  "Resultado apenas de simulação": [
+    "Simulation result only",
+    "Resultado solo de simulación"
+  ],
+  "horário indisponível": [
+    "time unavailable",
+    "hora no disponible"
+  ],
+  "Ataques não usados": [
+    "Unused attacks",
+    "Ataques sin usar"
+  ],
+  "Base ainda não atacada": [
+    "Base not attacked yet",
+    "Base aún sin atacar"
+  ],
+  "Jogador não identificado": [
+    "Unidentified player",
+    "Jugador no identificado"
+  ],
+  "Confronto da rodada": [
+    "Round matchup",
+    "Enfrentamiento de la ronda"
+  ],
+  "Atividade mínima": [
+    "Minimum activity",
+    "Actividad mínima"
+  ],
+  "Média de destruição": [
+    "Average destruction",
+    "Media de destrucción"
+  ],
+  "Provisório": [
+    "Provisional",
+    "Provisional"
+  ],
+  "Inelegível": [
+    "Ineligible",
+    "No elegible"
+  ],
+  "Todos os critérios obrigatórios atendidos": [
+    "All mandatory criteria met",
+    "Todos los criterios obligatorios cumplidos"
+  ],
+  "Triplas comparáveis": [
+    "Comparable triples",
+    "Triples comparables"
+  ],
+  "Taxa de PT comparável": [
+    "Comparable triple rate",
+    "Tasa de triples comparables"
+  ],
+  "Ataques de recuperação": [
+    "Recovery attacks",
+    "Ataques de recuperación"
+  ],
+  "Triplas de recuperação": [
+    "Recovery triples",
+    "Triples de recuperación"
+  ],
+  "Taxa de recuperação": [
+    "Recovery rate",
+    "Tasa de recuperación"
+  ],
+  "Ataques em alvos difíceis": [
+    "Attacks on difficult targets",
+    "Ataques a objetivos difíciles"
+  ],
+  "Média de tentativas anteriores": [
+    "Average previous attempts",
+    "Media de intentos anteriores"
+  ],
+  "Não": [
+    "No",
+    "No"
+  ],
+  "Sim": [
+    "Yes",
+    "Sí"
+  ],
+  "Os principais indicadores gerais estão muito próximos entre os dois jogadores.": [
+    "The main indicators are very close between the two players.",
+    "Los principales indicadores están muy próximos entre los dos jugadores."
+  ],
+  "Clique para visualizar os ataques": [
+    "Click to view attacks",
+    "Haz clic para ver los ataques"
+  ],
+  "Nenhuma Liga de Guerras ativa": [
+    "No active Clan War League",
+    "No hay liga de guerras activa"
+  ],
+  "O clã selecionado não está participando de uma temporada ativa da Liga de Guerras neste momento.": [
+    "The selected clan is not participating in an active Clan War League season right now.",
+    "El clan seleccionado no participa en una temporada activa de ligas de guerras en este momento."
+  ],
+  "Dados da CWL indisponíveis": [
+    "CWL data unavailable",
+    "Datos de CWL no disponibles"
+  ],
+  "O registro de guerras do clã está privado e impede a consulta das informações da temporada.": [
+    "The clan's private war log prevents access to season data.",
+    "El registro de guerras privado impide consultar los datos de la temporada."
+  ],
+  "Configuração da API": [
+    "API configuration",
+    "Configuración de la API"
+  ],
+  "Acesso temporariamente indisponível": [
+    "Access temporarily unavailable",
+    "Acceso temporalmente no disponible"
+  ],
+  "O endereço atual do servidor ainda não está autorizado a consultar os dados da Clash API.": [
+    "The server's current address is not authorized to access Clash API data yet.",
+    "La dirección actual del servidor aún no está autorizada para consultar los datos de la API de Clash."
+  ],
+  "Indisponibilidade temporária": [
+    "Temporary outage",
+    "Indisponibilidad temporal"
+  ],
+  "Não foi possível carregar a CWL": [
+    "Could not load CWL",
+    "No se pudo cargar CWL"
+  ],
+  "Os dados da temporada não puderam ser consultados neste momento. Tente novamente mais tarde.": [
+    "Season data could not be retrieved now. Try again later.",
+    "No se pudieron consultar los datos de la temporada. Inténtalo más tarde."
+  ],
+  "Temos um vencedor": [
+    "We have a winner",
+    "Tenemos un ganador"
+  ],
+  "Sorteio em andamento": [
+    "Draw in progress",
+    "Sorteo en curso"
+  ],
+  "Quem levará o Passe?": [
+    "Who will win the pass?",
+    "¿Quién ganará el pase?"
+  ],
+  "O evento do Passe de Temporada não está disponível.": [
+    "The Season Pass event is unavailable.",
+    "El evento del pase de temporada no está disponible."
+  ],
+  "Não foi possível atualizar o evento do Passe de Temporada.": [
+    "Could not update the Season Pass event.",
+    "No se pudo actualizar el evento del pase de temporada."
+  ],
+  "Fechar animação": [
+    "Close animation",
+    "Cerrar animación"
+  ],
+  "Rever animação do sorteio": [
+    "Replay draw animation",
+    "Repetir animación del sorteo"
+  ],
+  "O clã está na frente considerando estrelas e destruição.": [
+    "The clan is ahead based on stars and destruction.",
+    "El clan va por delante según estrellas y destrucción."
+  ],
+  "O clã ainda consegue assumir a liderança com os ataques restantes.": [
+    "The clan can still take the lead with its remaining attacks.",
+    "El clan aún puede adelantarse con los ataques restantes."
+  ],
+  "Com igualdade nas estrelas, será necessário superar a destruição do adversário.": [
+    "With equal stars, the opponent's destruction must be exceeded.",
+    "Con igualdad de estrellas, será necesario superar la destrucción del rival."
+  ],
+  "Os dois clãs possuem o mesmo número de estrelas e destruição.": [
+    "Both clans have the same stars and destruction.",
+    "Ambos clanes tienen las mismas estrellas y destrucción."
+  ],
+  "Nenhum dos dois clãs realizou ataques neste confronto.": [
+    "Neither clan has attacked in this matchup.",
+    "Ninguno de los clanes ha atacado en este enfrentamiento."
+  ],
+  "Confronto em preparação": [
+    "Matchup in preparation",
+    "Enfrentamiento en preparación"
+  ],
+  "O placar será atualizado quando a batalha começar.": [
+    "The score will update when battle begins.",
+    "El marcador se actualizará cuando comience la batalla."
+  ],
+  "Os dois clãs ainda estão sem ataques.": [
+    "Neither clan has attacked yet.",
+    "Ninguno de los clanes ha atacado aún."
+  ],
+  "Os dois clãs possuem o mesmo resultado.": [
+    "Both clans have the same result.",
+    "Ambos clanes tienen el mismo resultado."
+  ],
+  "Resultado final do confronto.": [
+    "Final match result.",
+    "Resultado final del enfrentamiento."
+  ],
+  "Resultado parcial atualizado pela Clash API.": [
+    "Partial result updated by the Clash API.",
+    "Resultado parcial actualizado por la API de Clash."
+  ],
+  "Não elegível": [
+    "Not eligible",
+    "No elegible"
+  ],
+  "Jogador sem nome": [
+    "Unnamed player",
+    "Jugador sin nombre"
+  ],
+  "O grupo foi formado e as primeiras guerras estão sendo preparadas.": [
+    "The group has been formed and the first wars are in preparation.",
+    "El grupo se ha formado y las primeras guerras se están preparando."
+  ],
+  "A temporada possui uma rodada com batalhas em andamento.": [
+    "The season has a round with battles in progress.",
+    "La temporada tiene una ronda con batallas en curso."
+  ],
+  "Todas as rodadas da temporada foram concluídas.": [
+    "All rounds of the season have ended.",
+    "Todas las rondas de la temporada finalizaron."
+  ],
+  "Participantes do grupo": [
+    "Group participants",
+    "Participantes del grupo"
+  ],
+  "Rodadas já criadas": [
+    "Rounds created",
+    "Rondas creadas"
+  ],
+  "Confrontos consultáveis": [
+    "Available matchups",
+    "Enfrentamientos consultables"
+  ],
+  "✕ Não atingido": [
+    "✕ Not met",
+    "✕ No alcanzado"
+  ],
+  "Escalação confirmada. Os ataques serão liberados quando a batalha começar.": [
+    "Roster confirmed. Attacks will be available when battle starts.",
+    "Alineación confirmada. Los ataques estarán disponibles al comenzar la batalla."
+  ],
+  "Relatório final dos ataques realizados nesta guerra.": [
+    "Final report of attacks made in this war.",
+    "Informe final de los ataques realizados en esta guerra."
+  ],
+  "Acompanhamento atualizado dos jogadores escalados nesta rodada.": [
+    "Updated tracking of players in the roster for this round.",
+    "Seguimiento actualizado de los jugadores alineados en esta ronda."
+  ],
+  "Nenhum jogador realizou ataques até o momento.": [
+    "No players have attacked yet.",
+    "Ningún jugador ha atacado todavía."
+  ],
+  "Todos os jogadores concluíram seus ataques.": [
+    "All players have completed their attacks.",
+    "Todos los jugadores completaron sus ataques."
+  ],
+  "Nenhum jogador realizou seu ataque até o momento.": [
+    "No player has attacked yet.",
+    "Ningún jugador ha realizado su ataque todavía."
+  ],
+  "Todos os jogadores já realizaram seus ataques.": [
+    "All players have attacked.",
+    "Todos los jugadores ya han realizado sus ataques."
+  ],
+  "participação": [
+    "participation",
+    "participación"
+  ],
+  "participações": [
+    "participations",
+    "participaciones"
+  ],
+  "Herói": [
+    "Hero",
+    "Héroe"
+  ],
+  "Resumo": [
+    "Summary",
+    "Resumen"
+  ],
+  "Mapa": [
+    "Map",
+    "Mapa"
+  ],
+  "1 ataque restante": [
+    "1 attack remaining",
+    "1 ataque restante"
+  ],
+  "2 ataques restantes": [
+    "2 attacks remaining",
+    "2 ataques restantes"
+  ],
+  "Confronto empatado": [
+    "Matchup tied",
+    "Enfrentamiento empatado"
+  ],
+  "Aguardando os primeiros ataques": [
+    "Waiting for first attacks",
+    "Esperando los primeros ataques"
+  ],
+  "derrota confirmada · máximo": [
+    "confirmed defeat · maximum",
+    "derrota confirmada · máximo"
+  ],
+  "está na frente": [
+    "is ahead",
+    "va por delante"
+  ],
+  "venceu": [
+    "won",
+    "ganó"
+  ],
+  "ainda pode vencer · precisa de": [
+    "can still win · needs",
+    "aún puede ganar · necesita"
+  ],
+  "ainda pode empatar · precisa de": [
+    "can still draw · needs",
+    "aún puede empatar · necesita"
+  ],
+  "destruição": [
+    "destruction",
+    "destrucción"
+  ],
+  "ainda possui ataques e a meta pode mudar.": [
+    "still has attacks and the target may change.",
+    "aún tiene ataques y el objetivo puede cambiar."
+  ],
+  "Atualizações do Kings of Doom Command Center": [
+    "Kings of Doom Command Center updates",
+    "Novedades de Kings of Doom Command Center"
+  ],
+  "Histórico de versões e roadmap do Kings of Doom Command Center.": [
+    "Release history and roadmap of Kings of Doom Command Center.",
+    "Historial de versiones y hoja de ruta de Kings of Doom Command Center."
+  ],
+  "Arquivo original em português": [
+    "Original archive in Portuguese",
+    "Archivo original en portugués"
+  ],
+  "Temporada encerrada": [
+    "Season ended",
+    "Temporada finalizada"
+  ],
+  "Acesso restrito": [
+    "Restricted access",
+    "Acceso restringido"
+  ],
+  "participantes confirmados": [
+    "confirmed participants",
+    "participantes confirmados"
+  ],
+  "jogador elegível até o momento": [
+    "eligible player so far",
+    "jugador elegible hasta el momento"
+  ],
+  "jogadores elegíveis até o momento": [
+    "eligible players so far",
+    "jugadores elegibles hasta el momento"
+  ],
+  "Os dois clãs terminaram com o mesmo resultado.": [
+    "Both clans finished with the same result.",
+    "Ambos clanes terminaron con el mismo resultado."
+  ],
+  "Histórico da CWL e perfis dos clãs": [
+    "CWL history and clan profiles",
+    "Historial de CWL y perfiles de clanes"
+  ],
+  "As edições arquivadas da CWL ganharam detalhes por rodada e acesso ao resultado do Passe de Temporada. O rodapé também ganhou atalhos para abrir os clãs no jogo.": [
+    "Archived CWL seasons now include round details and access to the Season Pass result. Footer shortcuts also open clans in the game.",
+    "Las ediciones archivadas de CWL ahora incluyen detalles por ronda y acceso al resultado del pase de temporada. El pie de página también ofrece accesos directos a los clanes en el juego."
+  ],
+  "Promoções e rebaixamentos por edição da CWL": [
+    "Promotion and relegation by CWL season",
+    "Ascensos y descensos por edición de CWL"
+  ],
+  "A classificação histórica usa a liga disputada em cada edição e aplica os cortes vigentes naquela data, incluindo as regras temporárias de 2026 e a mudança de outubro.": [
+    "Historical standings use the league played in each season and apply the thresholds in effect on that date, including temporary 2026 rules and the October change.",
+    "La clasificación histórica usa la liga disputada en cada edición y aplica los cortes vigentes en esa fecha, incluidas las reglas temporales de 2026 y el cambio de octubre."
+  ],
+  "Rodadas e confrontos das edições arquivadas": [
+    "Archived season rounds and matchups",
+    "Rondas y enfrentamientos de las ediciones archivadas"
+  ],
+  "O histórico mostra o placar por rodada e dá acesso aos confrontos preservados, com os ataques e resultados dos jogadores. O link de volta mantém a edição selecionada.": [
+    "History shows scores by round and opens saved matchups with player attacks and results. The back link preserves the selected season.",
+    "El historial muestra el marcador por ronda y permite acceder a los enfrentamientos guardados con ataques y resultados de jugadores. El enlace de regreso mantiene la edición seleccionada."
+  ],
+  "Vencedores do Passe de Temporada no histórico": [
+    "Season Pass winners in history",
+    "Ganadores del pase de temporada en el historial"
+  ],
+  "Cada edição exibe o vencedor oficial registrado para aquele clã. Quando a lista original de participantes foi preservada, também é possível rever a animação do sorteio.": [
+    "Each season shows the clan's recorded official winner. If the original participant list was saved, the draw animation can also be replayed.",
+    "Cada edición muestra el ganador oficial registrado para ese clan. Si se guardó la lista original de participantes, también se puede repetir la animación del sorteo."
+  ],
+  "Perfis dos clãs no rodapé": [
+    "Clan profiles in the footer",
+    "Perfiles de clanes en el pie de página"
+  ],
+  "Os botões compactos de K.O.D. e K.O.D.rec exibem o brasão e a liga atual da CWL e abrem os perfis no Clash of Clans. O rodapé se adapta a telas menores.": [
+    "Compact K.O.D. and K.O.D.rec buttons display the badge and current CWL league and open profiles in Clash of Clans. The footer adapts to smaller screens.",
+    "Los botones compactos de K.O.D. y K.O.D.rec muestran el escudo y la liga actual de CWL y abren los perfiles en Clash of Clans. El pie de página se adapta a pantallas más pequeñas."
+  ],
+  "Ícone da liga atual no painel do clã": [
+    "Current league icon on the clan dashboard",
+    "Icono de la liga actual en el panel del clan"
+  ],
+  "O painel inicial mostra o ícone ao lado do nome da liga da CWL, de acordo com a divisão atual de cada clã.": [
+    "The home dashboard displays the icon next to the CWL league name, according to each clan's current division.",
+    "El panel de inicio muestra el icono junto al nombre de la liga de CWL, según la división actual de cada clan."
+  ],
+  "Recrutamento e convocação da CWL": [
+    "Recruitment and CWL call-ups",
+    "Reclutamiento y convocatoria de CWL"
+  ],
+  "O site ganhou um contato direto para recrutamento e uma ordem sugerida para preencher vagas na CWL com base no desempenho competitivo.": [
+    "The site now offers direct recruitment contact and a suggested order for filling CWL vacancies based on competitive performance.",
+    "El sitio ahora ofrece un contacto directo de reclutamiento y un orden sugerido para cubrir plazas de CWL según el rendimiento competitivo."
+  ],
+  "Recrutamento pelo WhatsApp": [
+    "Recruitment via WhatsApp",
+    "Reclutamiento por WhatsApp"
+  ],
+  "O botão Quero entrar está na navegação do desktop e do celular. Ele abre o contato de recrutamento com uma mensagem pronta que identifica o site como origem.": [
+    "The Join us button is available in desktop and mobile navigation. It opens the recruitment contact with a prefilled message identifying the website as the source.",
+    "El botón Quiero entrar está disponible en la navegación de escritorio y móvil. Abre el contacto de reclutamiento con un mensaje preparado que identifica el sitio como origen."
+  ],
+  "Contatos da KODA padronizados": [
+    "Standardized KODA contact links",
+    "Contactos de KODA estandarizados"
+  ],
+  "A página da assistente usa a marca KODA no feminino e botões com o ícone oficial do WhatsApp. O botão Conhecer a KODA abre a conversa com a assistente.": [
+    "The assistant page uses feminine branding for KODA and buttons with the official WhatsApp icon. The Meet KODA button opens a conversation with the assistant.",
+    "La página de la asistente utiliza la marca KODA en femenino y botones con el icono oficial de WhatsApp. El botón Conocer a KODA abre una conversación con la asistente."
+  ],
+  "Ordem de convocação para vagas na CWL": [
+    "Call-up order for CWL vacancies",
+    "Orden de convocatoria para plazas de CWL"
+  ],
+  "O card Fora da escalação sugerida apresenta primeiro os elegíveis sem vaga e organiza os demais por tamanho da amostra e desempenho competitivo dentro de cada grupo. A liderança pode consultar as métricas e os requisitos que faltaram antes de decidir.": [
+    "The Outside the suggested roster card lists eligible players without a slot first and organizes others by sample size and competitive performance within each group. Leadership can review metrics and unmet requirements before deciding.",
+    "La tarjeta Fuera de la alineación sugerida muestra primero a los elegibles sin plaza y organiza al resto por tamaño de muestra y rendimiento competitivo dentro de cada grupo. El liderazgo puede consultar métricas y requisitos no alcanzados antes de decidir."
+  ],
+  "Diferenças de destruição no comparativo da CWL": [
+    "Destruction differences in CWL comparisons",
+    "Diferencias de destrucción en la comparación de CWL"
+  ],
+  "A análise individual mostra a diferença de destruição média na escala correta de pontos percentuais.": [
+    "Individual analysis displays differences in average destruction on the correct percentage-point scale.",
+    "El análisis individual muestra la diferencia de destrucción media en la escala correcta de puntos porcentuales."
+  ],
+  "Arsenal do jogador e Jogos do Clã": [
+    "Player Arsenal and Clan Games",
+    "Arsenal del jugador y juegos del clan"
+  ],
+  "O perfil do jogador ganha a aba de Equipes e um Arsenal completo. K.O.D. e K.O.D.rec passam a contar com uma rotina mensal para os Jogos do Clã.": [
+    "Player profiles gain a Squads tab and complete Arsenal. K.O.D. and K.O.D.rec now have a monthly Clan Games routine.",
+    "El perfil del jugador incorpora una pestaña de escuadras y un arsenal completo. K.O.D. y K.O.D.rec ahora cuentan con una rutina mensual para los juegos del clan."
+  ],
+  "Equipes no Arsenal": [
+    "Squads in the Arsenal",
+    "Escuadras en el arsenal"
+  ],
+  "A nova aba reúne as Equipes (Squads), com ícones próprios e indicação do nível ou do estado bloqueado.": [
+    "The new tab groups squads with individual icons and indicates their level or locked status.",
+    "La nueva pestaña reúne las escuadras con iconos propios e indica su nivel o estado bloqueado."
+  ],
+  "Coleções completas em três idiomas": [
+    "Complete collections in three languages",
+    "Colecciones completas en tres idiomas"
+  ],
+  "As sete categorias exibem os itens do catálogo, inclusive os ainda bloqueados. Os nomes acompanham o idioma do site em português, inglês e espanhol.": [
+    "All seven categories display catalogue items, including locked ones. Names match the site language in Portuguese, English and Spanish.",
+    "Las siete categorías muestran los artículos del catálogo, incluidos los bloqueados. Los nombres siguen el idioma del sitio en portugués, inglés y español."
+  ],
+  "Portal Portátil, Machado Nevado e Feitiço Heroico": [
+    "Portable Portal, Blizzard Axe and Heroic Spell",
+    "Portal portátil, hacha nevada y hechizo heroico"
+  ],
+  "O Arsenal inclui os novos assets e exibe o Machado Nevado entre os equipamentos lendários, antes dos épicos e comuns.": [
+    "The Arsenal includes the new assets and shows the Blizzard Axe among legendary equipment, before epic and common items.",
+    "El arsenal incluye los nuevos recursos y muestra el hacha nevada entre el equipamiento legendario, antes del épico y común."
+  ],
+  "Centro de Vila 19 nos cards": [
+    "Town Hall 19 on cards",
+    "Ayuntamiento 19 en tarjetas"
+  ],
+  "O ícone do CV19 recebeu ajustes de tamanho e centralização nos cards de jogadores.": [
+    "The TH19 icon has improved sizing and centering in player cards.",
+    "El icono de ayuntamiento 19 recibió ajustes de tamaño y centrado en las tarjetas de jugadores."
+  ],
+  "Rotina mensal dos Jogos do Clã": [
+    "Monthly Clan Games routine",
+    "Rutina mensual de los juegos del clan"
+  ],
+  "O site agenda referências antes da abertura, coleta pontuações a cada 15 minutos e reconcilia o resultado antes de arquivar. A primeira validação completa está prevista para a edição de dezembro.": [
+    "The site schedules baselines before opening, collects scores every 15 minutes and reconciles results before archiving. The first full validation is planned for the December edition.",
+    "El sitio programa referencias antes de la apertura, recoge puntuaciones cada 15 minutos y concilia los resultados antes de archivar. La primera validación completa está prevista para la edición de diciembre."
+  ],
+  "restante": [
+    "remaining",
+    "restante"
+  ],
+  "restantes": [
+    "remaining",
+    "restantes"
+  ],
+  "Prep": [
+    "Prep",
+    "Prep."
+  ],
+  "TH": [
+    "TH",
+    "Ay."
+  ],
+  "Command Center": [
+    "Command Center",
+    "Centro de mando"
+  ],
+  "CWL Intelligence": [
+    "CWL Intelligence",
+    "Inteligencia de CWL"
+  ],
+  "KODA Competitive Intelligence": [
+    "KODA Competitive Intelligence",
+    "Inteligencia competitiva de KODA"
+  ],
+  "CWL Command Center": [
+    "CWL Command Center",
+    "Centro de mando de CWL"
+  ]
+}

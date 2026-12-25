@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 02/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.8.0
@@ -145,7 +145,7 @@ export function CwlUnavailableState({
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={`/${locale}`}
-                  className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
+                  data-kod-shine className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
                 >
                   <UiText value="Voltar ao painel" />
                 </Link>

@@ -2742,3 +2742,23 @@ Priorizar diagnóstico de /grupos, comunicados e coletor Facebook, um módulo po
 ## Política de documentação
 
 Priorizar ROADMAP.md (prioridades), SPRINT-BRIEF.md (escopo ativo), DEVELOPMENT-GUIDELINES.md (regras), INCIDENTS.md (evidências e causas), RELEASES.md (entregas) e documentos técnicos consolidados por módulo, como ANNOUNCEMENTS.md. Evitar novos arquivos por RC; consolidar gradualmente os existentes após verificar conteúdo, referências e histórico Git. Não apagar arquivos automaticamente. Registrar a metodologia de diagnóstico nas diretrizes quando a sprint correspondente for aberta.
+
+---
+
+# Command Center — Atualização de 25/12/2026
+
+**Status:** Implementação local concluída; integração e homologação em produção pendentes.
+
+## Motor visual e manutenção
+
+- [x] Consolidar alterações locais de CWL e rastreamento.
+- [x] Auditar autoria, cabeçalhos e comentários do inventário original de 248 arquivos.
+- [x] Implementar motor visual compartilhado e integrar a landing da KODA.
+- [x] Validar TypeScript e build de produção após H.4.
+- [ ] Integrar a branch de manutenção ao GitHub e publicar exclusivamente o Command Center na VPS.
+- [ ] Homologar Spotlight, Scroll Reveal, navegação, responsividade e acessibilidade em produção; ajustar conforme evidências.
+- [ ] Avaliar integração operacional do predicado de elegibilidade de coleta em intervenção própria.
+
+## Continuidade
+
+Preservar as pendências anteriores de localização do histórico de novidades, roadmap público e PNGs. Este adendo trata exclusivamente do site e não altera as prioridades, versões ou operação do bot KODA.

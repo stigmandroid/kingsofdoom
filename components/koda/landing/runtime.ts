@@ -81,31 +81,9 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   const $$ = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(root.querySelectorAll<T>(selector));
   const listen = (target: EventTarget, type: string, handler: EventListener) => target.addEventListener(type, handler, { signal });
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  let observer: IntersectionObserver | undefined;
   let interval: ReturnType<typeof setInterval> | undefined;
   let copyTimer: ReturnType<typeof setTimeout> | undefined;
   let savedOverflow: string | null = null;
-
-  if (!reduced.matches && matchMedia("(pointer:fine)").matches) {
-    $$(".plan,.feature").forEach(card => listen(card, "pointermove", event => {
-      const e = event as PointerEvent;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--mx", e.clientX - bounds.left + "px");
-      card.style.setProperty("--my", e.clientY - bounds.top + "px");
-    }));
-  }
-  if (!reduced.matches && "IntersectionObserver" in window) {
-    observer = new IntersectionObserver(items => items.forEach(item => {
-      if (item.isIntersecting) {
-        item.target.classList.add("is-visible");
-        observer?.unobserve(item.target);
-      }
-    }), { threshold: .08 });
-    $$(".section-head,.feature,.plan,.lab-carousel,.lab-quick,.integrity .content,.steps").forEach(el => {
-      el.classList.add("reveal-pending");
-      observer?.observe(el);
-    });
-  }
 
   // Search and categories. Text is assigned with textContent, never interpolated markup.
   const filters = $("#filters"), list = $("#cmds"), query = $<HTMLInputElement>("#query");
@@ -417,11 +395,9 @@ export function mountKodaLanding(root: HTMLElement, locale: Locale, content: Lan
   return () => {
     lifecycle.abort();
     cancelQuery(); clearLive();
-    observer?.disconnect();
     clearInterval(interval);
     clearTimeout(copyTimer);
     if (dialog.open) dialog.close();
     restoreOverflow();
-    $$(".reveal-pending").forEach(el => el.classList.remove("reveal-pending", "is-visible"));
   };
 }

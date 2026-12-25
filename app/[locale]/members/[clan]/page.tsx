@@ -13,7 +13,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 16/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.0
@@ -83,7 +83,7 @@ export default async function MembersPage({ params }: MembersPageProps) {
 
   return (
     <main className="min-h-screen bg-slate-950 pb-12 text-white">
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto w-full max-w-[1600px] px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">
             Command Center

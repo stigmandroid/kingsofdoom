@@ -26,7 +26,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 23/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.1
@@ -48,7 +48,7 @@ const numberFormatter = new Intl.NumberFormat("pt-BR");
 export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
   if (!history || history.seasonsParticipated === 0) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
+      <div data-kod-spotlight className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-400">
           CWL
         </p>
@@ -65,7 +65,7 @@ export function PlayerCwlHistoryPanel({ history }: PlayerCwlHistoryPanelProps) {
   }
 
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
+    <div data-kod-spotlight className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4 sm:p-5">
       <div>
         <p className="text-[10px] font-black uppercase tracking-[0.18em] text-sky-400">
           CWL

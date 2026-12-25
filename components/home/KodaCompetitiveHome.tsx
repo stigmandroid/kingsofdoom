@@ -26,7 +26,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 20/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 1.1.0
@@ -153,7 +153,7 @@ export function KodaCompetitiveHome({
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <section className="relative isolate select-none overflow-hidden border-b border-slate-800 bg-slate-950">
+      <section data-kod-ambient className="relative isolate select-none overflow-hidden border-b border-slate-800 bg-slate-950">
         {/* Atmosfera geral */}
 
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(245,158,11,0.12),transparent_28%),radial-gradient(circle_at_16%_45%,rgba(127,29,29,0.12),transparent_30%),radial-gradient(circle_at_84%_45%,rgba(30,41,59,0.55),transparent_32%)]" />
@@ -163,7 +163,7 @@ export function KodaCompetitiveHome({
         </div>
 
         <div className="relative mx-auto min-h-[680px] w-full overflow-hidden px-4 sm:min-h-[760px] sm:px-6 lg:min-h-[820px] lg:px-8">
-          <div className="pointer-events-none absolute bottom-[-12px] left-[-112px] z-10 w-[330px] sm:bottom-[-18px] sm:left-[-70px] sm:w-[430px] lg:bottom-[-26px] lg:left-[-45px] lg:w-[560px] xl:left-0 xl:w-[620px]">
+          <div data-kod-character="left" className="pointer-events-none absolute bottom-[-12px] left-[-112px] z-10 w-[330px] sm:bottom-[-18px] sm:left-[-70px] sm:w-[430px] lg:bottom-[-26px] lg:left-[-45px] lg:w-[560px] xl:left-0 xl:w-[620px]">
             <Image
               src="/koda-home.png"
               alt="KODA"
@@ -174,7 +174,7 @@ export function KodaCompetitiveHome({
             />
           </div>
 
-          <div className="pointer-events-none absolute bottom-0 right-[-112px] z-10 w-[330px] sm:right-[-70px] sm:w-[430px] lg:bottom-[-2px] lg:right-[-45px] lg:w-[560px] xl:right-0 xl:w-[620px]">
+          <div data-kod-character="right" className="pointer-events-none absolute bottom-0 right-[-112px] z-10 w-[330px] sm:right-[-70px] sm:w-[430px] lg:bottom-[-2px] lg:right-[-45px] lg:w-[560px] xl:right-0 xl:w-[620px]">
             <Image
               src="/king-home.png"
               alt="King"
@@ -194,7 +194,7 @@ export function KodaCompetitiveHome({
               </div>
 
               <div className="relative mt-[-4px] flex h-[170px] w-[170px] -translate-y-8 items-center justify-center sm:mt-7 sm:h-[220px] sm:w-[220px] sm:translate-y-0 lg:h-[250px] lg:w-[250px]">
-                <div className="absolute inset-0 animate-pulse rounded-full bg-amber-400/20 blur-[70px]" />
+                <div className="absolute inset-0 motion-safe:animate-pulse rounded-full bg-amber-400/20 blur-[70px]" />
 
                 <div className="absolute inset-2 rounded-full border border-amber-400/20 shadow-[0_0_70px_rgba(245,158,11,0.20)]" />
 
@@ -209,7 +209,7 @@ export function KodaCompetitiveHome({
                   height={260}
                   priority
                   unoptimized
-                  className="relative z-10 h-auto w-[145px] animate-[kodFloat_4s_ease-in-out_infinite] object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] sm:w-[185px] lg:w-[205px]"
+                  className="relative z-10 h-auto w-[145px] motion-safe:animate-[kodFloat_4s_ease-in-out_infinite] object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] sm:w-[185px] lg:w-[205px]"
                 />
               </div>
             </div>
@@ -258,7 +258,7 @@ export function KodaCompetitiveHome({
           <div className="grid items-stretch gap-4 lg:grid-cols-2">
             {/* Guerra agora */}
 
-            <div className="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+            <div data-kod-reveal data-kod-spotlight data-kod-glow className="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
               <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
                 {t("warNow")}
               </p>
@@ -353,7 +353,7 @@ export function KodaCompetitiveHome({
 
             {/* Informações do clã */}
 
-            <div className="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+            <div data-kod-reveal data-kod-spotlight data-kod-glow className="flex h-full flex-col rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
               <div>
                 <div className="flex items-start justify-between gap-4">
                   <p className="text-[10px] font-black uppercase tracking-[0.25em] text-amber-400">
@@ -465,7 +465,7 @@ export function KodaCompetitiveHome({
             </div>
           </div>
 
-          <div className="relative mt-8 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 p-5 shadow-[0_0_40px_rgba(251,191,36,0.06)] sm:p-7">
+          <div data-kod-reveal data-kod-spotlight data-kod-glow className="relative mt-8 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 p-5 shadow-[0_0_40px_rgba(251,191,36,0.06)] sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"
@@ -543,7 +543,7 @@ export function KodaCompetitiveHome({
       <section>
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="grid gap-6 lg:grid-cols-2">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
+            <div data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
                 {t("criteria")}
               </p>
@@ -576,7 +576,7 @@ export function KodaCompetitiveHome({
               </p>
             </div>
 
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
+            <div data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6">
               <p className="text-xs font-black uppercase tracking-[0.25em] text-amber-400">
                 {t("need")}
               </p>
@@ -611,7 +611,7 @@ export function KodaCompetitiveHome({
             </div>
           </div>
 
-          <div className="mt-6 rounded-3xl border border-slate-800 bg-slate-900/30 p-6">
+          <div data-kod-reveal className="mt-6 rounded-3xl border border-slate-800 bg-slate-900/30 p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">
@@ -677,7 +677,7 @@ function UnallocatedPlayers({
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 
   return (
-    <details className="relative mt-6 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 shadow-[0_0_40px_rgba(251,191,36,0.06)]">
+    <details data-kod-reveal className="relative mt-6 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 shadow-[0_0_40px_rgba(251,191,36,0.06)]">
       <summary className="cursor-pointer px-5 py-4 text-lg font-bold text-white sm:px-7">
         <span
           aria-hidden="true"

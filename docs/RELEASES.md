@@ -1,6 +1,22 @@
 # RELEASES — Kings of Doom Command Center
 
-Histórico oficial de versões. Atualizado em 23/12/2026. A v1.4.0 é candidata à publicação; build local aprovado, deploy não confirmado.
+Histórico oficial de versões. Atualizado em 25/12/2026. A v1.5.0 é candidata à publicação; build local aprovado, deploy não confirmado.
+
+---
+
+## v1.5.0 — Shared Visual Experience & Source Maintenance
+
+Data de preparação: 2026-12-25
+
+Candidata à publicação. Consolidação da linguagem visual do Command Center e manutenção da documentação técnica do código-fonte.
+
+- **Motor visual compartilhado** (Técnico): Centralização dos efeitos em components/effects, incluindo a landing institucional da KODA, com remoção do controle independente de revelação e Spotlight.
+- **Identidade visual do portal** (Melhoria): Iluminação ambiental, partículas, profundidade, reflexos luminosos e revelação progressiva aplicados às superfícies selecionadas do portal.
+- **Entrada dos personagens** (Melhoria): Entrada lateral animada da KODA e do Lúcifer na Home, aprovada visualmente em ambiente local.
+- **Auditoria do código-fonte** (Técnico): Revisão de 248 arquivos no inventário original, padronização de autoria e revisão direcionada de cabeçalhos e comentários.
+- **CWL e rastreamento** (Técnico): Consolidação de ajustes anteriores no tratamento de respostas da API e no predicado de elegibilidade de coleta. A integração operacional desse predicado ainda requer avaliação específica.
+- **Validação local** (Técnico): TypeScript e build de produção do Next.js 16.2.11 aprovados após a unificação H.4, com geração de 66 páginas estáticas.
+- **Homologação em produção** (Técnico): Publicação e verificação visual do motor unificado ainda pendentes, especialmente Spotlight, revelação durante a rolagem, responsividade e movimento reduzido.
 
 ---
 

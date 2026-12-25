@@ -49,7 +49,7 @@ export async function Hero({ clan, warRoomHref }: HeroProps) {
   const t = await getTranslations("Hero");
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-800 bg-slate-950">
+    <section data-kod-ambient className="relative overflow-hidden border-b border-slate-800 bg-slate-950">
       {/* Iluminação de fundo */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_45%,rgba(245,158,11,0.14),transparent_32%),radial-gradient(circle_at_20%_30%,rgba(30,41,59,0.75),transparent_38%)]" />
 
@@ -87,6 +87,7 @@ export async function Hero({ clan, warRoomHref }: HeroProps) {
 
           <div className="mt-10 flex flex-wrap gap-4">
             <Link
+              data-kod-shine
               href={warRoomHref}
               className="inline-flex items-center justify-center rounded-xl bg-amber-400 px-6 py-3.5 font-black text-slate-950 transition hover:-translate-y-0.5 hover:bg-amber-300"
             >
@@ -94,6 +95,7 @@ export async function Hero({ clan, warRoomHref }: HeroProps) {
             </Link>
 
             <a
+              data-kod-shine
               href="#visao-geral"
               className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:border-slate-500 hover:bg-slate-900"
             >
@@ -120,7 +122,7 @@ export async function Hero({ clan, warRoomHref }: HeroProps) {
           {/*
            * Brilho principal atrás do logotipo.
            */}
-          <div className="absolute h-72 w-72 animate-pulse rounded-full bg-amber-400/20 blur-[90px] sm:h-96 sm:w-96" />
+          <div className="absolute h-72 w-72 motion-safe:animate-pulse rounded-full bg-amber-400/20 blur-[90px] sm:h-96 sm:w-96" />
 
           {/*
            * Halo secundário para reforçar o efeito Command Center.
@@ -143,7 +145,7 @@ export async function Hero({ clan, warRoomHref }: HeroProps) {
               width={420}
               height={420}
               preload
-              className="relative h-auto w-[320px] max-w-none animate-[kodFloat_4s_ease-in-out_infinite] object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] sm:w-[380px]"
+              className="relative h-auto w-[320px] max-w-none motion-safe:animate-[kodFloat_4s_ease-in-out_infinite] object-contain drop-shadow-[0_0_24px_rgba(245,158,11,0.35)] sm:w-[380px]"
             />
           </div>
         </div>

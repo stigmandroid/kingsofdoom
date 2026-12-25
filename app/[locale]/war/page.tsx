@@ -101,7 +101,7 @@ export default async function WarPage({ params }: WarPageProps) {
        * O WarOverview continuará responsável pelo placar,
        * estados de erro e informações resumidas da guerra.
        */}
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 pb-4 pt-12 sm:px-6 lg:px-8">
           <Link
             href={`/${locale}`}
@@ -140,7 +140,7 @@ export default async function WarPage({ params }: WarPageProps) {
        * Ela deixa claro o escopo futuro sem implementar funcionalidades
        * incompletas nesta entrega.
        */}
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
           <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.25em] text-amber-300">

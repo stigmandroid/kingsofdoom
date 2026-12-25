@@ -53,9 +53,13 @@ export function StatCard({
   const classes = accentClasses[accent];
 
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-6 transition duration-300 hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900">
+    <article
+      data-kod-reveal
+      data-kod-spotlight
+      data-kod-glow
+      className="group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 p-6 transition duration-300 motion-safe:hover:-translate-y-1 hover:border-slate-700 hover:bg-slate-900">
       <div
-        className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl transition duration-300 group-hover:scale-125 ${classes.glow}`}
+        className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full blur-3xl transition duration-300 motion-safe:group-hover:scale-125 ${classes.glow}`}
       />
 
       <div className="relative">
@@ -81,7 +85,7 @@ export function StatCard({
 
         <div className="mt-6 flex items-center gap-2 text-sm font-bold text-slate-300">
           <span>Ver detalhes</span>
-          <span className="transition group-hover:translate-x-1">→</span>
+          <span className="transition motion-safe:group-hover:translate-x-1">→</span>
         </div>
       </div>
     </article>

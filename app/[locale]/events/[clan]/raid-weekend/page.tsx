@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 26/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.2
@@ -140,7 +140,7 @@ export default async function RaidWeekendRankingPage({
          * ==================================================
          */}
 
-        <section className="mt-6">
+        <section data-kod-reveal data-kod-ambient className="mt-6">
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             <SummaryMetric
               label="Capital Gold"
@@ -170,7 +170,7 @@ export default async function RaidWeekendRankingPage({
          * ==================================================
          */}
 
-        <section className="mt-6">
+        <section data-kod-reveal data-kod-ambient className="mt-6">
           <div className="overflow-hidden rounded-2xl border border-slate-800">
             <div className="grid grid-cols-[26px_minmax(0,1fr)_54px_70px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[42px_minmax(0,1fr)_90px_110px] sm:gap-3 sm:px-3 sm:text-[9px]">
               <span>#</span>

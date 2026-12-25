@@ -159,14 +159,14 @@ export async function Footer({ locale }: FooterProps) {
             >
               <Link
                 href={`/${locale}/releases`}
-                className="text-slate-400 transition hover:text-amber-300"
+                data-kod-nav-shine className="text-slate-400 transition hover:text-amber-300"
               >
                 {t("releases")}
               </Link>
 
               <a
                 href={`/${locale}/releases#roadmap`}
-                className="text-slate-400 transition hover:text-amber-300"
+                data-kod-nav-shine className="text-slate-400 transition hover:text-amber-300"
               >
                 {t("roadmap")}
               </a>

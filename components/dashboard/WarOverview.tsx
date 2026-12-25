@@ -304,7 +304,7 @@ export function WarOverview({
     return (
       <section className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
+          <div data-kod-ambient data-kod-spotlight className="rounded-3xl border border-slate-800 bg-slate-900/60 p-6 sm:p-8">
             <p className="text-sm font-bold uppercase tracking-[0.28em] text-red-400">
               <UiText value="Sala de Guerra" />
             </p>

@@ -170,6 +170,8 @@ export default function ReleasesPage() {
             return (
               <article
                 key={release.version}
+                data-kod-reveal
+                data-kod-spotlight
                 className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 shadow-xl shadow-black/10"
               >
                 {/*
@@ -283,6 +285,8 @@ export default function ReleasesPage() {
               return (
                 <article
                   key={phase.phase}
+                  data-kod-reveal
+                  data-kod-spotlight
                   className="overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70"
                 >
                   <div className="border-b border-slate-800 p-6 sm:p-8">

@@ -194,6 +194,7 @@
   overflow: hidden;
   pointer-events: none;
   z-index: 2;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
 }
 
 .kod-site-aura {
@@ -209,7 +210,7 @@
   height: 380px;
   top: -180px;
   right: -120px;
-  background: rgba(196, 161, 91, .15);
+  background: rgba(196, 161, 91, .08);
 }
 
 .kod-site-aura-secondary {
@@ -217,7 +218,7 @@
   height: 320px;
   top: 200px;
   left: -220px;
-  background: rgba(237, 188, 100, .10);
+  background: rgba(237, 188, 100, .05);
   animation-delay: -4s;
 }
 
@@ -508,13 +509,25 @@
 
 
 /* Raios cinematográficos reutilizados na atmosfera das demais rotas. */
-.kod-site-beams {
-  position: absolute; inset: -50% -20%; pointer-events: none;
-  background: conic-gradient(from 205deg at 75% 55%, transparent 0 14deg, #ffb24e17 19deg, transparent 25deg 42deg, #f0ad5f1b 48deg, transparent 55deg 74deg, #ff5b3420 80deg, transparent 87deg 360deg);
-  filter: blur(12px);
-  animation: kodaLanding-kodaBeams 9s ease-in-out infinite alternate;
-}
+
 @media (prefers-reduced-motion: reduce) {
-  .kod-site-beams { animation: none; }
   .kod-effects-root [data-kod-reveal-state] { opacity: 1; animation: none; translate: none; }
+}
+
+/* Continuous ambient light and shared interaction refinements. */
+.kod-effects-root [data-kod-ambient]::after {
+  background: radial-gradient(ellipse at 75% 35%, rgba(237,188,100,.09), transparent 58%);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 55%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .kod-effects-root [data-kod-reveal-state="visible"] {
+    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .kod-effects-root [data-kod-spotlight]:not(.koda-landing *)::before {
+    background: radial-gradient(260px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.25), rgba(237,188,100,.10) 40%, transparent 85%);
+  }
+  [data-kod-nav-shine]:hover, [data-kod-nav-shine]:focus-visible {
+    color: #f5c46b;
+    text-shadow: 0 0 9px #edbc64, 0 0 20px #edbc6480;
+  }
 }

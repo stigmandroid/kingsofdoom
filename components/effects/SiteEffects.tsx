@@ -83,6 +83,13 @@ export function SiteEffects({ children }: SiteEffectsProps) {
 
 
 
+        // Avoid hiding an already visible panel after hydration.
+        const rect = element.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          element.dataset.kodRevealState = "settled";
+          return;
+        }
+        if (rect.bottom <= 0) return;
         element.dataset.kodRevealState = "pending";
         observed.add(element);
         observer?.observe(element);
@@ -122,7 +129,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
         },
         {
           threshold: 0,
-          rootMargin: "0px 0px -64px 0px",
+          rootMargin: "0px 0px -24px 0px",
         },
       );
 
@@ -270,7 +277,6 @@ export function SiteEffects({ children }: SiteEffectsProps) {
   return (
     <div ref={rootRef} className="kod-effects-root">
       {!/^\/[^/]+\/koda\/?$/.test(pathname) && <div className="kod-site-atmosphere" aria-hidden="true">
-        <div className="kod-site-beams" />
         <div className="kod-site-aura kod-site-aura-primary" />
         <div className="kod-site-aura kod-site-aura-secondary" />
 

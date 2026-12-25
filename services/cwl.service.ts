@@ -129,13 +129,6 @@ export async function getCurrentCwlGroup(
       .json()
       .catch(() => null)) as ClashApiError | null;
 
-    console.error("[Kings of Doom] Erro ao consultar grupo da CWL:", {
-      clanTag,
-      status: response.status,
-      reason: errorData?.reason,
-      message: errorData?.message,
-    });
-
     const apiErrorText = [errorData?.reason, errorData?.message]
       .filter(Boolean)
       .join(" ")
@@ -145,6 +138,11 @@ export async function getCurrentCwlGroup(
      * Chave válida, mas IP atual não autorizado.
      */
     if (response.status === 403 && apiErrorText.includes("invalidip")) {
+      console.warn("[Kings of Doom] IP não autorizado pela Clash API:", {
+        clanTag,
+        status: response.status,
+      });
+
       return {
         available: false,
         reason: "invalidIp",
@@ -162,8 +160,10 @@ export async function getCurrentCwlGroup(
     }
 
     /**
-     * A API costuma indicar que o clã não participa
-     * da temporada atual por meio de uma resposta 404.
+     * Não existe grupo de CWL disponível para o clã neste momento.
+     *
+     * Esse é um estado normal fora de uma temporada ativa e,
+     * portanto, não deve ser registrado como erro da aplicação.
      */
     if (response.status === 404) {
       return {
@@ -171,6 +171,17 @@ export async function getCurrentCwlGroup(
         reason: "notInCwl",
       };
     }
+
+    /**
+     * Qualquer outra resposta inesperada continua sendo
+     * registrada como erro real para facilitar o diagnóstico.
+     */
+    console.error("[Kings of Doom] Erro ao consultar grupo da CWL:", {
+      clanTag,
+      status: response.status,
+      reason: errorData?.reason,
+      message: errorData?.message,
+    });
 
     return {
       available: false,

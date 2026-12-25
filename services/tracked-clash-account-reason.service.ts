@@ -297,5 +297,10 @@ export function shouldCollectTrackedClashAccount(
 ): boolean {
   reconcileTrackedClashAccountReasons(trackedAccountId, now);
 
-  return listActiveTrackedClashAccountReasons(trackedAccountId).length > 0;
+  const activeReasons = listActiveTrackedClashAccountReasons(trackedAccountId);
+
+  return activeReasons.some(
+    (reason) =>
+      reason.reasonType === "competitive_event" || reason.reasonType === "user",
+  );
 }

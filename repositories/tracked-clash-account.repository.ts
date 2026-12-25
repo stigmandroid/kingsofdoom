@@ -21,7 +21,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 22/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.1.0
@@ -291,8 +291,11 @@ export function setTrackedClashAccountStatus(
  * Sincroniza o estado operacional da conta com a existência
  * de razões ativas de acompanhamento.
  *
- * A conta fica ativa quando pelo menos uma razão justifica
- * polling. Caso contrário, permanece pausada.
+ * A conta fica ativa quando existe pelo menos uma razão
+ * com reason_status active, independentemente do tipo.
+ *
+ * Este estado operacional não aplica o filtro específico
+ * de elegibilidade de shouldCollectTrackedClashAccount.
  */
 export function syncTrackedClashAccountStatusFromReasons(
   playerTag: string,

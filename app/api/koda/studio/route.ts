@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/api/koda/studio/route.ts
+ *
+ * Responsabilidade:
+ * Atender consultas do Studio da KODA e controlar os parâmetros e recursos retornados.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { NextResponse } from "next/server";
 import { readFile } from "node:fs/promises";
 import { homedir } from "node:os";

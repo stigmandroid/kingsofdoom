@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * scripts/test-koda-landing.mjs
+ *
+ * Responsabilidade:
+ * Validar o conteúdo e os recursos da página institucional da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 

@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * scripts/test-site-i18n-phase2.mjs
+ *
+ * Responsabilidade:
+ * Validar a localização da interface na segunda fase.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";

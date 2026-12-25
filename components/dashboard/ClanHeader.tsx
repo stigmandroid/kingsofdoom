@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/dashboard/ClanHeader.tsx
+ *
+ * Responsabilidade:
+ * Apresentar a identidade e os dados principais do clã com localização da liga.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { useLocale } from "next-intl";
 import { localizeLeague } from "@/i18n/game-terms";
 import Image from "next/image";

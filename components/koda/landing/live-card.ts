@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/koda/landing/live-card.ts
+ *
+ * Responsabilidade:
+ * Renderizar cards demonstrativos com dados do Studio e textos localizados.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import type { StudioData } from "../../../lib/koda/studio-data";
 
 type Locale = "pt-BR" | "en" | "es";

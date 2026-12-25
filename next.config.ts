@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * next.config.ts
+ *
+ * Responsabilidade:
+ * Configurar imagens remotas, integração next-intl e encaminhamentos para a KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 

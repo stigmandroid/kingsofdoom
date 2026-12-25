@@ -15,6 +15,12 @@
  * - identificar automaticamente a versão pública atual;
  * - manter o ano de copyright atualizado.
  *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ *
  * Versão:
  * 0.8.3
  *

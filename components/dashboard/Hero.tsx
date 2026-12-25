@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/dashboard/Hero.tsx
+ *
+ * Responsabilidade:
+ * Apresentar o clã e o acesso localizado à Sala de Guerra.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import Image from "next/image";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";

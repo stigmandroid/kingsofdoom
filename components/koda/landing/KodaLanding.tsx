@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/koda/landing/KodaLanding.tsx
+ *
+ * Responsabilidade:
+ * Integrar a página institucional da KODA ao ciclo de vida dos componentes React.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 "use client";
 
 import { useEffect, useRef } from "react";

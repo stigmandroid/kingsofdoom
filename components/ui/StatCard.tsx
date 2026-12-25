@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/ui/StatCard.tsx
+ *
+ * Responsabilidade:
+ * Renderizar indicadores com ícones, descrição e variantes de destaque.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 type StatCardProps = {
   label: string;
   value: string;

@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * scripts/test-koda-studio.ts
+ *
+ * Responsabilidade:
+ * Validar a projeção de dados e a renderização dos cards do Studio da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import assert from "node:assert/strict";
 import { createStudioLookup, normalizeStudioTag, projectStudioData } from "../lib/koda/studio-data";
 import { renderLiveCard } from "../components/koda/landing/live-card";

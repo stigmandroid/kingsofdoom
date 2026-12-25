@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * scripts/test-site-i18n.mjs
+ *
+ * Responsabilidade:
+ * Validar catálogos e termos localizados.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { siteLocales } from "../i18n/locales.ts";

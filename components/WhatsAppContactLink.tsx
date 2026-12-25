@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/WhatsAppContactLink.tsx
+ *
+ * Responsabilidade:
+ * Renderizar links de contato pelo WhatsApp com variantes visuais e rótulos acessíveis.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import Image from "next/image";
 
 type WhatsAppContactLinkProps = {

@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/ui/UiText.tsx
+ *
+ * Responsabilidade:
+ * Localizar textos e contagens sem acrescentar elementos ao DOM.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { useLocale } from "next-intl";
 import type { ReactNode } from "react";
 import { localizeUi } from "@/i18n/ui-copy";

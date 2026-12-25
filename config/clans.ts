@@ -6,6 +6,12 @@
  *
  * Para adicionar outro clã futuramente, basta incluir uma nova entrada
  * dentro do objeto "clans".
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
  */
 export const clans = {
   /**

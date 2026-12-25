@@ -18,6 +18,12 @@
  * - ataque não utilizado: vermelho;
  * - valores zerados permanecem neutros.
  *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ *
  * ==========================================================
  */
 

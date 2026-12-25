@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * i18n/ui-copy.ts
+ *
+ * Responsabilidade:
+ * Localizar textos autorais da interface sem traduzir nomes ou identificadores da API.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import copy from "./ui-copy.json" with { type: "json" };
 
 // Only pass authored interface copy, never player/clan names or API identifiers.

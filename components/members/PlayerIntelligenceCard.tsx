@@ -6,6 +6,12 @@
 //
 // Responsabilidade:
 // Exibir o resumo da inteligência calculada para um jogador.
+//
+// Autor:
+// stigmandroid
+//
+// Última atualização:
+// 25/12/2026
 // ==========================================================
 
 import { UiText } from "@/components/ui/UiText";

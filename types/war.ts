@@ -6,6 +6,12 @@
  *
  * Estes tipos representam exatamente a estrutura utilizada
  * pela API oficial da Supercell.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
  * ==========================================================
  */
 

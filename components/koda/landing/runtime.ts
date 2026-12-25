@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/koda/landing/runtime.ts
+ *
+ * Responsabilidade:
+ * Gerenciar interações, demonstrações e efeitos da página institucional da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import themes from "./themes.json";
 
 type Locale = "pt-BR" | "en" | "es";

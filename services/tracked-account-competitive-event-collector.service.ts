@@ -20,6 +20,11 @@
  * - não depende dos clãs fixos da organização;
  * - uma falha individual não interrompe as demais contas.
  *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
  * ==========================================================
  */
 

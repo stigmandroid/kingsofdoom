@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * lib/cwl/league-movement.ts
+ *
+ * Responsabilidade:
+ * Definir vagas de promoção e rebaixamento na CWL.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 type MovementSlots = readonly [promotionSlots: number, relegationSlots: number];
 
 const standardSlots: Readonly<Partial<Record<string, MovementSlots>>> = {

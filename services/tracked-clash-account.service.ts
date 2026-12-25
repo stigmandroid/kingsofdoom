@@ -17,13 +17,13 @@
  * - encerra razões sem pausar indevidamente a conta;
  * - reconcilia o lifecycle das razões;
  * - deriva o estado operacional da conta;
- * - lista somente contas que atualmente exigem coleta.
+ * - lista contas com estado operacional ativo.
  *
  * Autor:
  * stigmandroid
  *
  * Última atualização:
- * 23/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.2.0
@@ -231,8 +231,10 @@ export function reconcileClashAccountTracking(
 
 /**
  * Reconcilia todas as contas cadastradas e devolve somente
- * aquelas que, após a avaliação atual de suas razões,
- * continuam justificando coleta.
+ * aquelas cujo trackingStatus permanece active.
+ *
+ * A seleção utiliza o estado operacional derivado das
+ * razões ativas, sem filtrar seus tipos nesta função.
  *
  * O tracking_status é tratado como estado operacional
  * derivado. Por isso, contas pausadas também participam

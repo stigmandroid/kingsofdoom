@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/api/admin/clan-games-prepare/route.ts
+ *
+ * Responsabilidade:
+ * Coordenar a preparação administrativa dos Jogos do Clã.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { NextRequest, NextResponse } from "next/server";
 
 import { getClanBySlug } from "@/config/clans";

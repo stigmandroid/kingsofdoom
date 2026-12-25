@@ -16,6 +16,11 @@
  * - comparação em tempo constante;
  * - configuração ausente gera erro explícito.
  *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
  * ==========================================================
  */
 

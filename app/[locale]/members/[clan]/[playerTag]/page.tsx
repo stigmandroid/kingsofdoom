@@ -28,7 +28,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 22/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.0
@@ -324,7 +324,7 @@ export default async function PlayerProfilePage({
        * ======================================================
        */}
 
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
           <Link
             href={`/${locale}/members/${clanSlug}`}
@@ -415,7 +415,7 @@ export default async function PlayerProfilePage({
        * ======================================================
        */}
 
-      <section className="border-b border-slate-800">
+      <section data-kod-reveal className="border-b border-slate-800">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             <ProfileMetric
@@ -458,7 +458,7 @@ export default async function PlayerProfilePage({
        * ======================================================
        */}
 
-      <section className="border-b border-slate-800">
+      <section data-kod-reveal className="border-b border-slate-800">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Atividade"

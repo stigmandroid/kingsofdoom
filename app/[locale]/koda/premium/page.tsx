@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/[locale]/koda/premium/page.tsx
+ *
+ * Responsabilidade:
+ * Definir a página de apresentação dos planos Premium da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,7 +54,7 @@ export default function KodaPremiumPage() {
 
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="border-b border-amber-400/20 bg-[radial-gradient(ellipse_at_top,_rgba(180,83,9,0.16),_transparent_66%)]">
+      <div data-kod-ambient className="border-b border-amber-400/20 bg-[radial-gradient(ellipse_at_top,_rgba(180,83,9,0.16),_transparent_66%)]">
         <div className="mx-auto max-w-5xl px-5 pb-14 pt-8 sm:px-8 sm:pb-20">
           <Link
             href="/pt-BR/koda"
@@ -45,7 +63,7 @@ export default function KodaPremiumPage() {
             ← Voltar para a KODA
           </Link>
 
-          <header className="mt-12 max-w-2xl sm:mt-16">
+          <header data-kod-reveal className="mt-12 max-w-2xl sm:mt-16">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-amber-300">
               Prévia de lançamento
             </p>
@@ -61,7 +79,7 @@ export default function KodaPremiumPage() {
             {plans.map((plan) => (
               <article
                 key={plan.name}
-                className="rounded-2xl border border-amber-400/25 bg-slate-900/90 p-6 sm:p-8"
+                data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-2xl border border-amber-400/25 bg-slate-900/90 p-6 sm:p-8"
               >
                 <h2 className="text-xl font-bold text-white">{plan.name}</h2>
                 <p className="mt-6 flex flex-wrap items-baseline gap-x-2">

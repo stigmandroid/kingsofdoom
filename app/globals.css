@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/globals.css
+ *
+ * Responsabilidade:
+ * Definir estilos globais, tema e animações compartilhadas do portal.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 @import "tailwindcss";
 
 :root {

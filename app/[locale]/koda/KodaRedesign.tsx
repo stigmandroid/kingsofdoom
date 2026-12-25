@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/[locale]/koda/KodaRedesign.tsx
+ *
+ * Responsabilidade:
+ * Apresentar a versão alternativa da página institucional da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import Image from "next/image";
 import { WhatsAppContactLink } from "@/components/WhatsAppContactLink";
 

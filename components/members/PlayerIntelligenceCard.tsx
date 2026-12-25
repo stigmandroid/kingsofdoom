@@ -6,6 +6,12 @@
 //
 // Responsabilidade:
 // Exibir o resumo da inteligência calculada para um jogador.
+//
+// Autor:
+// stigmandroid
+//
+// Última atualização:
+// 25/12/2026
 // ==========================================================
 
 import { UiText } from "@/components/ui/UiText";
@@ -36,7 +42,7 @@ export function PlayerIntelligenceCard({
   intelligence,
 }: PlayerIntelligenceCardProps) {
   return (
-    <div className="rounded-xl border border-slate-700 bg-slate-900 p-5">
+    <div data-kod-spotlight className="rounded-xl border border-slate-700 bg-slate-900 p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-semibold"><UiText value="🧠 Player Intelligence" /></h3>
 

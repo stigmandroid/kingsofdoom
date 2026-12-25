@@ -15,6 +15,12 @@
  * - identificar automaticamente a versão pública atual;
  * - manter o ano de copyright atualizado.
  *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ *
  * Versão:
  * 0.8.3
  *
@@ -153,14 +159,14 @@ export async function Footer({ locale }: FooterProps) {
             >
               <Link
                 href={`/${locale}/releases`}
-                className="text-slate-400 transition hover:text-amber-300"
+                data-kod-nav-shine className="text-slate-400 transition hover:text-amber-300"
               >
                 {t("releases")}
               </Link>
 
               <a
                 href={`/${locale}/releases#roadmap`}
-                className="text-slate-400 transition hover:text-amber-300"
+                data-kod-nav-shine className="text-slate-400 transition hover:text-amber-300"
               >
                 {t("roadmap")}
               </a>

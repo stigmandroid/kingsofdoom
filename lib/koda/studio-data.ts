@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * lib/koda/studio-data.ts
+ *
+ * Responsabilidade:
+ * Definir e projetar os dados públicos utilizados pelo Studio da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 // Narrow public DTO, shared with the studio. Never return raw upstream payloads.
 export type StudioKind = "arsenal" | "clan" | "rank";
 type Unit = { name: string; level: number; maxLevel: number | null; village: string };

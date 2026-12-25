@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 28/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.2
@@ -166,7 +166,7 @@ export default async function ClanGamesRankingPage({
          * ==================================================
          */}
 
-        <section className="mt-6">
+        <section data-kod-reveal data-kod-ambient className="mt-6">
           <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
             <SummaryMetric
               label="Pontuação"
@@ -198,7 +198,7 @@ export default async function ClanGamesRankingPage({
          * ==================================================
          */}
 
-        <section className="mt-6">
+        <section data-kod-reveal data-kod-ambient className="mt-6">
           <div className="overflow-hidden rounded-2xl border border-slate-800">
             <div className="grid grid-cols-[30px_minmax(0,1fr)_82px] items-center gap-2 bg-slate-950/80 px-2 py-2 text-[8px] font-black uppercase tracking-wider text-slate-600 sm:grid-cols-[50px_minmax(0,1fr)_130px] sm:gap-3 sm:px-3 sm:text-[9px]">
               <span>#</span>

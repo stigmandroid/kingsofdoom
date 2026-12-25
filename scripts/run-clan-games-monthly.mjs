@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * scripts/run-clan-games-monthly.mjs
+ *
+ * Responsabilidade:
+ * Acionar a rotina mensal dos Jogos do Clã.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 const secret = process.env.CLAN_GAMES_ADMIN_SECRET;
 if (!secret) throw new Error("CLAN_GAMES_ADMIN_SECRET ausente.");
 

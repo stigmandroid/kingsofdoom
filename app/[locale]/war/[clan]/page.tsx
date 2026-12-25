@@ -88,7 +88,7 @@ export default async function WarPage({ params }: WarPageProps) {
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 pb-4 pt-12 sm:px-6 lg:px-8">
           <Link
             href={`/${locale}`}

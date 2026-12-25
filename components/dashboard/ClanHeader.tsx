@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/dashboard/ClanHeader.tsx
+ *
+ * Responsabilidade:
+ * Apresentar a identidade e os dados principais do clã com localização da liga.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { useLocale } from "next-intl";
 import { localizeLeague } from "@/i18n/game-terms";
 import Image from "next/image";
@@ -12,7 +30,7 @@ export function ClanHeader({ clan }: ClanHeaderProps) {
   return (
     <section className="border-b border-slate-800 bg-slate-950">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60">
+        <div data-kod-ambient data-kod-spotlight className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60">
           {/* Iluminação de fundo */}
           <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-amber-400/10 blur-3xl" />
 
@@ -138,7 +156,7 @@ type ClanInformationProps = {
 
 function ClanInformation({ label, value }: ClanInformationProps) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950/70 px-5 py-4 transition hover:border-slate-700">
+    <div data-kod-spotlight data-kod-glow className="rounded-2xl border border-slate-800 bg-slate-950/70 px-5 py-4 transition hover:border-slate-700">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
         {label}
       </p>

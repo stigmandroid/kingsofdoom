@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/player/ArsenalCollection.tsx
+ *
+ * Responsabilidade:
+ * Renderizar coleções de itens do arsenal, incluindo estados bloqueados e desbloqueados.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { UiText } from "@/components/ui/UiText";
 import { Fragment, type ReactNode } from "react";
 import Image from "next/image";

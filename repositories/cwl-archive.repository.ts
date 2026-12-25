@@ -608,7 +608,6 @@ export function upsertCwlWarMember(input: CwlArchiveWarMemberInput): number {
   return row.id;
 }
 
-
 /**
  * Sincroniza a escalação persistida de um lado da guerra
  * com o snapshot completo mais recente recebido da Clash API.
@@ -657,12 +656,7 @@ export function reconcileCwlWarMembers({
       AND player_tag NOT IN (${placeholders})
   `);
 
-  const result = statement.run(
-    warId,
-    side,
-    clanTag,
-    ...currentPlayerTags,
-  );
+  const result = statement.run(warId, side, clanTag, ...currentPlayerTags);
 
   return Number(result.changes);
 }

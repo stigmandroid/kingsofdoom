@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * lib/db/war-archive-schema.ts
+ *
+ * Responsabilidade:
+ * Inicializar a estrutura de persistência do histórico de guerras.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import type { DatabaseSync } from "node:sqlite";
 
 export function initializeWarArchiveSchema(database: DatabaseSync): void {

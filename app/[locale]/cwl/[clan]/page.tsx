@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 19/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 1.0.0
@@ -147,7 +147,7 @@ export default async function CwlClanPage({
           selectedSeason={historicalSeason.season}
         />
 
-        <section className="border-b border-slate-800 bg-slate-950">
+        <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
               <UiText value="Temporada histórica" />
@@ -245,7 +245,7 @@ export default async function CwlClanPage({
           selectedSeason={postSeason.season}
         />
 
-        <section className="border-b border-slate-800 bg-slate-950">
+        <section data-kod-reveal className="border-b border-slate-800 bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
             <p className="text-sm font-black uppercase tracking-[0.25em] text-amber-400">
               <UiText value="Última temporada" />
@@ -410,7 +410,7 @@ function CwlHistoryNavigation({
   const basePath = `/${locale}/cwl/${clanSlug}`;
 
   return (
-    <section className="border-b border-slate-800 bg-slate-950/95">
+    <section data-kod-reveal className="border-b border-slate-800 bg-slate-950/95">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-5">
           <div>

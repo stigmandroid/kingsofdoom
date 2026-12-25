@@ -13,7 +13,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 26/07/2026
+ * 25/12/2026
  * ==========================================================
  */
 
@@ -123,7 +123,7 @@ export default function ReleasesPage() {
       {/*
        * Cabeçalho principal da página.
        */}
-      <section className="border-b border-slate-800 bg-slate-950/80">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950/80">
         <div className="mx-auto w-full max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <p className="text-sm font-bold uppercase tracking-[0.25em] text-amber-400">
             Kings of Doom

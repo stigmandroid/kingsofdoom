@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * i18n/game-terms.ts
+ *
+ * Responsabilidade:
+ * Localizar termos e nomes de ligas para exibição sem alterar identificadores da API.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import type { SiteLocale } from "./locales";
 
 type Localized = Record<SiteLocale, string>;

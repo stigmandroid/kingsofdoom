@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * services/clan-games-calendar.service.ts
+ *
+ * Responsabilidade:
+ * Calcular as janelas mensais dos Jogos do Clã.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 export type ClanGamesWindow = {
   season: string;
   startsAt: string;

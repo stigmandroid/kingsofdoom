@@ -28,7 +28,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 04/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.8.0
@@ -122,7 +122,7 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
 
             <Link
               href={returnHref}
-              className="mt-8 inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
+              data-kod-shine className="mt-8 inline-flex items-center justify-center rounded-xl bg-amber-400 px-5 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-300"
             >
               <UiText value="Voltar para a CWL" />
             </Link>
@@ -160,7 +160,7 @@ export default async function CwlWarPage({ params, searchParams }: CwlWarPagePro
 
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <section className="border-b border-slate-800 bg-slate-900/30">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-900/30">
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <Link
             href={returnHref}

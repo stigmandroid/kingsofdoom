@@ -21,7 +21,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 01/10/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.1.0
@@ -83,7 +83,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
         : "Inelegível";
   return (
     <main className="min-h-screen bg-slate-950 text-white">
-      <section className="border-b border-slate-800 bg-slate-950">
+      <section data-kod-reveal data-kod-ambient className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <Link
             href={backHref}
@@ -151,7 +151,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
           EXPLICAÇÃO DA CLASSIFICAÇÃO
       ================================================== */}
       {ranking ? (
-        <section className="border-b border-slate-800">
+        <section data-kod-reveal className="border-b border-slate-800">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Classificação"
@@ -186,7 +186,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
       {/* ==================================================
           ELEGIBILIDADE
       ================================================== */}
-      <section className="border-b border-slate-800">
+      <section data-kod-reveal className="border-b border-slate-800">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="Elegibilidade"
@@ -240,7 +240,7 @@ export default async function CwlPlayerAnalysisPage({ params }: PageProps) {
           INTELIGÊNCIA CONTEXTUAL
       ================================================== */}
       {ranking ? (
-        <section className="border-b border-slate-800">
+        <section data-kod-reveal className="border-b border-slate-800">
           <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <SectionHeader
               eyebrow="Inteligência contextual"

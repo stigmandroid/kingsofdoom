@@ -1,0 +1,520 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/effects/effects.css
+ *
+ * Responsabilidade:
+ * Centralizar a linguagem visual compartilhada do portal,
+ * inspirada nos efeitos da página institucional da KODA.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
+.kod-effects-root {
+  --kod-effect-gold: 196, 161, 91;
+  --kod-effect-light: 237, 188, 100;
+  --kod-effect-easing: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Entrada progressiva dos painéis. */
+
+.kod-effects-root [data-kod-reveal] {
+  transition:
+    opacity .85s var(--kod-effect-easing),
+    translate .85s var(--kod-effect-easing),
+    scale .85s var(--kod-effect-easing),
+    box-shadow .3s ease,
+    border-color .3s ease,
+    background-color .3s ease;
+}
+
+.kod-effects-root [data-kod-reveal-state="pending"] {
+  opacity: 0;
+  translate: 0 42px;
+  scale: .975;
+}
+
+.kod-effects-root [data-kod-reveal-state="visible"] {
+  opacity: 1;
+}
+
+.kod-effects-root :is([data-kod-reveal], [data-kod-reveal-state]):focus-within {
+  opacity: 1;
+  translate: none;
+  scale: none;
+}
+
+/* Superfícies interativas e iluminação pelo cursor. */
+
+.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature),
+.kod-effects-root [data-kod-glow] {
+  position: relative;
+  isolation: isolate;
+}
+
+.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    460px circle at var(--kod-mx, 50%) var(--kod-my, 50%),
+    rgba(var(--kod-effect-light), .13),
+    transparent 69%
+  );
+  transition: opacity .3s ease;
+}
+
+/* Reflexo luminoso dos botões principais. */
+
+.kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary)::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -70%;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, .3),
+    transparent
+  );
+  transform: skewX(-18deg);
+  transition: left .65s var(--kod-effect-easing);
+}
+
+/* Iluminação ambiental das áreas de destaque. */
+
+.kod-effects-root [data-kod-ambient] {
+  position: relative;
+  isolation: isolate;
+}
+
+.kod-effects-root [data-kod-ambient]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 75% 35%,
+      rgba(var(--kod-effect-gold), .14),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 15% 80%,
+      rgba(var(--kod-effect-gold), .06),
+      transparent 45%
+    );
+  animation: kodAmbientPulse 8s ease-in-out infinite;
+}
+
+@keyframes kodAmbientPulse {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kod-effects-root
+  [data-kod-spotlight-active="true"]::before {
+    opacity: 1;
+  }
+
+  .kod-effects-root [data-kod-glow]:hover {
+    box-shadow:
+      0 24px 65px rgba(0, 0, 0, .35),
+      0 0 34px rgba(var(--kod-effect-gold), .13);
+    border-color: rgba(var(--kod-effect-gold), .4);
+  }
+
+  .kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary):hover::after {
+    left: 135%;
+  }
+}
+
+.kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary):focus-visible::after {
+  left: 135%;
+}
+
+/* Acessibilidade: nenhuma animação é obrigatória. */
+
+@media (prefers-reduced-motion: reduce) {
+  .kod-effects-root [data-kod-reveal] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before,
+  .kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary)::after {
+    display: none;
+  }
+
+  .kod-effects-root [data-kod-ambient]::after {
+    animation: none;
+  }
+}
+
+
+/* KOD SHARED EFFECTS F6
+ * Reforço da identidade visual compartilhada.
+ */
+
+.kod-effects-root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100%;
+}
+
+/* Atmosfera compartilhada, sem interceptar interações. */
+
+.kod-site-atmosphere {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(850px, 100%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.kod-site-aura {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(75px);
+  animation: kodSharedAura 9s ease-in-out infinite;
+}
+
+.kod-site-aura-primary {
+  width: min(600px, 80vw);
+  height: 380px;
+  top: -180px;
+  right: -120px;
+  background: rgba(196, 161, 91, .15);
+}
+
+.kod-site-aura-secondary {
+  width: min(440px, 65vw);
+  height: 320px;
+  top: 200px;
+  left: -220px;
+  background: rgba(237, 188, 100, .10);
+  animation-delay: -4s;
+}
+
+@keyframes kodSharedAura {
+  0%, 100% {
+    opacity: .45;
+    transform: scale(.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* Partículas decorativas da atmosfera. */
+
+.kod-site-ember {
+  position: absolute;
+  bottom: -15px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #edbc64;
+  box-shadow: 0 0 10px 2px rgba(237, 188, 100, .5);
+  opacity: 0;
+  animation: kodSharedEmber 14s linear infinite;
+}
+
+.kod-site-ember-1  { left: 6%;  animation-delay: -2s; }
+.kod-site-ember-2  { left: 14%; animation-delay: -9s; }
+.kod-site-ember-3  { left: 22%; animation-delay: -5s; }
+.kod-site-ember-4  { left: 31%; animation-delay: -12s; }
+.kod-site-ember-5  { left: 39%; animation-delay: -7s; }
+.kod-site-ember-6  { left: 47%; animation-delay: -3s; }
+.kod-site-ember-7  { left: 56%; animation-delay: -11s; }
+.kod-site-ember-8  { left: 64%; animation-delay: -6s; }
+.kod-site-ember-9  { left: 72%; animation-delay: -1s; }
+.kod-site-ember-10 { left: 81%; animation-delay: -10s; }
+.kod-site-ember-11 { left: 89%; animation-delay: -4s; }
+.kod-site-ember-12 { left: 96%; animation-delay: -8s; }
+
+@keyframes kodSharedEmber {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: .65;
+  }
+
+  75% {
+    opacity: .35;
+  }
+
+  100% {
+    transform: translate3d(35px, -850px, 0);
+    opacity: 0;
+  }
+}
+
+/* Entrada perceptível ao carregar uma nova rota. */
+
+.kod-effects-root[data-kod-page-ready="true"] {
+  animation: kodSharedPageEnter .65s
+    cubic-bezier(.16, 1, .3, 1) both;
+}
+
+@keyframes kodSharedPageEnter {
+  from { opacity: .35; }
+  to   { opacity: 1; }
+}
+
+/* Iluminação acima do fundo dos cards. */
+
+.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
+  z-index: 1;
+  background: radial-gradient(
+    420px circle at var(--kod-mx, 50%) var(--kod-my, 50%),
+    rgba(237, 188, 100, .20),
+    rgba(196, 161, 91, .07) 35%,
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+/* Iluminação ambiental dos painéis principais. */
+
+.kod-effects-root [data-kod-ambient]::after {
+  z-index: 1;
+  background:
+    radial-gradient(
+      ellipse at 75% 30%,
+      rgba(237, 188, 100, .17),
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 10% 80%,
+      rgba(196, 161, 91, .10),
+      transparent 45%
+    );
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine)
+  and (prefers-reduced-motion: no-preference) {
+
+  .kod-effects-root
+  [data-kod-glow]:not([data-kod-reveal-state="pending"]):hover {
+    translate: 0 -7px;
+    box-shadow:
+      0 24px 65px rgba(0, 0, 0, .5),
+      0 0 34px rgba(196, 161, 91, .24);
+    border-color: rgba(237, 188, 100, .6);
+  }
+
+  .kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary):hover {
+    translate: 0 -2px;
+    box-shadow: 0 0 24px rgba(196, 161, 91, .3);
+  }
+}
+
+.kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary)::after {
+  background: linear-gradient(
+    105deg,
+    transparent,
+    rgba(255, 255, 255, .48),
+    transparent
+  );
+}
+
+/* Redução de movimento e adaptação para dispositivos móveis. */
+
+@media (max-width: 640px) {
+  .kod-site-ember:nth-of-type(n+7) {
+    display: none;
+  }
+
+  .kod-site-aura {
+    filter: blur(55px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kod-effects-root[data-kod-page-ready="true"] {
+    animation: none;
+  }
+
+  .kod-site-ember {
+    display: none;
+  }
+
+  .kod-site-aura {
+    animation: none;
+    opacity: .5;
+  }
+
+  .kod-effects-root [data-kod-reveal-state="pending"] {
+    opacity: 1;
+    translate: none;
+    scale: none;
+  }
+}
+
+/* Entrada dos personagens e revelação individual dos painéis. */
+@media (prefers-reduced-motion: no-preference) {
+  .kod-effects-root [data-kod-character] {
+    animation: kodCharacterEnter 1.35s cubic-bezier(.16,1,.3,1) both;
+  }
+  [data-kod-character="left"] { --kod-character-start: -100%; }
+  [data-kod-character="right"] { --kod-character-start: 100%; }
+  .kod-effects-root [data-kod-reveal-state="pending"] {
+    transition: none;
+    translate: none;
+    scale: none;
+  }
+  .kod-effects-root [data-kod-reveal-state="visible"] {
+    animation: kodPanelEnter .95s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .kod-effects-root :is([data-kod-reveal], [data-kod-reveal-state]):focus-within {
+    animation: none;
+    opacity: 1;
+  }
+}
+@keyframes kodCharacterEnter {
+  from { transform: translateX(var(--kod-character-start)); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes kodPanelEnter {
+  from { transform: translateY(45px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+/* O brilho acompanha o cursor sobre a superfície, sem capturar cliques. */
+@media (prefers-reduced-motion: no-preference) {
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
+    z-index: 5;
+    mix-blend-mode: normal;
+    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.68), rgba(237,188,100,.32) 35%, transparent 85%);
+    transition: opacity .18s ease;
+  }
+  .kod-effects-root [data-kod-spotlight-active="true"]::before { opacity: 1; }
+}
+/* Reflexos também nas áreas externas ao conteúdo principal. */
+[data-kod-nav-shine] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-kod-nav-shine]::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 -80%;
+    width: 55%;
+    background: linear-gradient(105deg,transparent,rgba(255,215,140,.65),transparent);
+    transform: skewX(-18deg);
+    pointer-events: none;
+  }
+  [data-kod-nav-shine]:hover::after,
+  [data-kod-nav-shine]:focus-visible::after {
+    animation: kodNavShine .7s ease-out both;
+  }
+  [data-kod-nav-shine]:hover { text-shadow: 0 0 12px rgba(237,188,100,.7); }
+}
+@keyframes kodNavShine { from { left: -80%; } to { left: 140%; } }
+
+/* Revelação explícita sem interferir na transformação de hover. */
+@media (prefers-reduced-motion: no-preference) {
+  .kod-effects-root [data-kod-reveal-state="visible"] {
+    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) backwards;
+  }
+  .kod-effects-root :is([data-kod-reveal], [data-kod-reveal-state]):focus-within { animation: none; opacity: 1; }
+}
+@keyframes kodScrollReveal {
+  from { opacity: 0; transform: translateY(64px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Perfil cinematográfico da landing, centralizado no motor do portal. */
+.koda-landing .hero{position:relative;isolation:isolate}.koda-landing .hero:after{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse at 68% 48%,#e7823024,transparent 28%),radial-gradient(ellipse at 70% 45%,#8b253d27,transparent 44%);pointer-events:none;z-index:-1;animation:kodaLanding-heroAura 12s ease-in-out infinite alternate}
+@keyframes kodaLanding-heroAura{to{transform:translate(-3%,2%) scale(1.09);opacity:.7}}@keyframes kodaLanding-heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}.koda-landing .hero-art img{animation:kodaLanding-heroFloat 7s ease-in-out infinite;transform-origin:center bottom}.koda-landing .hero-art:before{animation:kodaLanding-ringPulse 8s ease-in-out infinite}@keyframes kodaLanding-ringPulse{50%{opacity:.55;transform:scale(1.04)}}
+.koda-landing .hero-copy{animation:kodaLanding-heroIn .8s ease-out both}@keyframes kodaLanding-heroIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:790px){.koda-landing .lab-slide{min-height:0}.koda-landing .hero-sigil{inset:8% 0}.koda-landing .hero-art img{animation:kodaLanding-kodaCharacter 7s ease-in-out infinite}.koda-landing .hero-embers i:nth-child(n+11){display:none}.koda-landing .hero-copy h1 em{animation:none}}
+  .koda-landing .hero-embers i:nth-child(n+7) { display: none; }
+  .koda-landing .hero-beams, .koda-landing .hero-sigil { animation: none; }
+/* KODA • cinematic lighting and interactive demonstration */
+.koda-landing .hero{background:radial-gradient(ellipse at 80% 55%,#77262088,transparent 55%),radial-gradient(ellipse at 55% 100%,#4a281a66,transparent 66%),#090b13}
+.koda-landing .hero-cinema{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.koda-landing .hero-grid{z-index:1}
+.koda-landing .hero-beams{position:absolute;inset:-50% -20%;background:conic-gradient(from 205deg at 75% 55%,transparent 0 14deg,#ffb24e17 19deg,transparent 25deg 42deg,#f0ad5f1b 48deg,transparent 55deg 74deg,#ff5b3420 80deg,transparent 87deg 360deg);filter:blur(12px);animation:kodaLanding-kodaBeams 9s ease-in-out infinite alternate}
+.koda-landing .hero:after{background:radial-gradient(ellipse at 68% 47%,#ff9a3f55,transparent 27%),radial-gradient(ellipse at 73% 53%,#c42e324b,transparent 47%);animation:kodaLanding-kodaAura 8s ease-in-out infinite alternate}
+.koda-landing .hero-art{isolation:isolate;perspective:900px}
+.koda-landing .hero-art:before{inset:10% 2% 11%;border:1px solid #f4c46b60;box-shadow:0 0 36px #efad4c2b,inset 0 0 30px #efad4c20;animation:kodaLanding-kodaHalo 6s ease-in-out infinite}
+.koda-landing .hero-sigil{position:absolute;inset:6% -1% 8%;border-radius:50%;border:1px dashed #ffd48b5e;background:repeating-conic-gradient(from 12deg,#e9be6b22 0deg 1deg,transparent 1deg 30deg);mask-image:radial-gradient(ellipse,transparent 51%,#000 52%,#000 72%,transparent 73%);z-index:-1;animation:kodaLanding-kodaSigil 36s linear infinite}
+.koda-landing .hero-art img{filter:drop-shadow(0 20px 24px #000a) drop-shadow(0 0 48px #f08a4266);animation:kodaLanding-kodaCharacter 6.5s ease-in-out infinite;will-change:transform}
+.koda-landing .hero-copy{animation:none}
+.koda-landing .hero-copy .kicker,.koda-landing .hero-copy h1,.koda-landing .hero-copy .lede,.koda-landing .hero-copy .tagline,.koda-landing .hero-copy .actions{animation:kodaLanding-kodaIntro .85s cubic-bezier(.16,1,.3,1) both}
+.koda-landing .hero-copy h1{animation-delay:.12s}.koda-landing .hero-copy .lede{animation-delay:.25s}.koda-landing .hero-copy .tagline{animation-delay:.35s}.koda-landing .hero-copy .actions{animation-delay:.44s}
+.koda-landing .hero-copy h1 em{color:#f5c46b;background:linear-gradient(100deg,#e4a13b 10%,#fff0be 47%,#e6a545 69%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kodaLanding-kodaGold 6.5s ease-in-out infinite}
+.koda-landing .hero-embers{position:absolute;inset:0}
+.koda-landing .hero-embers i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:#ffe3a0;box-shadow:0 0 7px 1px #ffb14e,0 0 18px 2px #f46d34;opacity:0;animation:kodaLanding-kodaEmber var(--duration) var(--delay) ease-in-out infinite}
+@keyframes kodaLanding-kodaEmber{0%{transform:translate(0,30px) scale(.55);opacity:0}20%{opacity:.85}70%{opacity:.55}100%{transform:translate(45px,-185px) scale(.1);opacity:0}}
+@keyframes kodaLanding-kodaBeams{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(8deg) scale(1.1)}}
+@keyframes kodaLanding-kodaAura{from{transform:scale(.96);opacity:.65}to{transform:scale(1.16);opacity:1}}
+@keyframes kodaLanding-kodaSigil{to{transform:rotate(360deg)}}
+@keyframes kodaLanding-kodaHalo{50%{transform:scale(1.045);box-shadow:0 0 62px #efad4c50,inset 0 0 34px #efad4c30}}
+@keyframes kodaLanding-kodaCharacter{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-17px) rotate(.5deg)}}
+@keyframes kodaLanding-kodaIntro{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes kodaLanding-kodaGold{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+/* Strong entrances, hover light and depth, without blocking interaction. */
+
+
+.koda-landing .plan,.koda-landing .feature,.koda-landing .lab-carousel{position:relative;isolation:isolate}
+
+
+.koda-landing .plan:after,.koda-landing .feature:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #e7b76675,0 0 42px #d5a55219;opacity:0;transition:opacity .32s}
+.koda-landing .plan:hover:after,.koda-landing .feature:hover:after{opacity:1}
+.koda-landing .plan:hover{transform:translateY(-7px);box-shadow:0 24px 65px #0007,0 0 34px #c4a15b21}
+.koda-landing .feature:hover .demo{border-color:#9f8050;box-shadow:0 18px 50px #0007,0 0 27px #dbab5a18}
+.koda-landing .demo{transition:border-color .4s,box-shadow .4s}
+.koda-landing .btn{position:relative;overflow:hidden}
+
+
+.koda-landing .btn.primary:hover{box-shadow:0 10px 34px #e6a44166;transform:translateY(-2px)}
+
+
+/* Raios cinematográficos reutilizados na atmosfera das demais rotas. */
+.kod-site-beams {
+  position: absolute; inset: -50% -20%; pointer-events: none;
+  background: conic-gradient(from 205deg at 75% 55%, transparent 0 14deg, #ffb24e17 19deg, transparent 25deg 42deg, #f0ad5f1b 48deg, transparent 55deg 74deg, #ff5b3420 80deg, transparent 87deg 360deg);
+  filter: blur(12px);
+  animation: kodaLanding-kodaBeams 9s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kod-site-beams { animation: none; }
+  .kod-effects-root [data-kod-reveal-state] { opacity: 1; animation: none; translate: none; }
+}

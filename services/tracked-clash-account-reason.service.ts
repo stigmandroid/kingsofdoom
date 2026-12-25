@@ -14,14 +14,14 @@
  * - reativa razões anteriormente encerradas;
  * - encerra razões conforme sua política de retenção;
  * - mantém políticas de lifecycle separadas por tipo;
- * - determina se uma razão ainda justifica coleta;
+ * - avalia a elegibilidade de coleta por razões ativas;
  * - não altera diretamente o estado operacional da conta.
  *
  * Autor:
  * stigmandroid
  *
  * Última atualização:
- * 23/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.2.0
@@ -46,8 +46,8 @@ const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000;
 /**
  * Acompanhamento organizacional:
  *
- * - permanece coletando por 90 dias após a última confirmação;
- * - depois entra em retenção sem polling;
+ * - mantém a razão ativa por 90 dias após endedAt;
+ * - depois entra em retenção;
  * - aos 180 dias pode expirar.
  *
  * Os prazos pertencem à política organizacional e não são
@@ -156,7 +156,7 @@ export function ensureTrackedClashAccountReason(
  * janelas formais de 90/180 dias.
  *
  * Para organização:
- * - a razão continua active durante a janela de coleta;
+ * - a razão continua active durante a janela de 90 dias;
  * - endedAt registra quando o vínculo deixou de ser confirmado;
  * - retainUntil representa o limite final de retenção.
  *
@@ -210,11 +210,11 @@ export function endTrackedClashAccountReason(
  *
  * 0–90 dias após endedAt:
  *   active
- *   ainda justifica polling.
+ *   preserva o vínculo organizacional.
  *
  * 90–180 dias:
  *   retention
- *   histórico preservado, sem polling por essa razão.
+ *   histórico preservado em retenção.
  *
  * 180+ dias:
  *   expired.
@@ -285,11 +285,14 @@ export function reconcileTrackedClashAccountReasons(
 }
 
 /**
- * Retorna se existe pelo menos uma razão que atualmente
- * justifique polling da conta.
+ * Avalia a elegibilidade de coleta após reconciliar
+ * o ciclo de vida das razões de acompanhamento.
  *
- * Antes da decisão, reconcilia razões temporais para evitar
- * que uma razão organizacional vencida mantenha coleta.
+ * Somente razões ativas dos tipos competitive_event
+ * e user satisfazem este critério.
+ *
+ * Razões organization e legacy, isoladamente, não
+ * autorizam coleta por esta função.
  */
 export function shouldCollectTrackedClashAccount(
   trackedAccountId: number,
@@ -297,5 +300,10 @@ export function shouldCollectTrackedClashAccount(
 ): boolean {
   reconcileTrackedClashAccountReasons(trackedAccountId, now);
 
-  return listActiveTrackedClashAccountReasons(trackedAccountId).length > 0;
+  const activeReasons = listActiveTrackedClashAccountReasons(trackedAccountId);
+
+  return activeReasons.some(
+    (reason) =>
+      reason.reasonType === "competitive_event" || reason.reasonType === "user",
+  );
 }

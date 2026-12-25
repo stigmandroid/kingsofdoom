@@ -230,6 +230,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-kod-nav-shine
                   aria-current={isActive ? "page" : undefined}
                   className={
                     isActive
@@ -264,6 +265,7 @@ export function Navbar() {
              * No celular esse link estará dentro do menu.
              */}
             <Link
+              data-kod-nav-shine
               href={`/${locale}/war/${currentClanSlug}`}
               className="hidden rounded-lg border border-amber-400/40 bg-amber-400/10 px-4 py-2.5 text-sm font-semibold text-amber-300 transition duration-200 hover:border-amber-300 hover:bg-amber-400/20 min-[1440px]:inline-flex"
             >
@@ -407,7 +409,8 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive ? "page" : undefined}
+                data-kod-nav-shine
+                  aria-current={isActive ? "page" : undefined}
                 className={`flex min-h-14 items-center rounded-xl border px-4 text-base font-semibold transition duration-200 ${
                   isActive
                     ? "border-amber-400/40 bg-amber-400/10 text-amber-300"

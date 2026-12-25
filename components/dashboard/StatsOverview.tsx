@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * components/dashboard/StatsOverview.tsx
+ *
+ * Responsabilidade:
+ * Exibir indicadores resumidos do clã por meio de cards de estatísticas.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { useLocale } from "next-intl";
 import { localizeLeague } from "@/i18n/game-terms";
 import type { Clan } from "@/types/clan";

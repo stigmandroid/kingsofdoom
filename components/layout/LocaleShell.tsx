@@ -15,7 +15,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 08/09/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.2.0
@@ -31,6 +31,8 @@ import type { ReactNode } from "react";
 
 import { usePathname } from "next/navigation";
 
+import { SiteEffects } from "@/components/effects/SiteEffects";
+
 type LocaleShellProps = {
   children: ReactNode;
   navbar: ReactNode;
@@ -45,6 +47,9 @@ type LocaleShellProps = {
 
 export function LocaleShell({ children, navbar, footer }: LocaleShellProps) {
   const pathname = usePathname();
+
+  const isTechnicalRoute =
+    /^\/[^/]+\/cwl\/debug-intelligence\/?$/.test(pathname);
 
   /**
    * Detecta exclusivamente as páginas públicas de
@@ -83,7 +88,13 @@ export function LocaleShell({ children, navbar, footer }: LocaleShellProps) {
     <div className="flex min-h-screen flex-col bg-slate-950">
       {navbar}
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {isTechnicalRoute ? (
+          children
+        ) : (
+          <SiteEffects>{children}</SiteEffects>
+        )}
+      </main>
 
       {footer}
     </div>

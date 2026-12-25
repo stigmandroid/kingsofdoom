@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * lib/cwl/archived-league.ts
+ *
+ * Responsabilidade:
+ * Consultar a divisão histórica da CWL na API ClashKing.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 type ArchivedCwlSeason = {
   season: string;
   warLeague?: { name?: string } | null;

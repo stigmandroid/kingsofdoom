@@ -25,7 +25,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 02/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.8.0
@@ -120,7 +120,7 @@ export function CwlOverview({ group, highlightedClanTag }: CwlOverviewProps) {
         {/*
          * Cabeçalho principal da CWL.
          */}
-        <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 lg:p-10">
+        <div data-kod-ambient data-kod-spotlight className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/70 p-6 sm:p-8 lg:p-10">
           {/*
            * Iluminação decorativa.
            */}
@@ -239,7 +239,7 @@ type CwlMetricProps = {
  */
 function CwlMetric({ label, value, detail }: CwlMetricProps) {
   return (
-    <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+    <article data-kod-spotlight data-kod-glow className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
       <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-500">
         <UiText value={label} />
       </p>

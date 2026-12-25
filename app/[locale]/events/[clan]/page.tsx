@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 26/08/2026
+ * 25/12/2026
  *
  * Versão:
  * 0.9.2
@@ -181,8 +181,8 @@ export default async function EventsPage({
          * ==================================================
          */}
 
-        <section className="mt-8">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6">
+        <section data-kod-reveal className="mt-8">
+          <div data-kod-spotlight data-kod-glow className="rounded-3xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-violet-400">
@@ -485,8 +485,8 @@ export default async function EventsPage({
          * ==================================================
          */}
 
-        <section className="mt-4">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6">
+        <section data-kod-reveal className="mt-4">
+          <div data-kod-spotlight data-kod-glow className="rounded-3xl border border-slate-800 bg-slate-900/45 p-5 sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[10px] font-black uppercase tracking-[0.2em] text-amber-400">

@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * repositories/war-archive.repository.ts
+ *
+ * Responsabilidade:
+ * Persistir e consultar o histórico de guerras.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { database } from "@/lib/db/database";
 
 export type WarArchiveResultType =

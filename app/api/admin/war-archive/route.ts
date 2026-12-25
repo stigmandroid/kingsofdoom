@@ -1,3 +1,21 @@
+/**
+ * ==========================================================
+ * Kings of Doom Command Center
+ * ----------------------------------------------------------
+ * Arquivo:
+ * app/api/admin/war-archive/route.ts
+ *
+ * Responsabilidade:
+ * Executar o arquivamento administrativo de guerras.
+ *
+ * Autor:
+ * stigmandroid
+ *
+ * Última atualização:
+ * 25/12/2026
+ * ==========================================================
+ */
+
 import { NextResponse } from "next/server";
 
 import { isCwlArchiveRequestAuthorized } from "@/lib/security/cwl-archive-auth";

@@ -191,7 +191,7 @@ function WarHistoryRow({
 
         <Link
           href={detailsHref}
-          className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-black uppercase tracking-wide text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
+          data-kod-spotlight className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-black uppercase tracking-wide text-slate-200 transition hover:border-amber-400/50 hover:text-amber-300"
         >
           <UiText value="Ver detalhes" />
         </Link>

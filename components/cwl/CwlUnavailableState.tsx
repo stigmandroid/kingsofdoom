@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  *
  * Versão:
  * 0.8.0
@@ -152,7 +152,7 @@ export function CwlUnavailableState({
 
                 <Link
                   href={`/${locale}/releases#roadmap`}
-                  className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-black text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
+                  data-kod-spotlight className="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-black text-slate-300 transition hover:border-amber-400/50 hover:text-amber-300"
                 >
                   <UiText value="Consultar roadmap" />
                 </Link>

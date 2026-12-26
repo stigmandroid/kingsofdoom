@@ -12,7 +12,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  * ==========================================================
  */
 
@@ -147,7 +147,7 @@ export default function KodaRedesign() {
           <h2 className="text-3xl font-black text-white sm:text-5xl">O que você pode acompanhar</h2>
           <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((feature) => (
-              <article key={feature.title} className="rounded-2xl border border-white/10 bg-[#020617] p-6">
+              <article key={feature.title} data-kod-spotlight className="rounded-2xl border border-white/10 bg-[#020617] p-6">
                 <h3 className="text-lg font-bold text-amber-400">{feature.title}</h3>
                 <p className="mt-3 text-sm leading-6 text-slate-300">{feature.description}</p>
               </article>

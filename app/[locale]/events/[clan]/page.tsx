@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  *
  * Versão:
  * 0.9.2
@@ -377,7 +377,7 @@ export default async function EventsPage({
                         <div className="mt-3 flex justify-center">
                           <Link
                             href={`/${locale}/events/${clan}/raid-weekend`}
-                            className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
+                            data-kod-spotlight className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
                           >
                             <UiText value="Ver ranking completo" />
                           </Link>
@@ -643,7 +643,7 @@ export default async function EventsPage({
                         <div className="mt-3 flex justify-center">
                           <Link
                             href={`/${locale}/events/${clan}/clan-games`}
-                            className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
+                            data-kod-spotlight className="rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-2 text-xs font-black text-slate-300 transition hover:border-slate-700 hover:text-white"
                           >
                             <UiText value="Ver ranking completo" />
                           </Link>

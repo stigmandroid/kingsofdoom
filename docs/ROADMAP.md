@@ -2747,7 +2747,7 @@ Priorizar ROADMAP.md (prioridades), SPRINT-BRIEF.md (escopo ativo), DEVELOPMENT-
 
 # Command Center — Atualização de 25/12/2026
 
-**Status:** Implementação local concluída; integração e homologação em produção pendentes.
+**Status:** Atualizado em 26/12/2026 — integração GitHub e homologação visual concluídas; confirmação HTTP final pendente.
 
 ## Motor visual e manutenção
 
@@ -2755,10 +2755,21 @@ Priorizar ROADMAP.md (prioridades), SPRINT-BRIEF.md (escopo ativo), DEVELOPMENT-
 - [x] Auditar autoria, cabeçalhos e comentários do inventário original de 248 arquivos.
 - [x] Implementar motor visual compartilhado e integrar a landing da KODA.
 - [x] Validar TypeScript e build de produção após H.4.
-- [ ] Integrar a branch de manutenção ao GitHub e publicar exclusivamente o Command Center na VPS.
-- [ ] Homologar Spotlight, Scroll Reveal, navegação, responsividade e acessibilidade em produção; ajustar conforme evidências.
+- [x] Integrar a branch de manutenção ao GitHub (PRs #1–#12; HEAD 3ed54a9).
+- [ ] Registrar a confirmação final do deploy exclusivo do Command Center e HTTP 21/21 na VPS.
+- [x] Homologar visualmente Spotlight, Scroll Reveal, navegação e responsividade.
+- [x] Homologar Royal Edition: Energy, Voltage, Ascension e Particles; J.6O aprovada em 10/10 verificações.
+- [ ] Validar especificamente movimento reduzido, navegação por teclado e acessibilidade.
 - [ ] Avaliar integração operacional do predicado de elegibilidade de coleta em intervenção própria.
 
 ## Continuidade
 
 Preservar as pendências anteriores de localização do histórico de novidades, roadmap público e PNGs. Este adendo trata exclusivamente do site e não altera as prioridades, versões ou operação do bot KODA.
+
+## Continuidade — 26/12/2026
+
+- [x] Consolidar RELEASES.md e preparar o catálogo público v1.5.0.
+- [ ] Integrar e publicar a atualização documental; verificar versão no rodapé e catálogo nos três idiomas.
+- [ ] R.29: investigar o vídeo oficial não entregue ao canal da KODA, sem reenvio automático ou alteração especulativa. Intervenção operacional delimitada, sem reordenar as sprints de produto.
+
+As prioridades comerciais e de produto dos adendos anteriores permanecem inalteradas. O lançamento Premium depende de aprovação comercial e homologação dos pagamentos e direitos. Não publicar preços antecipadamente. As pendências de eventos naturais, identidade, beta, coleta e entrega não são encerradas pela homologação visual do site.

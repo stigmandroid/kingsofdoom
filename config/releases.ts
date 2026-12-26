@@ -17,7 +17,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 23/12/2026
+ * 26/12/2026
  * ==========================================================
  */
 
@@ -145,10 +145,119 @@ export type RoadmapPhase = {
  */
 export const releases: Release[] = [
   {
+    "version": "1.5.0",
+    "title": "Shared Visual Experience & Source Maintenance",
+    "date": "2026-12-26",
+    "current": true,
+    "summary": "Consolidação do motor visual compartilhado, identidade exclusiva Royal Edition para a escalação competitiva e manutenção técnica do Command Center.",
+    "changes": [
+      {
+        "type": "technical",
+        "title": "Motor visual compartilhado",
+        "description": "Centralização dos efeitos em components/effects, incluindo a landing da KODA, sem controle independente de Spotlight e revelação; demonstrações e Studio preservados."
+      },
+      {
+        "type": "improvement",
+        "title": "Identidade visual do portal",
+        "description": "Iluminação ambiental suave, partículas, profundidade e transições consistentes; remoção dos raios diagonais estáticos e do corte horizontal na página de novidades."
+      },
+      {
+        "type": "improvement",
+        "title": "Entrada dos personagens",
+        "description": "Entrada lateral animada da KODA e do Lúcifer na Home."
+      },
+      {
+        "type": "improvement",
+        "title": "Spotlight compartilhado",
+        "description": "Intensidade reduzida a 30% da referência original, com destaque na superfície ativa mais interna e iluminação externa discreta."
+      },
+      {
+        "type": "improvement",
+        "title": "Bordas e elevação",
+        "description": "Bordas douradas e reflexos discretos; elevação de 7 px nos cards independentes e 2 px nas linhas, sem deslocar containers estruturais."
+      },
+      {
+        "type": "improvement",
+        "title": "Scroll Reveal",
+        "description": "Revelação progressiva de 1,1 s, escalonamento de 70 ms limitado a 280 ms e nova revelação ao reabrir seções expansíveis."
+      },
+      {
+        "type": "fix",
+        "title": "Navegação entre páginas",
+        "description": "Retorno imediato ao topo nas mudanças de rota, preservando rolagens suaves explicitamente solicitadas."
+      },
+      {
+        "type": "improvement",
+        "title": "Reflexos na navegação",
+        "description": "Reflexo luminoso nos controles de recrutamento, seletor de clãs, menu mobile e atalhos do rodapé."
+      },
+      {
+        "type": "improvement",
+        "title": "Padronização das páginas",
+        "description": "Aplicação do motor compartilhado na Home, guerras e histórico, CWL, eventos, membros, landing KODA e novidades; refinamento de tabelas, cards e estados de indisponibilidade."
+      },
+      {
+        "type": "feature",
+        "title": "Royal Edition",
+        "description": "Identidade exclusiva da escalação competitiva da CWL, com borda dourada permanente, fundo levemente dourado e quatro efeitos complementares."
+      },
+      {
+        "type": "feature",
+        "title": "Royal Energy",
+        "description": "Quatro segmentos luminosos sincronizados, separados por 25% do perímetro arredondado."
+      },
+      {
+        "type": "feature",
+        "title": "Royal Voltage",
+        "description": "Descargas elétricas douradas discretas em substituição ao Royal Inferno experimental, com 3 a 5 instâncias ativas distribuídas pelo perímetro e frequência ampliada."
+      },
+      {
+        "type": "feature",
+        "title": "Royal Ascension",
+        "description": "Entrada sequencial de titulares e reservas, preservando iluminação dourada da borda e acrescentando reflexo diagonal interno de 700 ms, iniciado 120 ms após a entrada de cada card."
+      },
+      {
+        "type": "feature",
+        "title": "Royal Particles",
+        "description": "Partículas douradas ascendentes contínuas, distribuídas por toda a altura do painel, sem pulsos coletivos."
+      },
+      {
+        "type": "improvement",
+        "title": "Responsividade dos efeitos",
+        "description": "Contornos arredondados respeitados, efeitos proporcionais em telas menores e ausência de rolagem horizontal na homologação visual."
+      },
+      {
+        "type": "technical",
+        "title": "Ciclo de vida dos efeitos",
+        "description": "Controle de animação por visibilidade, limpeza de recursos e tratamento de preferência por movimento reduzido; teste específico de acessibilidade ainda pendente."
+      },
+      {
+        "type": "technical",
+        "title": "Auditoria do código-fonte",
+        "description": "Revisão do inventário original de 248 arquivos, padronização de autoria e revisão direcionada de cabeçalhos e comentários, preservando o padrão existente."
+      },
+      {
+        "type": "fix",
+        "title": "CWL e respostas da API",
+        "description": "Tratamento direcionado de respostas esperadas de guerra privada ou CWL indisponível, mantendo diagnóstico de IP inválido e erros inesperados."
+      },
+      {
+        "type": "technical",
+        "title": "Elegibilidade de coleta",
+        "description": "Predicado restringido a motivos ativos de evento competitivo ou usuário; motivos exclusivamente organizacionais ou legados não bastam. Integração operacional ainda requer avaliação própria."
+      },
+      {
+        "type": "technical",
+        "title": "Homologação e integração",
+        "description": "TypeScript e build Next.js 16.2.11 aprovados, 66/66 páginas estáticas; PR #12 integrado ao main (3ed54a9). Homologação visual final J.6O: 10/10, incluindo mobile. Validação HTTP final da VPS ainda não apresentada."
+      }
+    ]
+  },
+  {
   "version": "1.4.0",
   "title": "KODA Premium Experience & Global Localization",
   "date": "2026-12-23",
-  "current": true,
+  "current": false,
   "summary": "Nova experiência pública da KODA, apresentação dos planos Premium e ampliação da internacionalização do Command Center em português, inglês e espanhol.",
   "changes": [
     {
@@ -194,7 +303,7 @@ export const releases: Release[] = [
     {
       "type": "technical",
       "title": "Escopo de localização remanescente",
-      "description": "Tradução integral do histórico antigo de novidades, roadmap público, mensagens secundárias e PNGs originais permanece para revisão; homologação visual final e publicação ainda pendentes."
+      "description": "Tradução integral do histórico antigo de novidades, roadmap público, mensagens secundárias e PNGs originais permanece para revisão; a experiência visual compartilhada foi homologada na v1.5.0."
     }
   ]
 },
@@ -2890,7 +2999,7 @@ export const roadmap: RoadmapPhase[] = [
       {
         title: "Convocação excepcional e linha de corte",
         description:
-          "Priorizar os elegíveis e apresentar candidatos para vagas em aberto, com justificativas e decisão final da liderança. Validar a ordem de convocação com as duas últimas CWLs.",
+          "Ordem sugerida de convocação já disponível; permanece a validação com as duas últimas CWLs e a decisão final da liderança.",
       },
     ],
   },
@@ -2951,7 +3060,7 @@ export const roadmap: RoadmapPhase[] = [
       {
         title: "Histórico de temporadas",
         description:
-          "Persistir e disponibilizar temporadas anteriores da CWL para consulta mesmo após o encerramento da liga atual.",
+          "Temporadas arquivadas já disponíveis; manter validação de integridade e cobertura histórica.",
       },
       {
         title: "Histórico de desempenho por jogador",
@@ -2971,7 +3080,7 @@ export const roadmap: RoadmapPhase[] = [
       {
         title: "Arquivo dos vencedores do Passe",
         description:
-          "Manter um histórico público dos vencedores oficiais do Passe de Temporada e das métricas que os tornaram elegíveis.",
+          "Vencedores oficiais já disponíveis por edição; ampliar e validar a cobertura das métricas históricas de elegibilidade.",
       },
       {
         title: "Evolução da inteligência competitiva",
@@ -3022,7 +3131,7 @@ export const roadmap: RoadmapPhase[] = [
       {
         title: "Localização completa do Arsenal",
         description:
-          "Concluir a revisão em Português do Brasil de Tropas, Feitiços e Máquinas de Cerco, mantendo nomes consistentes em todas as categorias.",
+          "Nomenclatura das sete categorias disponível em PT-BR, EN e ES; manter revisão residual e novos assets.",
       },
       {
         title: "Auditoria final de assets",
@@ -3043,7 +3152,7 @@ export const roadmap: RoadmapPhase[] = [
       {
         title: "Refinamento da landing pública",
         description:
-          "Evoluir conteúdo, screenshots e chamadas para contato na página pública do COC Bot.",
+          "Landing KODA redesenhada e motor visual compartilhado homologado; atualizar screenshots e conteúdo conforme evolução do produto.",
       },
       {
         title: "Estado completo da conta",

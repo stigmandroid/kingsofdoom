@@ -2474,5 +2474,193 @@
   "CWL Command Center": [
     "CWL Command Center",
     "Centro de mando de CWL"
+  ],
+  "Shared Visual Experience & Source Maintenance": [
+    "Shared Visual Experience & Source Maintenance",
+    "Experiencia visual compartida y mantenimiento del código"
+  ],
+  "Consolidação do motor visual compartilhado, identidade exclusiva Royal Edition para a escalação competitiva e manutenção técnica do Command Center.": [
+    "Consolidation of the shared visual engine, exclusive Royal Edition identity for the competitive lineup, and technical maintenance of the Command Center.",
+    "Consolidación del motor visual compartido, identidad exclusiva Royal Edition para la alineación competitiva y mantenimiento técnico del Command Center."
+  ],
+  "Motor visual compartilhado": [
+    "Shared visual engine",
+    "Motor visual compartido"
+  ],
+  "Centralização dos efeitos em components/effects, incluindo a landing da KODA, sem controle independente de Spotlight e revelação; demonstrações e Studio preservados.": [
+    "Effects centralized in components/effects, including the KODA landing page, without independent Spotlight or reveal controls; demos and Studio preserved.",
+    "Efectos centralizados en components/effects, incluida la página de KODA, sin controles independientes de Spotlight y revelado; demostraciones y Studio conservados."
+  ],
+  "Identidade visual do portal": [
+    "Portal visual identity",
+    "Identidad visual del portal"
+  ],
+  "Iluminação ambiental suave, partículas, profundidade e transições consistentes; remoção dos raios diagonais estáticos e do corte horizontal na página de novidades.": [
+    "Soft ambient lighting, particles, depth and consistent transitions; removal of static diagonal rays and the horizontal cutoff on the releases page.",
+    "Iluminación ambiental suave, partículas, profundidad y transiciones coherentes; eliminación de rayos diagonales estáticos y del corte horizontal en novedades."
+  ],
+  "Entrada dos personagens": [
+    "Character entrance",
+    "Entrada de personajes"
+  ],
+  "Entrada lateral animada da KODA e do Lúcifer na Home.": [
+    "Animated side entrance of KODA and Lucifer on the home page.",
+    "Entrada lateral animada de KODA y Lucifer en la página principal."
+  ],
+  "Spotlight compartilhado": [
+    "Shared Spotlight",
+    "Spotlight compartido"
+  ],
+  "Intensidade reduzida a 30% da referência original, com destaque na superfície ativa mais interna e iluminação externa discreta.": [
+    "Intensity reduced to 30% of the original reference, highlighting the innermost active surface with subtle outer lighting.",
+    "Intensidad reducida al 30% de la referencia original, destacando la superficie activa más interna con iluminación exterior discreta."
+  ],
+  "Bordas e elevação": [
+    "Borders and elevation",
+    "Bordes y elevación"
+  ],
+  "Bordas douradas e reflexos discretos; elevação de 7 px nos cards independentes e 2 px nas linhas, sem deslocar containers estruturais.": [
+    "Golden borders and subtle reflections; independent cards rise 7 px and rows 2 px, without moving structural containers.",
+    "Bordes dorados y reflejos discretos; elevación de 7 px en tarjetas independientes y 2 px en filas, sin desplazar contenedores estructurales."
+  ],
+  "Scroll Reveal": [
+    "Scroll Reveal",
+    "Scroll Reveal"
+  ],
+  "Revelação progressiva de 1,1 s, escalonamento de 70 ms limitado a 280 ms e nova revelação ao reabrir seções expansíveis.": [
+    "Progressive 1.1 s reveal, 70 ms stagger capped at 280 ms, and renewed reveal when expandable sections reopen.",
+    "Revelado progresivo de 1,1 s, escalonamiento de 70 ms limitado a 280 ms y nuevo revelado al reabrir secciones expandibles."
+  ],
+  "Navegação entre páginas": [
+    "Page navigation",
+    "Navegación entre páginas"
+  ],
+  "Retorno imediato ao topo nas mudanças de rota, preservando rolagens suaves explicitamente solicitadas.": [
+    "Immediate return to the top on route changes, preserving explicitly requested smooth scrolling.",
+    "Retorno inmediato al inicio al cambiar de ruta, conservando el desplazamiento suave solicitado explícitamente."
+  ],
+  "Reflexos na navegação": [
+    "Navigation reflections",
+    "Reflejos de navegación"
+  ],
+  "Reflexo luminoso nos controles de recrutamento, seletor de clãs, menu mobile e atalhos do rodapé.": [
+    "Light reflections on recruitment controls, clan selector, mobile menu and footer shortcuts.",
+    "Reflejos luminosos en controles de reclutamiento, selector de clanes, menú móvil y accesos del pie de página."
+  ],
+  "Padronização das páginas": [
+    "Page consistency",
+    "Uniformidad de páginas"
+  ],
+  "Aplicação do motor compartilhado na Home, guerras e histórico, CWL, eventos, membros, landing KODA e novidades; refinamento de tabelas, cards e estados de indisponibilidade.": [
+    "Shared engine applied to Home, wars and history, CWL, events, members, KODA landing and releases; refined tables, cards and unavailable states.",
+    "Motor compartido aplicado a inicio, guerras e historial, CWL, eventos, miembros, página KODA y novedades; mejoras en tablas, tarjetas y estados de indisponibilidad."
+  ],
+  "Royal Edition": [
+    "Royal Edition",
+    "Royal Edition"
+  ],
+  "Identidade exclusiva da escalação competitiva da CWL, com borda dourada permanente, fundo levemente dourado e quatro efeitos complementares.": [
+    "Exclusive identity for the competitive CWL lineup, with a permanent golden border, lightly golden background and four complementary effects.",
+    "Identidad exclusiva de la alineación competitiva de CWL, con borde dorado permanente, fondo ligeramente dorado y cuatro efectos complementarios."
+  ],
+  "Royal Energy": [
+    "Royal Energy",
+    "Royal Energy"
+  ],
+  "Quatro segmentos luminosos sincronizados, separados por 25% do perímetro arredondado.": [
+    "Four synchronized luminous segments separated by 25% of the rounded perimeter.",
+    "Cuatro segmentos luminosos sincronizados, separados por el 25% del perímetro redondeado."
+  ],
+  "Royal Voltage": [
+    "Royal Voltage",
+    "Royal Voltage"
+  ],
+  "Descargas elétricas douradas discretas em substituição ao Royal Inferno experimental, com 3 a 5 instâncias ativas distribuídas pelo perímetro e frequência ampliada.": [
+    "Subtle golden electrical discharges replace experimental Royal Inferno, with 3 to 5 active instances distributed around the perimeter and increased frequency.",
+    "Descargas eléctricas doradas discretas sustituyen al Royal Inferno experimental, con 3 a 5 instancias activas distribuidas por el perímetro y mayor frecuencia."
+  ],
+  "Royal Ascension": [
+    "Royal Ascension",
+    "Royal Ascension"
+  ],
+  "Entrada sequencial de titulares e reservas, preservando iluminação dourada da borda e acrescentando reflexo diagonal interno de 700 ms, iniciado 120 ms após a entrada de cada card.": [
+    "Sequential entrance of starters and reserves, preserving golden border lighting and adding a 700 ms internal diagonal reflection starting 120 ms after each card enters.",
+    "Entrada secuencial de titulares y suplentes, conservando la iluminación dorada del borde y añadiendo un reflejo diagonal interno de 700 ms que comienza 120 ms después de la entrada de cada tarjeta."
+  ],
+  "Royal Particles": [
+    "Royal Particles",
+    "Royal Particles"
+  ],
+  "Partículas douradas ascendentes contínuas, distribuídas por toda a altura do painel, sem pulsos coletivos.": [
+    "Continuous rising golden particles distributed throughout the panel height, without collective pulses.",
+    "Partículas doradas ascendentes continuas distribuidas por toda la altura del panel, sin pulsos colectivos."
+  ],
+  "Responsividade dos efeitos": [
+    "Responsive effects",
+    "Efectos adaptables"
+  ],
+  "Contornos arredondados respeitados, efeitos proporcionais em telas menores e ausência de rolagem horizontal na homologação visual.": [
+    "Rounded outlines respected, proportional effects on smaller screens and no horizontal scrolling in visual acceptance testing.",
+    "Contornos redondeados respetados, efectos proporcionales en pantallas pequeñas y ausencia de desplazamiento horizontal en la validación visual."
+  ],
+  "Ciclo de vida dos efeitos": [
+    "Effects lifecycle",
+    "Ciclo de vida de los efectos"
+  ],
+  "Controle de animação por visibilidade, limpeza de recursos e tratamento de preferência por movimento reduzido; teste específico de acessibilidade ainda pendente.": [
+    "Visibility-based animation control, resource cleanup and reduced-motion preference handling; specific accessibility testing remains pending.",
+    "Control de animación por visibilidad, liberación de recursos y gestión de la preferencia de movimiento reducido; prueba específica de accesibilidad pendiente."
+  ],
+  "Auditoria do código-fonte": [
+    "Source code audit",
+    "Auditoría del código fuente"
+  ],
+  "Revisão do inventário original de 248 arquivos, padronização de autoria e revisão direcionada de cabeçalhos e comentários, preservando o padrão existente.": [
+    "Review of the original inventory of 248 files, standardized authorship and targeted header and comment review, preserving the existing convention.",
+    "Revisión del inventario original de 248 archivos, normalización de autoría y revisión específica de encabezados y comentarios, conservando el estándar existente."
+  ],
+  "CWL e respostas da API": [
+    "CWL and API responses",
+    "CWL y respuestas de la API"
+  ],
+  "Tratamento direcionado de respostas esperadas de guerra privada ou CWL indisponível, mantendo diagnóstico de IP inválido e erros inesperados.": [
+    "Targeted handling of expected private war or unavailable CWL responses, retaining invalid IP and unexpected error diagnostics.",
+    "Gestión específica de respuestas esperadas de guerra privada o CWL no disponible, manteniendo diagnósticos de IP inválida y errores inesperados."
+  ],
+  "Elegibilidade de coleta": [
+    "Collection eligibility",
+    "Elegibilidad de recopilación"
+  ],
+  "Predicado restringido a motivos ativos de evento competitivo ou usuário; motivos exclusivamente organizacionais ou legados não bastam. Integração operacional ainda requer avaliação própria.": [
+    "Predicate restricted to active competitive-event or user reasons; organizational or legacy reasons alone are insufficient. Operational integration still requires separate evaluation.",
+    "Predicado limitado a motivos activos de evento competitivo o usuario; los motivos exclusivamente organizativos o heredados no bastan. La integración operativa aún requiere evaluación específica."
+  ],
+  "Homologação e integração": [
+    "Acceptance and integration",
+    "Validación e integración"
+  ],
+  "TypeScript e build Next.js 16.2.11 aprovados, 66/66 páginas estáticas; PR #12 integrado ao main (3ed54a9). Homologação visual final J.6O: 10/10, incluindo mobile. Validação HTTP final da VPS ainda não apresentada.": [
+    "TypeScript and Next.js 16.2.11 build passed, 66/66 static pages; PR #12 merged into main (3ed54a9). Final J.6O visual acceptance: 10/10, including mobile. Final VPS HTTP validation not yet reported.",
+    "TypeScript y compilación Next.js 16.2.11 aprobados, 66/66 páginas estáticas; PR #12 integrado en main (3ed54a9). Validación visual final J.6O: 10/10, incluido móvil. Validación HTTP final de VPS aún no presentada."
+  ],
+  "Temporadas arquivadas já disponíveis; manter validação de integridade e cobertura histórica.": [
+    "Archived seasons are available; continue validating integrity and historical coverage.",
+    "Temporadas archivadas disponibles; mantener la validación de integridad y cobertura histórica."
+  ],
+  "Vencedores oficiais já disponíveis por edição; ampliar e validar a cobertura das métricas históricas de elegibilidade.": [
+    "Official winners available by edition; expand and validate historical eligibility metric coverage.",
+    "Ganadores oficiales disponibles por edición; ampliar y validar la cobertura de métricas históricas de elegibilidad."
+  ],
+  "Nomenclatura das sete categorias disponível em PT-BR, EN e ES; manter revisão residual e novos assets.": [
+    "Naming for all seven categories available in PT-BR, EN and ES; continue remaining review and new assets.",
+    "Nomenclatura de las siete categorías disponible en PT-BR, EN y ES; mantener revisión residual y nuevos recursos."
+  ],
+  "Landing KODA redesenhada e motor visual compartilhado homologado; atualizar screenshots e conteúdo conforme evolução do produto.": [
+    "KODA landing redesigned and shared visual engine accepted; update screenshots and content as the product evolves.",
+    "Página KODA rediseñada y motor visual compartido validado; actualizar capturas y contenido según evolucione el producto."
+  ],
+  "Ordem sugerida de convocação já disponível; permanece a validação com as duas últimas CWLs e a decisão final da liderança.": [
+    "Suggested call-up order available; validation against the last two CWLs and final leadership decision remain pending.",
+    "Orden sugerido de convocatoria disponible; quedan pendientes la validación con las dos últimas CWL y la decisión final del liderazgo."
   ]
 }

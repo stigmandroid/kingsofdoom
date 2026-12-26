@@ -16,6 +16,8 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
   panel.append(canvas);
   let visible = false, frame = 0, entered = false, last = 0;
   let sparks: { x:number; y:number; speed:number; alpha:number; size:number }[] = [];
+  let voltage: { distance:number; born:number; life:number; length:number; seed:number }[] = [];
+  let nextVoltage=0;
   const players = Array.from(panel.querySelectorAll<HTMLElement>("[data-kod-royal-starters] > *"));
   players.forEach((el,i) => el.style.setProperty("--kod-royal-delay", `${i*100}ms`));
   function stop() { if (frame) cancelAnimationFrame(frame); frame=0; }
@@ -32,11 +34,9 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
     const dt=Math.max(0,Math.min((t-last)/1000, .05)); last=t;
     if (r<=x || b<=y) { frame=requestAnimationFrame(draw); return; }
     const radius=Math.min(parseFloat(getComputedStyle(panel).borderTopLeftRadius)||0,(r-x)/2,(b-y)/2);
-    const power=!compact && panel.matches(":hover")?1.35:1;
-    const scale=compact?.5:1;
     const horizontal=r-x-2*radius, vertical=b-y-2*radius;
     const arc=Math.PI*radius/2, perimeter=2*(horizontal+vertical)+4*arc;
-    // Percorre retas e arcos tangentes, orientando cada chama pela normal externa.
+    // Percorre retas e arcos tangentes, orientando cada descarga pela normal externa.
     function pointAt(distance:number): [number,number,number] {
       let d=distance;
       const segments:[number,number,number,number,boolean][]=[
@@ -50,14 +50,34 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
       }
       return [x+radius,y,0];
     }
-    const count=Math.max(1,Math.ceil(perimeter/(10*scale)));
-    for(let i=0;i<count;i++){
-      const [px,py,angle]=pointAt(i*perimeter/count);
-      const ht=Math.min(38,(12+(Math.sin(i*2.1+t*.004)+Math.sin(i*.7-t*.006)+2)*7)*power),sway=Math.sin(t*.006+i)*8;
-      ctx.save();ctx.translate(px,py);ctx.rotate(angle);ctx.scale(scale,scale);
-      const g=ctx.createLinearGradient(0,3,0,-ht);
-      g.addColorStop(0,"rgba(255,228,140,.95)");g.addColorStop(.25,"rgba(255,157,30,.85)");g.addColorStop(.65,"rgba(244,52,8,.55)");g.addColorStop(1,"rgba(130,12,0,0)");
-      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-8,3);ctx.bezierCurveTo(-14,-ht*.35,sway-4,-ht*.7,sway,-ht);ctx.bezierCurveTo(sway+8,-ht*.55,12,-ht*.3,9,3);ctx.fill();ctx.restore();
+    // Royal Voltage: descargas locais discretas, sem pulsar a borda permanente.
+    if(t>=nextVoltage){
+      voltage.push({distance:Math.random()*perimeter,born:t,life:450+Math.random()*450,length:14+Math.random()*24,seed:Math.random()*100});
+      nextVoltage=t+850+Math.random()*300;
+    }
+    voltage=voltage.filter(v=>t-v.born<v.life);
+    const scale=compact?.65:1;
+    for(const v of voltage){
+      const age=(t-v.born)/v.life;
+      ctx.save();ctx.globalAlpha=Math.sin(age*Math.PI)*.85;
+      ctx.beginPath();
+      for(let j=0;j<=8;j++){
+        const k=j/8,[px,py,angle]=pointAt((v.distance+k*v.length*scale)%perimeter);
+        const z=Math.sin(k*Math.PI)*(2+3*Math.abs(Math.sin(j*5.3+v.seed+t*.004)))*scale;
+        const xx=px+Math.sin(angle)*z,yy=py-Math.cos(angle)*z;
+        if(j===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);
+      }
+      ctx.shadowColor="#ffbd48";ctx.shadowBlur=6;ctx.strokeStyle="#ffb32e";ctx.lineWidth=2*scale;ctx.stroke();
+      ctx.shadowBlur=2;ctx.strokeStyle="#fff0bb";ctx.lineWidth=.8*scale;ctx.stroke();
+      const [px,py,angle]=pointAt((v.distance+v.length*scale*.5)%perimeter);
+      const nx=Math.sin(angle),ny=-Math.cos(angle),d=5*scale;
+      ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(px+nx*d*.5-ny*2,py+ny*d*.5+nx*2);ctx.lineTo(px+nx*d,py+ny*d);ctx.stroke();
+      ctx.shadowBlur=0;ctx.fillStyle="#ffdc85";
+      for(let j=0;j<3;j++){
+        const dist=age*(6+j*3)*scale;
+        ctx.beginPath();ctx.arc(px+nx*dist-ny*(j-1)*age*5,py+ny*dist+nx*(j-1)*age*5,.65,0,Math.PI*2);ctx.fill();
+      }
+      ctx.restore();
     }
     ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.92]);ctx.lineDashOffset=-t*.12;ctx.beginPath();ctx.roundRect(x,y,r-x,b-y,radius);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
     // População constante, distribuída desde o primeiro quadro por toda a altura.
@@ -74,7 +94,7 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
     ctx.restore();
     frame=requestAnimationFrame(draw);
   }
-  function sync(){stop();if(visible&&!motion.matches&&!document.hidden){if(!entered){entered=true;panel?.setAttribute("data-kod-royal-enter", "");}last=performance.now();frame=requestAnimationFrame(draw);}else{ctx?.clearRect(0,0,canvas.width,canvas.height);sparks=[];}}
+  function sync(){stop();if(visible&&!motion.matches&&!document.hidden){if(!entered){entered=true;panel?.setAttribute("data-kod-royal-enter", "");}last=performance.now();frame=requestAnimationFrame(draw);}else{ctx?.clearRect(0,0,canvas.width,canvas.height);sparks=[];voltage=[];nextVoltage=0;}}
   const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:0});
   observer.observe(panel);motion.addEventListener("change",sync);document.addEventListener("visibilitychange",sync);
   return ()=>{stop();observer.disconnect();motion.removeEventListener("change",sync);document.removeEventListener("visibilitychange",sync);canvas.remove();panel.removeAttribute("data-kod-royal-enter");players.forEach(el=>el.style.removeProperty("--kod-royal-delay"));};

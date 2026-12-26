@@ -59,21 +59,7 @@
   isolation: isolate;
 }
 
-.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    460px circle at var(--kod-mx, 50%) var(--kod-my, 50%),
-    rgba(var(--kod-effect-light), .13),
-    transparent 69%
-  );
-  transition: opacity .3s ease;
-}
+
 
 /* Reflexo luminoso dos botões principais. */
 
@@ -133,10 +119,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .kod-effects-root
-  [data-kod-spotlight-active="true"]::before {
-    opacity: 1;
-  }
+
 
   .kod-effects-root [data-kod-glow]:hover {
     box-shadow:
@@ -295,17 +278,7 @@
 
 /* Iluminação acima do fundo dos cards. */
 
-.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
-  z-index: 1;
-  background: radial-gradient(
-    420px circle at var(--kod-mx, 50%) var(--kod-my, 50%),
-    rgba(237, 188, 100, .20),
-    rgba(196, 161, 91, .07) 35%,
-    transparent 70%
-  );
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
+
 
 /* Iluminação ambiental dos painéis principais. */
 
@@ -416,13 +389,8 @@
 }
 /* O brilho acompanha o cursor sobre a superfície, sem capturar cliques. */
 @media (prefers-reduced-motion: no-preference) {
-  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
-    z-index: 5;
-    mix-blend-mode: normal;
-    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.68), rgba(237,188,100,.32) 35%, transparent 85%);
-    transition: opacity .18s ease;
-  }
-  .kod-effects-root [data-kod-spotlight-active="true"]::before { opacity: 1; }
+
+
 }
 /* Reflexos também nas áreas externas ao conteúdo principal. */
 [data-kod-nav-shine] {
@@ -451,7 +419,7 @@
 /* Revelação explícita sem interferir na transformação de hover. */
 @media (prefers-reduced-motion: no-preference) {
   .kod-effects-root [data-kod-reveal-state="visible"] {
-    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) backwards;
+    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) var(--kod-reveal-delay, 0ms) backwards;
   }
   .kod-effects-root :is([data-kod-reveal], [data-kod-reveal-state]):focus-within { animation: none; opacity: 1; }
 }
@@ -521,22 +489,33 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .kod-effects-root [data-kod-reveal-state="visible"] {
-    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) backwards;
+    animation: kodScrollReveal 1.1s cubic-bezier(.16,1,.3,1) var(--kod-reveal-delay, 0ms) backwards;
   }
-  .kod-effects-root [data-kod-spotlight]:not(.koda-landing *)::before {
-    background: radial-gradient(260px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.68), rgba(237,188,100,.32) 40%, transparent 85%);
-  }
+
   [data-kod-nav-shine]:hover, [data-kod-nav-shine]:focus-visible {
     color: #f5c46b;
     text-shadow: 0 0 9px #edbc64, 0 0 20px #edbc6480;
   }
 }
 
-/* J5: iluminação localizada acima do conteúdo, sem interceptar cliques. */
+/* J6: iluminação compartilhada, com ativação por hover e coordenadas locais. */
 @media (prefers-reduced-motion: no-preference) {
-  .kod-effects-root [data-kod-spotlight-active="true"]::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit;
-    z-index: 20; pointer-events: none; opacity: 1; mix-blend-mode: normal;
-    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.68), rgba(237,188,100,.32) 35%, transparent 85%);
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.42), rgba(237,188,100,.18) 40%, transparent 80%);
+    transition: opacity .25s ease;
   }
+  .kod-effects-root [data-kod-spotlight-active="true"]::before { opacity: 1; }
+  @media (any-hover: hover) {
+    .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature):hover:not(:has([data-kod-spotlight]:hover))::before { opacity: 1; }
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+
 }

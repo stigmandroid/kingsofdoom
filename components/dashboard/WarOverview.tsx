@@ -341,7 +341,7 @@ export function WarOverview({
     return (
       <section className="border-b border-slate-800 bg-slate-950">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-          <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
+          <div data-kod-reveal data-kod-spotlight className="rounded-3xl border border-slate-800 bg-slate-900/60 p-8">
             <p className="font-semibold text-slate-400">
               <UiText value="As informações da guerra estão incompletas." />
             </p>
@@ -491,7 +491,7 @@ function WarClanSide({
 }: WarClanSideProps) {
   const locale = useLocale();
   return (
-    <div className="flex flex-col items-center p-7 text-center sm:p-10">
+    <div data-kod-reveal data-kod-spotlight className="flex flex-col items-center p-7 text-center sm:p-10">
       <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-500">
         <UiText value={label} />
       </p>
@@ -550,7 +550,7 @@ type WarDetailProps = {
  */
 function WarDetail({ label, value }: WarDetailProps) {
   return (
-    <div className="bg-slate-900 px-5 py-5 text-center">
+    <div data-kod-reveal data-kod-spotlight className="bg-slate-900 px-5 py-5 text-center">
       <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
         <UiText value={label} />
       </p>

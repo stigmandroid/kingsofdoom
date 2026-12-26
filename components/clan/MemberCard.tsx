@@ -117,7 +117,7 @@ export function MemberCard({
   const bestRankedPosition = player?.legendStatistics?.bestSeason?.rank;
 
   return (
-    <article className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-black/30">
+    <article data-kod-reveal data-kod-spotlight className="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-amber-400/40 hover:bg-slate-900 hover:shadow-2xl hover:shadow-black/30">
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent transition duration-300 group-hover:via-amber-400/70" />
 
       <header className="flex items-start gap-4">

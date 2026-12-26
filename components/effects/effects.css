@@ -554,6 +554,32 @@
   [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > * { animation: kodRoyalAscension .95s ease-out var(--kod-royal-delay,0ms) both; }
   @keyframes kodRoyalAscension { 0% { opacity:.3; transform:translateY(25px); } 55% { box-shadow:0 0 26px #ffae5266; border-color:#ffe0a0; } 100% { opacity:1; transform:none; } }
   [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > *:focus-within { animation:none; opacity:1; }
+  /* J6O: reflexo diagonal dos botões, sincronizado com a ascensão de cada jogador. */
+  [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > * {
+    position: relative;
+    isolation: isolate;
+  }
+  [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > *::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,215,140,.65) 50%, transparent 60%);
+    background-size: 300% 100%;
+    background-repeat: no-repeat;
+    opacity: 0;
+    animation: kodRoyalCardShine .7s ease-out calc(var(--kod-royal-delay, 0ms) + 120ms) both;
+  }
+  @keyframes kodRoyalCardShine {
+    0% { background-position: 100% 0; opacity: 0; }
+    15% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { background-position: 0% 0; opacity: 0; }
+  }
+  [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > *:focus-within::after { animation: none; opacity: 0; }
+
 }
 @media (prefers-reduced-motion: reduce) { .kod-royal-canvas { display:none; } }
 

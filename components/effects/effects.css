@@ -508,7 +508,7 @@
     pointer-events: none;
     z-index: 2;
     opacity: 0;
-    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.42), rgba(237,188,100,.18) 40%, transparent 80%);
+    background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.21), rgba(237,188,100,.09) 40%, transparent 80%);
     transition: opacity .25s ease;
   }
   .kod-effects-root [data-kod-spotlight-active="true"]::before { opacity: 1; }

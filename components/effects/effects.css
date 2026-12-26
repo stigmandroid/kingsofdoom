@@ -556,3 +556,8 @@
   [data-kod-royal-enter] [data-kod-royal-starters] > *:focus-within { animation:none; opacity:1; }
 }
 @media (prefers-reduced-motion: reduce) { .kod-royal-canvas { display:none; } }
+
+/* J6L: chamas proporcionais em telas compactas. */
+@media (max-width: 640px) {
+  .kod-royal-canvas { inset:-20px; width:calc(100% + 40px); height:calc(100% + 40px); }
+}

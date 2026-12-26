@@ -92,7 +92,7 @@ export function CwlPostSeasonSummary({ data }: CwlPostSeasonSummaryProps) {
           <div className="divide-y divide-slate-800">
             {data.players.map((player) => (
               <div
-                key={player.tag}
+                key={player.tag} data-kod-reveal data-kod-spotlight data-kod-row
                 className="grid grid-cols-[minmax(220px,1.6fr)_90px_90px_90px_90px_110px_110px] items-center bg-slate-950/70 px-4 py-4"
               >
                 <div className="min-w-0">
@@ -129,7 +129,7 @@ export function CwlPostSeasonSummary({ data }: CwlPostSeasonSummaryProps) {
 
 function MobilePlayerCard({ player }: { player: CwlPostSeasonPlayer }) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40">
+    <article data-kod-reveal data-kod-spotlight data-kod-glow className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/40">
       <div className="px-4 py-4">
         <p
           translate="no"

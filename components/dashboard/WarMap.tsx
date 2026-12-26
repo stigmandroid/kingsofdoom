@@ -336,7 +336,7 @@ function WarSummary({ clanName, summary, perspective }: WarSummaryProps) {
     perspective === "own" ? "text-emerald-400" : "text-red-400";
 
   return (
-    <article className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+    <article data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
       <h3
         translate="no"
         className="notranslate truncate text-lg font-black text-white"
@@ -414,7 +414,7 @@ function WarMapRow({
   const { clan, opponent } = row;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
+    <article data-kod-reveal data-kod-spotlight data-kod-glow className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950/70">
       <div className="grid lg:grid-cols-[1fr_auto_1fr]">
         <WarMapMember
           member={clan}

@@ -124,7 +124,7 @@ function WarHistoryRow({
   const detailsHref = `/${locale}/war/${clanSlug}/history/${war.warKey}`;
 
   return (
-    <article
+    <article data-kod-reveal data-kod-spotlight data-kod-row
       className={[
         "relative",
         appearance.background,

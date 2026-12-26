@@ -205,7 +205,7 @@ export function CwlSeasonProgress({
           <div className="divide-y divide-slate-800">
             {progress.map((clan) => (
               <div
-                key={clan.tag}
+                key={clan.tag} data-kod-reveal data-kod-spotlight data-kod-row
                 className="grid items-center bg-slate-950/70 px-4 py-4"
                 style={{
                   gridTemplateColumns: `minmax(240px, 1fr) repeat(${totalRounds}, 90px)`,
@@ -270,7 +270,7 @@ export function CwlSeasonProgress({
         <div className="mt-8 space-y-4 md:hidden">
           {progress.map((clan) => (
             <article
-              key={clan.tag}
+              key={clan.tag} data-kod-reveal data-kod-spotlight data-kod-row
               className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4"
             >
               {/*

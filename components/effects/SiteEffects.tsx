@@ -92,9 +92,11 @@ export function SiteEffects({ children }: SiteEffectsProps) {
           return;
         }
 
+        if (element.closest("details:not([open])") || !element.getClientRects().length) return;
+
         // Avoid hiding an already visible panel after hydration.
         const rect = element.getBoundingClientRect();
-        if (rect.top < window.innerHeight && rect.bottom > 0) {
+        if (!element.closest("details[data-kod-expand][open]") && rect.top < window.innerHeight && rect.bottom > 0) {
           element.dataset.kodRevealState = "settled";
           return;
         }
@@ -246,6 +248,20 @@ export function SiteEffects({ children }: SiteEffectsProps) {
       configureMotion();
     }
 
+    function onDetailsToggle(event: Event) {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement) || !details.hasAttribute("data-kod-expand")) return;
+      details.querySelectorAll<HTMLElement>("[data-kod-reveal]").forEach(element => {
+        observer?.unobserve(element);
+        observed.delete(element);
+        delete element.dataset.kodRevealState;
+        element.style.removeProperty("--kod-reveal-delay");
+      });
+      if (details.open) registerReveals();
+      else clearSpotlight();
+    }
+    root.addEventListener("toggle", onDetailsToggle, true);
+
     const mutations = new MutationObserver(
       registerReveals,
     );
@@ -268,6 +284,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
     return () => {
       observer?.disconnect();
       mutations.disconnect();
+      root.removeEventListener("toggle", onDetailsToggle, true);
       observed.clear();
 
       delete root.dataset.kodPageReady;

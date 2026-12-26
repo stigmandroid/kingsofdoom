@@ -517,7 +517,7 @@ export function KodaCompetitiveHome({
                 counter={`${reservesFilled}/3`}
               />
 
-              <div className="mt-4 grid gap-3 md:grid-cols-3">
+              <div data-kod-royal-reserves className="mt-4 grid gap-3 md:grid-cols-3">
                 {reserves.map((slot) => (
                   <PlayerSlot
                     key={`${slot.clan}-reserve-${slot.slot}`}

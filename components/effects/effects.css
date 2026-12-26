@@ -551,9 +551,9 @@
 }
 .kod-royal-canvas { position:absolute; inset:-40px; width:calc(100% + 80px); height:calc(100% + 80px); pointer-events:none; z-index:3; }
 @media (prefers-reduced-motion: no-preference) {
-  [data-kod-royal-enter] [data-kod-royal-starters] > * { animation: kodRoyalAscension .95s ease-out var(--kod-royal-delay,0ms) both; }
+  [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > * { animation: kodRoyalAscension .95s ease-out var(--kod-royal-delay,0ms) both; }
   @keyframes kodRoyalAscension { 0% { opacity:.3; transform:translateY(25px); } 55% { box-shadow:0 0 26px #ffae5266; border-color:#ffe0a0; } 100% { opacity:1; transform:none; } }
-  [data-kod-royal-enter] [data-kod-royal-starters] > *:focus-within { animation:none; opacity:1; }
+  [data-kod-royal-enter] :is([data-kod-royal-starters], [data-kod-royal-reserves]) > *:focus-within { animation:none; opacity:1; }
 }
 @media (prefers-reduced-motion: reduce) { .kod-royal-canvas { display:none; } }
 

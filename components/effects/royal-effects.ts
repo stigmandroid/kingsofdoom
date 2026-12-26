@@ -18,7 +18,7 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
   let sparks: { x:number; y:number; speed:number; alpha:number; size:number }[] = [];
   let voltage: { distance:number; born:number; life:number; length:number; seed:number }[] = [];
   let nextVoltage=0;
-  const players = Array.from(panel.querySelectorAll<HTMLElement>("[data-kod-royal-starters] > *"));
+  const players = Array.from(panel.querySelectorAll<HTMLElement>("[data-kod-royal-starters] > *, [data-kod-royal-reserves] > *"));
   players.forEach((el,i) => el.style.setProperty("--kod-royal-delay", `${i*100}ms`));
   function stop() { if (frame) cancelAnimationFrame(frame); frame=0; }
   function draw(t:number) {
@@ -51,11 +51,23 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
       return [x+radius,y,0];
     }
     // Royal Voltage: descargas locais discretas, sem pulsar a borda permanente.
-    if(t>=nextVoltage){
-      voltage.push({distance:Math.random()*perimeter,born:t,life:450+Math.random()*450,length:14+Math.random()*24,seed:Math.random()*100});
-      nextVoltage=t+850+Math.random()*300;
-    }
     voltage=voltage.filter(v=>t-v.born<v.life);
+    if(t>=nextVoltage || voltage.length<3){
+      while(voltage.length<3 || (voltage.length<5 && t>=nextVoltage)){
+        // Choose the largest free arc to keep concurrent discharges separated.
+        const positions=voltage.map(v=>v.distance/perimeter%1).sort((a,b)=>a-b);
+        let position=Math.random();
+        if(positions.length){
+          let gap=-1;
+          for(let i=0;i<positions.length;i++){
+            const end=i+1<positions.length?positions[i+1]:positions[0]+1;
+            if(end-positions[i]>gap){gap=end-positions[i];position=(positions[i]+gap*(.35+Math.random()*.3))%1;}
+          }
+        }
+        voltage.push({distance:position*perimeter,born:t,life:650+Math.random()*250,length:14+Math.random()*24,seed:Math.random()*100});
+        nextVoltage=t+180+Math.random()*120;
+      }
+    }
     const scale=compact?.65:1;
     for(const v of voltage){
       const age=(t-v.born)/v.life;
@@ -79,7 +91,7 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
       }
       ctx.restore();
     }
-    ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.92]);ctx.lineDashOffset=-t*.12;ctx.beginPath();ctx.roundRect(x,y,r-x,b-y,radius);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+    ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.42,perimeter*.08,perimeter*.42]);ctx.lineDashOffset=-t*.12;ctx.beginPath();ctx.roundRect(x,y,r-x,b-y,radius);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
     // População constante, distribuída desde o primeiro quadro por toda a altura.
     const target=Math.min(compact?100:140,Math.max(45,Math.round((r-x)*(b-y)/11000)));
     const makeSpark=(initial:boolean)=>({x:Math.random(),y:initial?Math.random():1,speed:35+Math.random()*65,alpha:.35+Math.random()*.5,size:1+Math.random()*1.3});

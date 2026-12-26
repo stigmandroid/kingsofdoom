@@ -126,7 +126,7 @@ type PendingColumnProps = {
 
 function PendingColumn({ emoji, title, members }: PendingColumnProps) {
   return (
-    <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
+    <div data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-2xl border border-slate-800 bg-slate-950/70 p-5">
       <h3 className="font-black text-lg">
         {emoji} {title}
       </h3>
@@ -138,7 +138,7 @@ function PendingColumn({ emoji, title, members }: PendingColumnProps) {
 
         {members.map((member) => (
           <div
-            key={member.tag}
+            key={member.tag} data-kod-reveal data-kod-spotlight data-kod-row
             className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900 px-3 py-2"
           >
             <span className="font-semibold">#{member.mapPosition}</span>

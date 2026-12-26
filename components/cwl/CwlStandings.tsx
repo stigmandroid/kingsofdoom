@@ -127,7 +127,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
               });
 
               return (
-                <div key={standing.tag} className="bg-slate-950/70 px-4 py-4">
+                <div key={standing.tag} data-kod-reveal data-kod-spotlight data-kod-row className="bg-slate-950/70 px-4 py-4">
                   {/*
                    * Cabeçalho do clã.
                    */}
@@ -248,7 +248,7 @@ export function CwlStandings({ wars, season, leagueName }: CwlStandingsProps) {
 
               return (
                 <div
-                  key={standing.tag}
+                  key={standing.tag} data-kod-reveal data-kod-spotlight data-kod-row
                   className="grid grid-cols-[72px_minmax(0,1fr)_100px_120px_110px] items-center bg-slate-950/70 px-4 py-4"
                 >
                   <div

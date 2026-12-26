@@ -677,7 +677,7 @@ function UnallocatedPlayers({
   const decimal = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
 
   return (
-    <details data-kod-reveal className="relative mt-6 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 shadow-[0_0_40px_rgba(251,191,36,0.06)]">
+    <details data-kod-reveal data-kod-expand className="relative mt-6 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 shadow-[0_0_40px_rgba(251,191,36,0.06)]">
       <summary className="cursor-pointer px-5 py-4 text-lg font-bold text-white sm:px-7">
         <span
           aria-hidden="true"
@@ -700,7 +700,7 @@ function UnallocatedPlayers({
             const href = `/${locale}/cwl/${clanSlug}/jogadores/${encodeURIComponent(playerTag.replace(/^#/, ""))}`;
 
             return (
-              <li key={playerTag} className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
+              <li key={playerTag} data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-bold text-white">

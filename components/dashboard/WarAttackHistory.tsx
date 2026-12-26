@@ -163,7 +163,7 @@ type AttackSectionProps = {
  */
 function AttackSection({ title, children }: AttackSectionProps) {
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
+    <section data-kod-reveal data-kod-spotlight data-kod-glow className="rounded-xl border border-slate-800 bg-slate-900/40 p-3">
       <h4 className="text-[10px] font-black uppercase tracking-[0.18em] text-slate-500">
         <UiText value={title} />
       </h4>
@@ -203,7 +203,7 @@ function AttackHistoryRow({
   direction,
 }: AttackHistoryRowProps) {
   return (
-    <div className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2">
+    <div data-kod-reveal data-kod-spotlight data-kod-glow className="grid grid-cols-[auto_minmax(0,1fr)_auto_auto] items-center gap-3 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2">
       <span className="font-black text-slate-300">
         {player ? formatMapPosition(player.mapPosition) : "#--"}
       </span>

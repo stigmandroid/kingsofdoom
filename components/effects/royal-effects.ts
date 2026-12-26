@@ -26,18 +26,25 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
     if (!w || !h) return;
     if (canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)) { canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr); }
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,w,h);
-    const x=12,y=40,r=w-12,b=h-40,dt=Math.min((t-last)/16.67||1,2); last=t;
+    const x=40,y=40,r=w-40,b=h-40,dt=Math.min((t-last)/16.67||1,2); last=t;
     const power=panel.matches(":hover")?1.35:1;
-    for (let i=0;i<Math.ceil((r-x)/10);i++) {
-      const px=x+i*10, ht=Math.min(38,(12+(Math.sin(i*2.1+t*.004)+Math.sin(i*.7-t*.006)+2)*7)*power), sway=Math.sin(t*.006+i)*8;
-      const g=ctx.createLinearGradient(px,y+3,px,y-ht);
-      g.addColorStop(0,"rgba(255,228,140,.95)");g.addColorStop(.25,"rgba(255,157,30,.85)");g.addColorStop(.65,"rgba(244,52,8,.55)");g.addColorStop(1,"rgba(130,12,0,0)");
-      ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(px-8,y+3);ctx.bezierCurveTo(px-14,y-ht*.35,px+sway-4,y-ht*.7,px+sway,y-ht);ctx.bezierCurveTo(px+sway+8,y-ht*.55,px+12,y-ht*.3,px+9,y+3);ctx.fill();
+    // Uma única geometria de chama, orientada para fora nas quatro bordas.
+    function flameEdge(ox:number, oy:number, angle:number, length:number, phase:number) {
+      if (!ctx || length <= 0) return;
+      ctx.save(); ctx.translate(ox,oy); ctx.rotate(angle);
+      for (let i=0;i<=Math.ceil(length/10);i++) {
+        const px=Math.min(length,i*10), k=i+phase;
+        const ht=Math.min(38,(12+(Math.sin(k*2.1+t*.004)+Math.sin(k*.7-t*.006)+2)*7)*power), sway=Math.sin(t*.006+k)*8;
+        const g=ctx.createLinearGradient(px,3,px,-ht);
+        g.addColorStop(0,"rgba(255,228,140,.95)");g.addColorStop(.25,"rgba(255,157,30,.85)");g.addColorStop(.65,"rgba(244,52,8,.55)");g.addColorStop(1,"rgba(130,12,0,0)");
+        ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(px-8,3);ctx.bezierCurveTo(px-14,-ht*.35,px+sway-4,-ht*.7,px+sway,-ht);ctx.bezierCurveTo(px+sway+8,-ht*.55,px+12,-ht*.3,px+9,3);ctx.fill();
+      }
+      ctx.restore();
     }
-    for(let py=y;py<b;py+=12) for(const side of [x,r]) {
-      const rad=7+4*Math.sin(py*.12+t*.005);const g=ctx.createRadialGradient(side,py,0,side,py,rad);g.addColorStop(0,"rgba(255,184,52,.8)");g.addColorStop(.45,"rgba(240,67,8,.5)");g.addColorStop(1,"rgba(255,30,0,0)");ctx.fillStyle=g;ctx.fillRect(side-rad,py-rad,rad*2,rad*2);
-    }
-    const base=ctx.createLinearGradient(0,b,0,b+26);base.addColorStop(0,"rgba(255,202,90,.85)");base.addColorStop(.4,"rgba(255,73,10,.4)");base.addColorStop(1,"rgba(255,30,0,0)");ctx.fillStyle=base;ctx.fillRect(x,b,r-x,26);
+    flameEdge(x,y,0,r-x,0);
+    flameEdge(r,y,Math.PI/2,b-y,31);
+    flameEdge(r,b,Math.PI,r-x,67);
+    flameEdge(x,b,-Math.PI/2,b-y,103);
     const perimeter=2*(r-x+b-y);ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.92]);ctx.lineDashOffset=-t*.12;ctx.strokeRect(x,y,r-x,b-y);ctx.setLineDash([]);ctx.shadowBlur=0;
     if(sparks.length<70) sparks.push({x:x+Math.random()*(r-x),y:b,life:1,speed:.5+Math.random()*1.8});
     sparks=sparks.filter(p=>p.life>0);for(const p of sparks){p.y-=p.speed*dt;p.life-=.009*dt;ctx.fillStyle=`rgba(255,178,58,${Math.max(0,p.life)})`;ctx.fillRect(p.x,p.y,2,2);}

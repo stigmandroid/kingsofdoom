@@ -549,7 +549,7 @@
   background-image: radial-gradient(ellipse at 50% 0%, rgba(180,94,23,.19), transparent 65%);
   box-shadow: 0 0 30px rgba(255,104,24,.25), inset 0 0 30px rgba(237,188,100,.08);
 }
-.kod-royal-canvas { position:absolute; inset:-40px -12px; width:calc(100% + 24px); height:calc(100% + 80px); pointer-events:none; z-index:3; }
+.kod-royal-canvas { position:absolute; inset:-40px; width:calc(100% + 80px); height:calc(100% + 80px); pointer-events:none; z-index:3; }
 @media (prefers-reduced-motion: no-preference) {
   [data-kod-royal-enter] [data-kod-royal-starters] > * { animation: kodRoyalAscension .95s ease-out var(--kod-royal-delay,0ms) both; }
   @keyframes kodRoyalAscension { 0% { opacity:.3; transform:translateY(25px); } 55% { box-shadow:0 0 26px #ffae5266; border-color:#ffe0a0; } 100% { opacity:1; transform:none; } }

@@ -254,6 +254,7 @@ export function Navbar() {
               href={recruitmentUrl}
               label={t("recruit")}
               ariaLabel={t("recruitLabel")}
+              navShine
               compact
             />
             <ClanSelector />
@@ -287,6 +288,7 @@ export function Navbar() {
               }
               aria-expanded={isMobileMenuOpen}
               aria-controls="mobile-navigation"
+              data-kod-nav-shine
               className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-slate-200 transition duration-200 hover:border-amber-400/50 hover:text-amber-400 min-[1440px]:hidden"
             >
               {isMobileMenuOpen ? (
@@ -378,6 +380,7 @@ export function Navbar() {
               setIsMobileMenuOpen(false);
             }}
             aria-label={t("closeMenu")}
+            data-kod-nav-shine
             className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-slate-700 text-slate-300 transition hover:border-amber-400/50 hover:text-amber-400"
           >
             <svg

@@ -46,7 +46,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
       "(any-hover: hover) and (any-pointer: fine)",
     );
 
-    const revealSelector = "[data-kod-reveal], .koda-landing :is(.section-head,.feature,.plan,.lab-carousel,.lab-quick,.integrity .content,.steps)";
+    const revealSelector = "[data-kod-reveal], [data-kod-spotlight], .koda-landing :is(.section-head,.feature,.plan,.lab-carousel,.lab-quick,.integrity .content,.steps)";
     const spotlightSelector = "[data-kod-spotlight], .koda-landing :is(.plan,.feature)";
 
     const observed = new Set<HTMLElement>();
@@ -83,13 +83,19 @@ export function SiteEffects({ children }: SiteEffectsProps) {
 
 
 
+        // Revela cards individualmente, sem ocultar seus ancestrais.
+        if (element.querySelector(revealSelector)) {
+          element.dataset.kodRevealState = "settled";
+          return;
+        }
+
         // Avoid hiding an already visible panel after hydration.
         const rect = element.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           element.dataset.kodRevealState = "settled";
           return;
         }
-        if (rect.bottom <= 0) return;
+        if (rect.bottom <= 0 || rect.width === 0 || rect.height === 0) return;
         element.dataset.kodRevealState = "pending";
         observed.add(element);
         observer?.observe(element);
@@ -129,7 +135,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
         },
         {
           threshold: 0,
-          rootMargin: "0px 0px -24px 0px",
+          rootMargin: "0px 0px -80px 0px",
         },
       );
 

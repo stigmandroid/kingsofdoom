@@ -168,6 +168,7 @@ export function ClanSelector() {
       <button
         type="button"
         aria-haspopup="menu"
+        data-kod-nav-shine
         aria-label={t("selectClan")}
         aria-expanded={isOpen}
         aria-controls="clan-selector-menu"
@@ -236,6 +237,7 @@ export function ClanSelector() {
                 key={clan.slug}
                 href={destination}
                 role="menuitem"
+                data-kod-nav-shine
                 aria-current={isCurrentClan ? "page" : undefined}
                 onClick={() => {
                   setIsOpen(false);

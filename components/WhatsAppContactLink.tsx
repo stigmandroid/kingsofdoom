@@ -24,6 +24,7 @@ type WhatsAppContactLinkProps = {
   ariaLabel?: string;
   variant?: "outline" | "primary";
   compact?: boolean;
+  navShine?: boolean;
   className?: string;
 };
 
@@ -33,6 +34,7 @@ export function WhatsAppContactLink({
   ariaLabel,
   variant = "outline",
   compact = false,
+  navShine = false,
   className = "",
 }: WhatsAppContactLinkProps) {
   const primary = variant === "primary";
@@ -46,6 +48,7 @@ export function WhatsAppContactLink({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={ariaLabel}
+      data-kod-nav-shine={navShine ? true : undefined}
       className={`inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap border text-sm transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${appearance} ${className}`}
     >
       <Image

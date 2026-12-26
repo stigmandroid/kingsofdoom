@@ -402,6 +402,7 @@ export default async function EventsPage({
                     {historyWithComparison.map(
                       ({ weekend, lootChange, lootPerAttack }) => (
                         <div
+                          data-kod-reveal data-kod-spotlight
                           key={weekend.id}
                           className="rounded-xl border border-slate-800 bg-slate-950/45 p-3"
                         >
@@ -676,7 +677,7 @@ function RaidMetric({
   secondary?: boolean;
 }) {
   return (
-    <div
+    <div data-kod-reveal data-kod-spotlight
       className={[
         "rounded-xl border px-3 py-3 text-center",
         secondary
@@ -712,7 +713,7 @@ function ClanGamesMetric({
   secondary?: boolean;
 }) {
   return (
-    <div
+    <div data-kod-reveal data-kod-spotlight
       className={[
         "rounded-xl border px-3 py-3 text-center",
         secondary

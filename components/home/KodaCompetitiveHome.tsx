@@ -755,7 +755,7 @@ function PlayerSlot({
 
   if (!player) {
     return (
-      <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+      <div data-kod-reveal data-kod-spotlight className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
         <div className="flex items-start gap-4">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/5 text-sm font-black text-amber-400">
             #{String(slot.globalPosition).padStart(2, "0")}
@@ -780,6 +780,7 @@ function PlayerSlot({
 
   return (
     <Link
+      data-kod-reveal data-kod-spotlight
       href={playerHref}
       className="block rounded-2xl border border-amber-400/25 bg-slate-950/80 p-4 transition hover:border-amber-400/50 hover:bg-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
       aria-label={t("fullAnalysisOf", { name: player.playerName ?? player.playerTag })}

@@ -264,7 +264,7 @@ type CwlClanCardProps = {
  */
 function CwlClanCard({ clan, highlighted }: CwlClanCardProps) {
   return (
-    <article
+    <article data-kod-reveal data-kod-spotlight
       className={`relative overflow-hidden rounded-2xl border p-5 transition ${
         highlighted
           ? "border-amber-400/50 bg-amber-400/10 shadow-lg shadow-amber-950/20"

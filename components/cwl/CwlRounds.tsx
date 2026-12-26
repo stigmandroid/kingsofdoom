@@ -204,6 +204,7 @@ export function CwlRounds({
 
             return (
               <button
+                data-kod-reveal data-kod-spotlight
                 key={`round-${index + 1}`}
                 type="button"
                 onClick={() => {
@@ -702,7 +703,7 @@ function CwlMatchCard({
   });
 
   return (
-    <article
+    <article data-kod-reveal data-kod-spotlight
       className={`relative overflow-hidden rounded-2xl border p-5 sm:p-6 ${
         highlighted
           ? "border-amber-400/50 bg-amber-400/10 shadow-lg shadow-amber-950/20"

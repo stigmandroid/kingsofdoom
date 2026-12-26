@@ -13,7 +13,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  * ==========================================================
  */
 
@@ -24,6 +24,7 @@ import type { ReactNode } from "react";
 import { usePathname } from "next/navigation";
 
 import "./effects.css";
+import { mountRoyalEffects } from "./royal-effects";
 
 type SiteEffectsProps = {
   children: ReactNode;
@@ -47,10 +48,10 @@ export function SiteEffects({ children }: SiteEffectsProps) {
     );
 
     const revealSelector = "[data-kod-reveal], [data-kod-spotlight], .koda-landing :is(.section-head,.feature,.plan,.lab-carousel,.lab-quick,.integrity .content,.steps)";
-    const spotlightSelector = "[data-kod-spotlight], .koda-landing :is(.plan,.feature)";
+    const spotlightSelector = "[data-kod-spotlight], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps)";
 
     const observed = new Set<HTMLElement>();
-    const spotlightCards = new Set<HTMLElement>();
+    const royalCleanup = mountRoyalEffects(root, motion);
     const spotlightLifecycle = new AbortController();
 
     let observer: IntersectionObserver | null = null;
@@ -202,7 +203,6 @@ export function SiteEffects({ children }: SiteEffectsProps) {
         ? target.closest<HTMLElement>(spotlightSelector)
         : null;
 
-      if (element && event.currentTarget !== element) return;
 
       if (!element || !root?.contains(element)) {
         clearSpotlight();
@@ -229,18 +229,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
     }
 
     function registerSpotlights() {
-      if (!root) return;
-      for (const card of spotlightCards) {
-        if (!root.contains(card)) spotlightCards.delete(card);
-      }
-      root.querySelectorAll<HTMLElement>(spotlightSelector).forEach(card => {
-        if (spotlightCards.has(card)) return;
-        spotlightCards.add(card);
-        card.addEventListener("pointermove", onPointerMove, { signal: spotlightLifecycle.signal });
-        card.addEventListener("pointerleave", () => {
-          if (activeSpotlight === card) clearSpotlight();
-        }, { signal: spotlightLifecycle.signal });
-      });
+      if (activeSpotlight && !root?.contains(activeSpotlight)) clearSpotlight();
     }
 
     function onPreferenceChange() {
@@ -277,6 +266,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
 
     registerSpotlights();
     root.addEventListener("pointerleave", clearSpotlight);
+    root.addEventListener("pointermove", onPointerMove, { signal: spotlightLifecycle.signal });
 
     motion.addEventListener("change", onPreferenceChange);
     pointer.addEventListener("change", clearSpotlight);
@@ -292,7 +282,7 @@ export function SiteEffects({ children }: SiteEffectsProps) {
       clearSpotlight();
 
       spotlightLifecycle.abort();
-      spotlightCards.clear();
+      royalCleanup();
 
       root.removeEventListener(
         "pointerleave",

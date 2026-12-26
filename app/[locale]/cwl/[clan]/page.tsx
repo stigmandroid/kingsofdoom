@@ -22,7 +22,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  *
  * Versão:
  * 1.0.0
@@ -436,7 +436,7 @@ function CwlHistoryNavigation({
             ) : (
               <Link
                 href={basePath}
-                className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
+                data-kod-spotlight className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-sm font-bold text-slate-300 transition hover:border-slate-500 hover:text-white"
               >
                 <UiText value="Visão atual" />
               </Link>

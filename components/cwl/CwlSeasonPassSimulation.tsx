@@ -934,7 +934,7 @@ function CeremonyScene({
           </div>
 
           <div
-            className="mx-auto mt-7 max-w-md rounded-2xl border border-violet-400/20 bg-violet-400/5 px-5 py-4 transition-all duration-700"
+            data-kod-spotlight className="mx-auto mt-7 max-w-md rounded-2xl border border-violet-400/20 bg-violet-400/5 px-5 py-4 transition-all duration-700"
             style={{
               opacity: finalSettled ? 1 : 0,
 

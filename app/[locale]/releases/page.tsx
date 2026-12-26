@@ -13,7 +13,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  * ==========================================================
  */
 
@@ -225,7 +225,7 @@ export default function ReleasesPage() {
                       return (
                         <div
                           key={`${release.version}-${change.title}`}
-                          className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5"
+                          data-kod-spotlight className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5"
                         >
                           <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                             <span
@@ -320,7 +320,7 @@ export default function ReleasesPage() {
                     {phase.items.map((item) => (
                       <div
                         key={`${phase.phase}-${item.title}`}
-                        className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5"
+                        data-kod-spotlight className="rounded-2xl border border-slate-800 bg-slate-950/40 p-4 sm:p-5"
                       >
                         <h4 className="font-bold text-slate-100">
                           <UiText value={item.title} />

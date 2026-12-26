@@ -26,7 +26,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  *
  * Versão:
  * 1.1.0
@@ -465,7 +465,7 @@ export function KodaCompetitiveHome({
             </div>
           </div>
 
-          <div data-kod-reveal data-kod-spotlight data-kod-glow className="relative mt-8 overflow-hidden rounded-3xl border border-amber-400/25 bg-slate-900/60 p-5 shadow-[0_0_40px_rgba(251,191,36,0.06)] sm:p-7">
+          <div data-kod-reveal data-kod-spotlight data-kod-royal className="relative mt-8 rounded-3xl border border-amber-400/25 bg-slate-900/60 p-5 shadow-[0_0_40px_rgba(251,191,36,0.06)] sm:p-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-16 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/70 to-transparent"
@@ -498,7 +498,7 @@ export function KodaCompetitiveHome({
                 counter={`${startersFilled}/15`}
               />
 
-              <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <div data-kod-royal-starters className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
                 {starters.map((slot) => (
                   <PlayerSlot
                     key={`${slot.clan}-starter-${slot.slot}`}
@@ -611,7 +611,7 @@ export function KodaCompetitiveHome({
             </div>
           </div>
 
-          <div data-kod-reveal className="mt-6 rounded-3xl border border-slate-800 bg-slate-900/30 p-6">
+          <div data-kod-reveal data-kod-spotlight className="mt-6 rounded-3xl border border-slate-800 bg-slate-900/30 p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-black uppercase tracking-[0.2em] text-slate-500">

@@ -226,7 +226,7 @@ function RankingComparison({
           return (
             <div
               key={comparedPlayer.playerTag}
-              className="rounded-xl border border-slate-800 bg-slate-950/80 p-4"
+              data-kod-spotlight className="rounded-xl border border-slate-800 bg-slate-950/80 p-4"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>

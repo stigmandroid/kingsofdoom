@@ -13,7 +13,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 25/12/2026
+ * 26/12/2026
  * ==========================================================
  */
 
@@ -53,7 +53,7 @@
 
 /* Superfícies interativas e iluminação pelo cursor. */
 
-.kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature),
+.kod-effects-root :is([data-kod-spotlight], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps)),
 .kod-effects-root [data-kod-glow] {
   position: relative;
   isolation: isolate;
@@ -147,7 +147,7 @@
     transition: none;
   }
 
-  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before,
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps))::before,
   .kod-effects-root :is([data-kod-shine], .koda-landing .btn.primary)::after {
     display: none;
   }
@@ -467,7 +467,6 @@
 
 .koda-landing .plan:after,.koda-landing .feature:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px #e7b76675,0 0 42px #d5a55219;opacity:0;transition:opacity .32s}
 .koda-landing .plan:hover:after,.koda-landing .feature:hover:after{opacity:1}
-.koda-landing .plan:hover{transform:translateY(-7px);box-shadow:0 24px 65px #0007,0 0 34px #c4a15b21}
 .koda-landing .feature:hover .demo{border-color:#9f8050;box-shadow:0 18px 50px #0007,0 0 27px #dbab5a18}
 .koda-landing .demo{transition:border-color .4s,box-shadow .4s}
 .koda-landing .btn{position:relative;overflow:hidden}
@@ -500,7 +499,7 @@
 
 /* J6: iluminação compartilhada, com ativação por hover e coordenadas locais. */
 @media (prefers-reduced-motion: no-preference) {
-  .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature)::before {
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps))::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -511,9 +510,8 @@
     background: radial-gradient(280px circle at var(--kod-mx,50%) var(--kod-my,50%), rgba(255,222,155,.126), rgba(237,188,100,.054) 40%, transparent 80%);
     transition: opacity .25s ease;
   }
-  .kod-effects-root [data-kod-spotlight-active="true"]::before { opacity: 1; }
+  .kod-effects-root :is([data-kod-spotlight], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps))[data-kod-spotlight-active="true"]::before { opacity: 1; }
   @media (any-hover: hover) {
-    .kod-effects-root :is([data-kod-spotlight], .koda-landing .plan, .koda-landing .feature):hover:not(:has([data-kod-spotlight]:hover))::before { opacity: 1; }
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -530,3 +528,31 @@
     z-index: 1;
   }
 }
+
+/* J6J: contorno independente da elevação; superfícies aninhadas não se deslocam. */
+.kod-effects-root :is([data-kod-spotlight], [data-kod-glow], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps)) {
+  transition: translate .3s ease, border-color .3s ease, box-shadow .3s ease, background-color .3s ease;
+}
+@media (any-hover: hover) {
+  .kod-effects-root :is([data-kod-spotlight], [data-kod-glow], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps)):not([data-kod-row]):hover {
+    border-color: rgba(237,188,100,.6);
+    box-shadow: inset 0 0 0 1px rgba(237,188,100,.25), 0 0 34px rgba(196,161,91,.24);
+  }
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kod-effects-root :is([data-kod-spotlight], [data-kod-glow], .koda-landing :is(.plan,.feature,.demo,.lab-carousel,.lab-quick,.integrity .content,.steps)):not([data-kod-row]):not([data-kod-royal]):not([data-kod-reveal-state="pending"]):not(:has([data-kod-spotlight], [data-kod-glow], [data-kod-row], .demo)):hover { translate: 0 -7px; }
+  .kod-effects-root :is([data-kod-spotlight], [data-kod-glow]):has([data-kod-spotlight], [data-kod-glow], [data-kod-row]):hover,
+  .kod-effects-root [data-kod-royal]:hover { translate: none; }
+}
+.kod-effects-root [data-kod-royal] {
+  isolation: isolate; position: relative; border-color: #d6a34d;
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(180,94,23,.19), transparent 65%);
+  box-shadow: 0 0 30px rgba(255,104,24,.25), inset 0 0 30px rgba(237,188,100,.08);
+}
+.kod-royal-canvas { position:absolute; inset:-40px -12px; width:calc(100% + 24px); height:calc(100% + 80px); pointer-events:none; z-index:3; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-kod-royal-enter] [data-kod-royal-starters] > * { animation: kodRoyalAscension .95s ease-out var(--kod-royal-delay,0ms) both; }
+  @keyframes kodRoyalAscension { 0% { opacity:.3; transform:translateY(25px); } 55% { box-shadow:0 0 26px #ffae5266; border-color:#ffe0a0; } 100% { opacity:1; transform:none; } }
+  [data-kod-royal-enter] [data-kod-royal-starters] > *:focus-within { animation:none; opacity:1; }
+}
+@media (prefers-reduced-motion: reduce) { .kod-royal-canvas { display:none; } }

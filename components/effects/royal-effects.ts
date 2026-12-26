@@ -91,7 +91,7 @@ export function mountRoyalEffects(root: HTMLElement, motion: MediaQueryList): ()
       }
       ctx.restore();
     }
-    ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.42,perimeter*.08,perimeter*.42]);ctx.lineDashOffset=-t*.12;ctx.beginPath();ctx.roundRect(x,y,r-x,b-y,radius);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
+    ctx.strokeStyle="#ffe2a0";ctx.lineWidth=2;ctx.shadowColor="#ff9c22";ctx.shadowBlur=8;ctx.setLineDash([perimeter*.08,perimeter*.17]);ctx.lineDashOffset=-t*.12;ctx.beginPath();ctx.roundRect(x,y,r-x,b-y,radius);ctx.stroke();ctx.setLineDash([]);ctx.shadowBlur=0;
     // População constante, distribuída desde o primeiro quadro por toda a altura.
     const target=Math.min(compact?100:140,Math.max(45,Math.round((r-x)*(b-y)/11000)));
     const makeSpark=(initial:boolean)=>({x:Math.random(),y:initial?Math.random():1,speed:35+Math.random()*65,alpha:.35+Math.random()*.5,size:1+Math.random()*1.3});

@@ -1,6 +1,6 @@
 # RELEASES — Kings of Doom Command Center
 
-Histórico oficial de versões. Atualizado em 25/12/2026. A v1.5.0 é candidata à publicação; build local aprovado, deploy não confirmado.
+Histórico oficial de versões. Atualizado em 26/12/2026. A v1.5.0 está integrada ao GitHub e homologada visualmente; confirmação HTTP final e publicação do catálogo atualizado pendentes.
 
 ---
 
@@ -8,15 +8,30 @@ Histórico oficial de versões. Atualizado em 25/12/2026. A v1.5.0 é candidata 
 
 Data de preparação: 2026-12-25
 
-Candidata à publicação. Consolidação da linguagem visual do Command Center e manutenção da documentação técnica do código-fonte.
+Homologação visual: 2026-12-26
 
-- **Motor visual compartilhado** (Técnico): Centralização dos efeitos em components/effects, incluindo a landing institucional da KODA, com remoção do controle independente de revelação e Spotlight.
-- **Identidade visual do portal** (Melhoria): Iluminação ambiental, partículas, profundidade, reflexos luminosos e revelação progressiva aplicados às superfícies selecionadas do portal.
-- **Entrada dos personagens** (Melhoria): Entrada lateral animada da KODA e do Lúcifer na Home, aprovada visualmente em ambiente local.
-- **Auditoria do código-fonte** (Técnico): Revisão de 248 arquivos no inventário original, padronização de autoria e revisão direcionada de cabeçalhos e comentários.
-- **CWL e rastreamento** (Técnico): Consolidação de ajustes anteriores no tratamento de respostas da API e no predicado de elegibilidade de coleta. A integração operacional desse predicado ainda requer avaliação específica.
-- **Validação local** (Técnico): TypeScript e build de produção do Next.js 16.2.11 aprovados após a unificação H.4, com geração de 66 páginas estáticas.
-- **Homologação em produção** (Técnico): Publicação e verificação visual do motor unificado ainda pendentes, especialmente Spotlight, revelação durante a rolagem, responsividade e movimento reduzido.
+Consolidação do motor visual compartilhado, identidade exclusiva Royal Edition para a escalação competitiva e manutenção técnica do Command Center.
+
+- **Motor visual compartilhado** (Técnico): Centralização dos efeitos em components/effects, incluindo a landing da KODA, sem controle independente de Spotlight e revelação; demonstrações e Studio preservados.
+- **Identidade visual do portal** (Melhoria): Iluminação ambiental suave, partículas, profundidade e transições consistentes; remoção dos raios diagonais estáticos e do corte horizontal na página de novidades.
+- **Entrada dos personagens** (Melhoria): Entrada lateral animada da KODA e do Lúcifer na Home.
+- **Spotlight compartilhado** (Melhoria): Intensidade reduzida a 30% da referência original, com destaque na superfície ativa mais interna e iluminação externa discreta.
+- **Bordas e elevação** (Melhoria): Bordas douradas e reflexos discretos; elevação de 7 px nos cards independentes e 2 px nas linhas, sem deslocar containers estruturais.
+- **Scroll Reveal** (Melhoria): Revelação progressiva de 1,1 s, escalonamento de 70 ms limitado a 280 ms e nova revelação ao reabrir seções expansíveis.
+- **Navegação entre páginas** (Correção): Retorno imediato ao topo nas mudanças de rota, preservando rolagens suaves explicitamente solicitadas.
+- **Reflexos na navegação** (Melhoria): Reflexo luminoso nos controles de recrutamento, seletor de clãs, menu mobile e atalhos do rodapé.
+- **Padronização das páginas** (Melhoria): Aplicação do motor compartilhado na Home, guerras e histórico, CWL, eventos, membros, landing KODA e novidades; refinamento de tabelas, cards e estados de indisponibilidade.
+- **Royal Edition** (Funcionalidade): Identidade exclusiva da escalação competitiva da CWL, com borda dourada permanente, fundo levemente dourado e quatro efeitos complementares.
+- **Royal Energy** (Funcionalidade): Quatro segmentos luminosos sincronizados, separados por 25% do perímetro arredondado.
+- **Royal Voltage** (Funcionalidade): Descargas elétricas douradas discretas em substituição ao Royal Inferno experimental, com 3 a 5 instâncias ativas distribuídas pelo perímetro e frequência ampliada.
+- **Royal Ascension** (Funcionalidade): Entrada sequencial de titulares e reservas, preservando iluminação dourada da borda e acrescentando reflexo diagonal interno de 700 ms, iniciado 120 ms após a entrada de cada card.
+- **Royal Particles** (Funcionalidade): Partículas douradas ascendentes contínuas, distribuídas por toda a altura do painel, sem pulsos coletivos.
+- **Responsividade dos efeitos** (Melhoria): Contornos arredondados respeitados, efeitos proporcionais em telas menores e ausência de rolagem horizontal na homologação visual.
+- **Ciclo de vida dos efeitos** (Técnico): Controle de animação por visibilidade, limpeza de recursos e tratamento de preferência por movimento reduzido; teste específico de acessibilidade ainda pendente.
+- **Auditoria do código-fonte** (Técnico): Revisão do inventário original de 248 arquivos, padronização de autoria e revisão direcionada de cabeçalhos e comentários, preservando o padrão existente.
+- **CWL e respostas da API** (Correção): Tratamento direcionado de respostas esperadas de guerra privada ou CWL indisponível, mantendo diagnóstico de IP inválido e erros inesperados.
+- **Elegibilidade de coleta** (Técnico): Predicado restringido a motivos ativos de evento competitivo ou usuário; motivos exclusivamente organizacionais ou legados não bastam. Integração operacional ainda requer avaliação própria.
+- **Homologação e integração** (Técnico): TypeScript e build Next.js 16.2.11 aprovados, 66/66 páginas estáticas; PR #12 integrado ao main (3ed54a9). Homologação visual final J.6O: 10/10, incluindo mobile. Validação HTTP final da VPS ainda não apresentada.
 
 ---
 
@@ -34,7 +49,7 @@ Nova experiência pública da KODA, apresentação dos planos Premium e ampliaç
 - **Formatação e nomenclatura** (Melhoria): Datas, números e terminologia do jogo adaptados ao idioma, preservando nomes próprios de jogadores e clãs.
 - **Centralização do painel principal** (Correção): Correção do alinhamento horizontal do card de descrição, observada na versão em espanhol.
 - **Validação local** (Técnico): Testes da landing nos três idiomas, demonstrações, Studio PNG, personalização R7 aprovados; TypeScript e build de produção concluídos.
-- **Escopo de localização remanescente** (Técnico): Tradução integral do histórico antigo de novidades, roadmap público, mensagens secundárias e PNGs originais permanece para revisão; homologação visual final e publicação ainda pendentes.
+- **Escopo de localização remanescente** (Técnico): Tradução integral do histórico antigo de novidades, roadmap público, mensagens secundárias e PNGs originais permanece para revisão; a experiência visual compartilhada foi homologada na v1.5.0.
 
 ---
 

@@ -24,7 +24,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 10/08/2026
+ * 26/12/2026
  *
  * Versão:
  * 0.8.3

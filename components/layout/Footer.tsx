@@ -115,6 +115,7 @@ export async function Footer({ locale }: FooterProps) {
               return (
                 <a
                   key={tag}
+                  data-kod-nav-shine
                   href={href}
                   aria-label={`${name} — ${gameLinkLabel}`}
                   className="grid min-h-11 min-w-0 max-sm:w-full grid-cols-[28px_minmax(0,1fr)] items-center gap-x-2 gap-y-1 rounded-lg border border-amber-400/30 bg-slate-900 px-2 py-1.5 transition hover:border-amber-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 sm:inline-flex sm:gap-2 sm:py-1"

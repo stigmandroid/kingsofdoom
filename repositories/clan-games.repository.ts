@@ -20,7 +20,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 28/08/2026
+ * 26/12/2026
  *
  * Versão:
  * 0.9.2
@@ -31,6 +31,7 @@
  */
 
 import { database } from "@/lib/db/database";
+import { capClanGamesPoints, getClanGamesPointsLimit } from "@/services/clan-games-score-policy";
 
 export type ClanGamesEventRecord = {
   id: number;
@@ -161,6 +162,9 @@ export function ensureClanGamesEvent(
 export function upsertClanGamesMemberBaseline(
   input: UpsertClanGamesMemberInput,
 ): void {
+  const event = findClanGamesEventById(input.eventId);
+  if (!event || event.state !== "active") return;
+  const currentPoints = capClanGamesPoints(event.season, input.baselinePoints);
   const refresh = `
     @refresh = 1
     AND clan_games_members.baseline_points = 0
@@ -191,7 +195,7 @@ export function upsertClanGamesMemberBaseline(
         created_at,
         updated_at
       )
-      SELECT @eventId, @playerTag, @playerName, @points, @points,
+      SELECT @eventId, @playerTag, @playerName, @points, @currentPoints,
         @achievement, @achievement, @capturedAt, @capturedAt, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
       WHERE EXISTS (
         SELECT 1 FROM clan_games_events WHERE id = @eventId AND state = 'active'
@@ -226,6 +230,7 @@ export function upsertClanGamesMemberBaseline(
       playerTag: input.playerTag,
       playerName: input.playerName,
       points: input.baselinePoints,
+      currentPoints,
       achievement: input.gamesChampionBaseline,
       capturedAt: input.capturedAt,
       refresh: Number(input.refreshScheduledBaseline === true),
@@ -274,7 +279,11 @@ export function updateClanGamesMemberSnapshot(
 
   const delta = Math.max(0, gamesChampionCurrent - baselineAchievement);
 
-  const currentPoints = member.baseline_points + delta;
+  const event = findClanGamesEventById(eventId);
+  if (!event || event.state !== "active") return;
+
+  // Preserve o achievement vitalício bruto; limite apenas a pontuação da edição.
+  const currentPoints = capClanGamesPoints(event.season, member.baseline_points + delta);
 
   database
     .prepare(
@@ -374,13 +383,18 @@ export function updateClanGamesBaselinePoints(
   baselinePoints: number,
 ) {
   const db = database;
+  const event = findClanGamesEventById(eventId);
+  if (!event || event.state !== "active") return;
+  // Valida a referência manual sem modificar o contador vitalício.
+  capClanGamesPoints(event.season, baselinePoints);
+  const maximum = getClanGamesPointsLimit(event.season);
 
   db.prepare(
     `
     UPDATE clan_games_members
     SET
       baseline_points = ?,
-      current_points = ? + MAX(
+      current_points = MIN(COALESCE(?, 9223372036854775807), ? + MAX(
         0,
         COALESCE(
           games_champion_current,
@@ -393,12 +407,17 @@ export function updateClanGamesBaselinePoints(
           games_champion_current,
           0
         )
-      ),
+      )),
       updated_at = CURRENT_TIMESTAMP
     WHERE clan_games_event_id = ?
       AND player_tag = ?
+      AND EXISTS (
+        SELECT 1 FROM clan_games_events
+        WHERE id = clan_games_members.clan_games_event_id AND state = 'active'
+      )
   `,
-  ).run(baselinePoints, baselinePoints, eventId, playerTag);
+  ).run(baselinePoints, maximum, baselinePoints, eventId, playerTag);
+  refreshClanGamesEventTotal(eventId);
 }
 
 /**
@@ -459,6 +478,15 @@ export function completeClanGamesEvent(eventId: number, endedAt: string): void {
   database.exec("SAVEPOINT complete_clan_games_event");
 
   try {
+    const event = findClanGamesEventById(eventId);
+    const maximum = event ? getClanGamesPointsLimit(event.season) : null;
+    if (event?.state === "active" && maximum !== null && database.prepare(`
+      SELECT 1 FROM clan_games_members
+      WHERE clan_games_event_id = ? AND current_points > ? LIMIT 1
+    `).get(eventId, maximum)) {
+      throw new Error("CLAN_GAMES_SCORE_REPAIR_REQUIRED");
+    }
+
     const result = database.prepare(`
       UPDATE clan_games_events
       SET

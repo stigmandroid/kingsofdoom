@@ -539,3 +539,19 @@ Antes de considerar uma tarefa concluída, pergunte:
 > Este código seria fácil de entender por outro desenvolvedor daqui a um ano?
 
 Se a resposta for "não", o código ainda pode ser melhorado.
+
+
+## Organizacao do ambiente local e retencao (27/12/2026)
+
+- O GitHub e a fonte oficial do codigo, historico de desenvolvimento e documentacao.
+- Preservar os repositorios principais em %USERPROFILE%\koda e %USERPROFILE%\clash-dashboard.
+- Criar worktrees somente quando necessario, exclusivamente em %USERPROFILE%\Projetos\Worktrees\KODA ou %USERPROFILE%\Projetos\Worktrees\clash-dashboard.
+- Remover worktrees apos integracao, deploy aplicavel e homologacao, verificando commits exclusivos, arquivos rastreados, nao rastreados e ignorados. Nunca usar remocao forcada indiscriminadamente.
+- Preservar os destinos de junctions de dependencias ao remover worktrees.
+- Utilizar D:\Projetos\Temporarios para artefatos de implementacao e testes. Limpar esses artefatos ao concluir a entrega.
+- Nao acumular patches, instaladores, ZIPs, copias de documentacao ou backups intermediarios de codigo recuperavel pelo Git.
+- A regra anterior substitui a criacao rotineira de backups locais de codigo ja versionado e sem alteracoes pendentes.
+- Manter em D:\Projetos\Arquivo somente backups imprescindiveis, dados exclusivos e recursos nao recuperaveis pelo Git, devidamente identificados.
+- Backups de bancos de dados e dados operacionais continuam obrigatorios antes de intervencoes de risco.
+- Nunca excluir credenciais, sessoes, bancos, arquivos de recuperacao ou trabalho nao integrado sem verificacao.
+- Alteracoes documentais nao exigem reinicializacao dos servicos em producao.

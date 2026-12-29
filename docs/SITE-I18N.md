@@ -52,3 +52,11 @@ Não traduzir TAGs, comandos de bot, identificadores e valores de enum persistid
 - Não habilitar cookie de idioma; não adicionar seletor ou detecção por IP, não traduzir conteúdo do jogador ou alterar permissões.
 - Preservar proxy.ts, exclusões de API/assets e rotas operacionais da KODA. Não modificar encaminhamentos, dados ou preços.
 - Teste: npx tsx scripts/test-site-auto-locale.ts; executar também testes de i18n e build. Após deploy, conferir os redirecionamentos da URL raiz com Accept-Language em PT/EN/ES e idiomas não suportados, links com prefixo e preservação da query. Validar a camada de proxy HTTP em produção, sem forçar requisições a endpoints administrativos.
+
+### Validação e implantação (29/12/2026, BRT)
+
+- Commit `563ab93`, PR #16, merge `a16af76`. Windows: 131 checks de negociação automática, 268 mensagens alinhadas, 666 entradas da fase 2, testes de landing, Studio PNG/R7, ausência de preços públicos, geração de tipos e build de produção aprovados. Inicialmente Turbopack rejeitou a junction de node_modules externa à raiz da worktree; remover somente a junction conferida e executar npm ci local resolveu. Não compartilhar junction de node_modules em builds Turbopack isolados.
+- VPS: fast-forward de `da206b9` a `a16af76` (incluiu PR #15 apenas documental), testes e build concluídos, kingsofdoom e koda online, `KOD_SITE_AUTO_LOCALE_DEPLOY_OK`.
+- HTTP real em https://kingsofdoom.com/: 307 para /pt-BR com pt-BR e pt-PT; /en com en-US, bn-BD, hi-IN e ar-AE; /es com es-MX. /koda reproduziu PT/EN/ES/fallback EN; /en/koda com Accept-Language pt-BR e /pt-BR/koda com en-US responderam 200 sem alteração do prefixo.
+- Não reabrir esses testes por um commit documental. Preservar rotas operacionais e catálogo atual; sem versão pública nova ou preços.
+- Pendência técnica separada: npm ci local reportou 18 vulnerabilidades (8 moderadas, 8 altas e 2 críticas). Auditar dependências e aplicabilidade ao runtime em revisão própria, inclusive dependências de desenvolvimento, sem concluir que toda vulnerabilidade afeta produção nem executar npm audit fix --force indiscriminadamente. Não confundir build aprovado com auditoria de segurança.

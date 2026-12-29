@@ -1,6 +1,8 @@
 # RELEASES — Kings of Doom Command Center
 
-Histórico oficial de versões. Atualizado em 26/12/2026. A v1.5.0 está integrada ao GitHub e homologada visualmente; confirmação HTTP final e publicação do catálogo atualizado pendentes.
+Histórico oficial de versões. Atualizado em 29/12/2026. A v1.5.0 está integrada ao GitHub e homologada visualmente; publicação do catálogo atualizado permanece pendente sem confirmação específica. Em 29/12 foi implantada e homologada a manutenção de negociação automática de idioma, sem incrementar versão pública.
+
+**Manutenção técnica — negociação automática de idioma (29/12/2026):** commit `563ab93`, PR #16, merge `a16af76`. PT-BR/EN/ES por preferência do navegador quando a URL não tem prefixo; EN para ausência de correspondência, prefixo explícito prevalece, sem cookie novo. Windows 131 checks e regressões i18n/landing/Studio, build e deploy VPS aprovados; domínio público confirmado em sete variantes de Accept-Language, /koda e precedência de prefixo. Evidências, incidente de junction Turbopack e revisão de dependências em SITE-I18N.md. Não anunciar nova versão por esta manutenção.
 
 ---
 

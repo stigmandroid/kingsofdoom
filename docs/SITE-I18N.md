@@ -44,3 +44,11 @@ Não traduzir TAGs, comandos de bot, identificadores e valores de enum persistid
 - Notas de versão 1.3.0, 1.2.0 e 1.1.0 traduzidas. Edições anteriores e roadmap conservam o conteúdo original, com indicação do arquivo original quando não traduzido. Revisão editorial das versões antigas, mensagens dinâmicas específicas dos módulos e PNGs da KODA continua pendente.
 - Nenhuma regra de elegibilidade, pontuação, promoção/rebaixamento, persistência, API, segredo ou CSS foi alterada. Nomes e tags recebidos da API devem permanecer intactos.
 - Testes: `node --import tsx scripts/test-site-i18n-phase2.mjs`, teste da fase 1, landing KODA, TypeScript e build. Testar páginas em PT/EN/ES nos clãs K.O.D. e K.O.D.rec, em desktop e mobile, inclusive estados sem dados, históricos e diálogos.
+
+## Fase 3 — negociação automática de idioma (29/12/2026)
+
+- A política das fases 1 e 2 era somente pela URL. A nova política utiliza a negociação de idioma nativa do next-intl pelo cabeçalho HTTP Accept-Language quando não há prefixo de locale na URL.
+- Prefixo explícito /pt-BR, /en ou /es sempre prevalece; links internos mantêm o prefixo. Português (incluindo pt-BR), inglês e espanhol, com suas variantes regionais, utilizam os catálogos existentes. Sem idioma aceito ou sem correspondência, o padrão é en. O navegador pode oferecer idiomas em ordem de preferência.
+- Não habilitar cookie de idioma; não adicionar seletor ou detecção por IP, não traduzir conteúdo do jogador ou alterar permissões.
+- Preservar proxy.ts, exclusões de API/assets e rotas operacionais da KODA. Não modificar encaminhamentos, dados ou preços.
+- Teste: npx tsx scripts/test-site-auto-locale.ts; executar também testes de i18n e build. Após deploy, conferir os redirecionamentos da URL raiz com Accept-Language em PT/EN/ES e idiomas não suportados, links com prefixo e preservação da query. Validar a camada de proxy HTTP em produção, sem forçar requisições a endpoints administrativos.

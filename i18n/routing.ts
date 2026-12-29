@@ -12,7 +12,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 26/12/2026
+ * 29/12/2026
  * ==========================================================
  */
 
@@ -21,9 +21,9 @@ import { siteLocales } from "./locales";
 
 export const routing = defineRouting({
   locales: [...siteLocales],
-  defaultLocale: "pt-BR",
+  defaultLocale: "en",
 
   localePrefix: "always",
-  localeDetection: false,
+  localeDetection: true,
   localeCookie: false,
 });

@@ -12,7 +12,7 @@
  * stigmandroid
  *
  * Última atualização:
- * 26/12/2026
+ * 29/12/2026
  * ==========================================================
  */
 
@@ -55,7 +55,8 @@ for (const [file, ns] of files) {
   }
 }
 assert.match(read("app/layout.tsx"), /lang=\{locale\}/);
-assert.match(read("i18n/routing.ts"), /localeDetection: false/);
+assert.match(read("i18n/routing.ts"), /localeDetection: true/);
+assert.match(read("i18n/routing.ts"), /defaultLocale: "en"/);
 assert.match(read("i18n/routing.ts"), /localeCookie: false/);
 assert.match(read("i18n/routing.ts"), /localePrefix: "always"/);
 for (const f of ["components/layout/Navbar.tsx", "components/layout/Footer.tsx"]) {
@@ -95,4 +96,4 @@ for (const locale of ["pt-BR","es"]) {
   assert.doesNotMatch(cards.clan, /Champion League III/);
   assert.doesNotMatch(cards.arsenal, /Legend League III/);
 }
-console.log("SITE_I18N_PHASE1_R2_OK (" + keys.length + " aligned messages; URL-only locale and game terminology)");
+console.log("SITE_I18N_PHASE1_R2_OK (" + keys.length + " aligned messages; URL precedence, browser detection and game terminology)");
